@@ -61,7 +61,7 @@ CSVs remain unchanged for compatibility with PR #1.
 
 ## Execute in Colab or Jupyter
 
-[Open Block 1 in Colab](https://colab.research.google.com/github/Aasta-EB/Group05-_KaggleCompetition/blob/Hamdi-DecisionTree-Block1/block1/02_DecisionTree_Block1.ipynb)
+[Open Block 1 in Colab](https://colab.research.google.com/github/Aasta-EB/Group05-_KaggleCompetition/blob/Hamdi-Branch/block1/02_DecisionTree_Block1.ipynb)
 
 Open `block1/02_DecisionTree_Block1.ipynb` and run all cells. Its setup cell can
 clone the reviewed code revision; upload the official ZIP when prompted or set
