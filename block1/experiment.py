@@ -168,6 +168,10 @@ def tune(tr,out):
     eligible=table[(table['pos']) & ~table['mode'].eq('numeric')]
     chosen=by_name[eligible.iloc[0]['name']]
     selected=[by_name[g.iloc[0]['name']] for _,g in table.groupby(['algorithm','mode','pos'])]
+    # Keep a genuine unconstrained TF-IDF+POS baseline to expose overfitting.
+    baseline=by_name['DT_combined_pos_0']
+    if baseline not in selected:
+        selected.insert(0,baseline)
     write_json(out/'selection.json',{'primary_metric':'mean inner grouped-CV accuracy; macro-F1 tie break',
         'chosen':chosen,'finalists':selected,'validation_used_for_selection':False,
         'candidates':len(specs),'folds':3,'seed':SEED})
@@ -221,7 +225,7 @@ def evaluate(tr,va,selected,out):
             importance=pd.DataFrame({'feature':features.names_,'importance':model.feature_importances_}).sort_values('importance',ascending=False)
             importance.to_csv(out/f'{name}_feature_importance.csv',index=False)
             row['pos_importance']=float(importance.loc[importance.feature.str.startswith('pos_'),'importance'].sum())
-            row['text_importance']=float(importance.loc[importance.feature.str.contains('_(word|char)__|text_svd',regex=True),'importance'].sum())
+            row['text_importance']=float(importance.loc[importance.feature.str.contains('_(?:word|char)__|text_svd',regex=True),'importance'].sum())
         joblib.dump(pipe,artifacts/f'{name}.joblib',compress=3)
         print(f'Validation {name}: accuracy={row["accuracy"]:.4f}, macro-F1={row["macro_f1"]:.4f}',flush=True)
     table=pd.DataFrame(rows).sort_values('accuracy',ascending=False)
