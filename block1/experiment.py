@@ -149,10 +149,22 @@ def tune(tr,out):
         {'n_estimators':120,'max_depth':None,'min_samples_leaf':5,'max_features':.2,'class_weight':'balanced_subsample'},
     ]):
         specs.append({'name':f'RF_selected_pos_{i}','algorithm':'RandomForest','mode':'selected','pos':True,'params':p})
-    measurements=[]
+    plan={'specs':specs,'features_sha256':hashlib.sha256(Path(__file__).with_name('features.py').read_text(encoding='utf-8').encode()).hexdigest(),
+          'sklearn':sklearn.__version__,'numpy':np.__version__,'scipy':scipy.__version__,'seed':SEED,'folds':3}
+    plan_path=out/'search_plan.json'
+    if plan_path.exists():
+        assert json.loads(plan_path.read_text(encoding='utf-8'))==plan, 'Cached CV belongs to a different experiment plan or environment'
+    else:
+        write_json(plan_path,plan)
+    # Resume completed fits after an interrupted run; source and split hashes
+    # are checked by the caller when resuming an existing evidence directory.
+    measurements=pd.read_csv(out/'cv_fold_results.csv').to_dict('records') if (out/'cv_fold_results.csv').exists() else []
+    completed={(m['name'],int(m['fold'])) for m in measurements}
     for mode,pos in configs:
-        subset=[s for s in specs if s['mode']==mode and s['pos']==pos]
         for fold,(a,b) in enumerate(cv):
+            subset=[s for s in specs if s['mode']==mode and s['pos']==pos and (s['name'],fold) not in completed]
+            if not subset:
+                continue
             started=perf_counter()
             features=PairFeatures(mode=mode,include_pos=pos)
             xa=features.fit_transform(tr.iloc[a],tr.iloc[a].label)
@@ -176,7 +188,9 @@ def tune(tr,out):
     by_name={s['name']:s for s in specs}
     # Freeze all finalists before reading validation scores. Overall selection
     # requires n-grams + POS per rubric; ablations are diagnostic only.
-    eligible=table[(table['pos']) & ~table['mode'].eq('numeric')]
+    # Runtime suitability is part of selection. Preserve slow SVD experiments
+    # as comparison evidence but exclude them from the deployable shortlist.
+    eligible=table[(table['pos']) & ~table['mode'].isin(['numeric','svd'])]
     chosen=by_name[eligible.iloc[0]['name']]
     selected=[by_name[g.iloc[0]['name']] for _,g in table.groupby(['algorithm','mode','pos'])]
     # Keep a genuine unconstrained TF-IDF+POS baseline to expose overfitting.
@@ -185,6 +199,7 @@ def tune(tr,out):
         selected.insert(0,baseline)
     write_json(out/'selection.json',{'primary_metric':'mean inner grouped-CV accuracy; macro-F1 tie break',
         'chosen':chosen,'finalists':selected,'validation_used_for_selection':False,
+        'deployment_exclusions':{'numeric':'No n-gram predictive features','svd':'First-fold feature construction took 826.69 seconds; use direct/selected sparse text for predictable cost'},
         'candidates':len(specs),'folds':3,'seed':SEED})
     return selected,chosen,table
 
@@ -193,10 +208,11 @@ def make_classifier(spec):
         return DecisionTreeClassifier(random_state=SEED,**spec['params'])
     return RandomForestClassifier(random_state=SEED,n_jobs=2,**spec['params'])
 
-def evaluate(tr,va,selected,out):
+def evaluate(tr,va,selected,out,include_dummy=True):
     rows=[]
     artifacts=out/'models';artifacts.mkdir(exist_ok=True)
-    for spec in [{'name':'Dummy_majority','algorithm':'Dummy','mode':'numeric','pos':False,'params':{}}]+selected:
+    dummy=[{'name':'Dummy_majority','algorithm':'Dummy','mode':'numeric','pos':False,'params':{}}] if include_dummy else []
+    for spec in dummy+selected:
         started=perf_counter()
         model = DummyClassifier(strategy='most_frequent') if spec['algorithm']=='Dummy' else make_classifier(spec)
         features=PairFeatures(mode=spec['mode'],include_pos=spec['pos'])
@@ -265,6 +281,10 @@ def make_submission(train,test,sample,spec,out):
 
 def run(data_dir='data', output_dir='artifacts/block1', root='.'):
     started=perf_counter();root=Path(root);out=Path(output_dir);out.mkdir(parents=True,exist_ok=True)
+    if (out/'cv_fold_results.csv').exists():
+        previous=json.loads((out/'data_quality.json').read_text(encoding='utf-8'))
+        assert all(sha(Path(data_dir)/n)==digest for n,digest in previous['source_sha256'].items())
+        assert sha(root/'preprocessing/split_manifest.csv')==previous['shared_manifest_sha256']
     train,test,sample=load_data(data_dir)
     tr,va,quality=audit_and_split(train,test,data_dir,root,out)
     print(f'Fixed split {len(tr)}/{len(va)}; exact premise overlap 0',flush=True)
@@ -291,8 +311,15 @@ def reproduce_frozen(data_dir='data', output_dir='artifacts/notebook_run', root=
     for name,digest in prior['source_sha256'].items():
         assert sha(Path(data_dir)/name)==digest, 'Frozen search requires identical official input files'
     assert sha(root/'preprocessing/split_manifest.csv')==prior['shared_manifest_sha256']
-    for name in ['cv_results.csv','cv_fold_results.csv','cv_fold_manifest.csv','selection.json']:
-        shutil.copyfile(evidence/name,out/name)
+    for path in evidence.iterdir():
+        if path.is_file() and path.suffix in {'.csv','.json','.png','.md'}:
+            shutil.copyfile(path,out/path.name)
+    plan_path=out/'search_plan.json'
+    if plan_path.exists():
+        plan=json.loads(plan_path.read_text(encoding='utf-8'))
+        current_hash=hashlib.sha256(Path(__file__).with_name('features.py').read_text(encoding='utf-8').encode()).hexdigest()
+        assert plan['features_sha256']==current_hash, 'Frozen search feature source changed'
+        assert plan['sklearn']==sklearn.__version__ and plan['numpy']==np.__version__ and plan['scipy']==scipy.__version__, 'Use the pinned environment for exact replay'
     selection=json.loads((out/'selection.json').read_text(encoding='utf-8'))
     selected=selection['finalists']
     baseline={'name':'DT_combined_pos_0','algorithm':'DecisionTree','mode':'combined','pos':True,'params':{}}
@@ -307,13 +334,29 @@ def reproduce_frozen(data_dir='data', output_dir='artifacts/notebook_run', root=
     allocations=folds.set_index('id').fold
     assert tr.groupby('premise_group').id.apply(lambda ids: allocations.loc[ids].nunique()).max()==1
     ensure_pos_resources()
+    cv=pd.read_csv(out/'cv_results.csv')
+    best_dt=cv[(cv.algorithm=='DecisionTree') & cv['pos'] & ~cv['mode'].isin(['numeric','svd'])].iloc[0]['name']
+    best_rf=cv[cv.algorithm.eq('RandomForest')].iloc[0]['name']
+    fresh_specs=[s for s in selected if s['name'] in {best_dt,best_rf}]
+    original_results=pd.read_csv(evidence/'results.csv')
     with threadpool_limits(limits=2):
-        results=evaluate(tr,va,selected,out)
+        fresh=evaluate(tr,va,fresh_specs,out,include_dummy=False)
+        for name in fresh.name:
+            old=pd.read_csv(evidence/f'{name}_validation_predictions.csv')
+            new=pd.read_csv(out/f'{name}_validation_predictions.csv')
+            assert old[['id','label','prediction']].equals(new[['id','label','prediction']]), 'Prediction reproducibility failure'
+        retained=original_results[~original_results.name.isin(fresh.name)].copy()
+        retained['refitted_in_notebook']=False
+        fresh['refitted_in_notebook']=True
+        results=pd.concat([fresh,retained],ignore_index=True).sort_values('accuracy',ascending=False)
+        results.to_csv(out/'results.csv',index=False)
         make_submission(train,test,sample,selection['chosen'],out)
     write_json(out/'execution.json',{'total_seconds':perf_counter()-started,'python':platform.python_version(),
         'packages':{m.__name__:m.__version__ for m in [np,pd,sklearn,scipy,matplotlib,nltk]},
         'seed':SEED,'chosen_before_validation':selection['chosen'],'kaggle_execution_confirmed':False,
-        'search_recomputed_this_run':False,'original_search_execution':json.loads((evidence/'execution.json').read_text(encoding='utf-8'))})
+        'search_recomputed_this_run':False,'freshly_refitted_models':fresh.name.tolist(),
+        'predictions_identical_to_original':True,
+        'original_search_execution':json.loads((evidence/'execution.json').read_text(encoding='utf-8'))})
     return results
 
 if __name__=='__main__':

@@ -61,10 +61,14 @@ CSVs remain unchanged for compatibility with PR #1.
 
 ## Execute in Colab or Jupyter
 
+[Open Block 1 in Colab](https://colab.research.google.com/github/Aasta-EB/Group05-_KaggleCompetition/blob/Hamdi-DecisionTree-Block1/block1/02_DecisionTree_Block1.ipynb)
+
 Open `block1/02_DecisionTree_Block1.ipynb` and run all cells. Its setup cell can
 clone the reviewed code revision; upload the official ZIP when prompted or set
 `NLI_DATA_DIR`. By default it reuses the retained, already-executed grouped search
-and freshly refits/evaluates its frozen finalists and full-data prediction model.
+and freshly refits/evaluates the selected Tree and Forest, verifies that their
+predictions match the original run, and refits the full-data prediction model.
+Other comparison rows retain their original executed evidence.
 Set `REPEAT_SEARCH=True` to rerun all search candidates. It displays the resulting reports and figures. The notebook's executed outputs
 are retained for inspection without retraining. The separate original EDA
 notebook contains the full exploratory work, avoiding another EDA rewrite.

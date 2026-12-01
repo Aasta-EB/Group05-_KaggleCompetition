@@ -1,0 +1,2558 @@
+feature,importance
+pair__hypothesis_only_negation,0.4193829642768991
+pair__hypothesis_new_units_log,0.32454222660872106
+pair__hypothesis_coverage,0.09477585735336946
+pair__new_number_count,0.031420253444114844
+pos_hypothesis__noun,0.02196136259928749
+pair__length_ratio,0.018533040713222728
+pair__premise_units_log,0.015681894305409165
+pair__jaccard,0.013115548377258262
+hypothesis_word__more,0.009499654020929579
+pos_difference__adverb,0.009223755026342198
+hypothesis_word__never,0.00920715118627759
+pos_difference__verb,0.008119344370564177
+hypothesis_word__only,0.007940360383394945
+pos_premise__number,0.0063322084397333025
+pos_hypothesis__adverb,0.005499209351418614
+pos_difference__number,0.004765169543057562
+premise_word__andere,0.0
+premise_word__answer,0.0
+premise_word__anthony,0.0
+premise_word__are you,0.0
+premise_word__argument,0.0
+premise_word__chaque,0.0
+pos_premise__other,0.0
+pos_hypothesis__verb,0.0
+pos_hypothesis__adjective,0.0
+pos_hypothesis__pronoun,0.0
+pos_hypothesis__number,0.0
+pos_hypothesis__other,0.0
+pos_difference__noun,0.0
+pos_difference__adjective,0.0
+pos_difference__pronoun,0.0
+premise_word__auch,0.0
+premise_word__chemicals,0.0
+premise_word__cho,0.0
+premise_word__chính,0.0
+premise_word__chúng tôi,0.0
+premise_word__cia,0.0
+premise_word__closed on,0.0
+premise_word__courts,0.0
+premise_word__coverage,0.0
+premise_word__cách,0.0
+premise_word__cô,0.0
+premise_word__cô ấy,0.0
+premise_word__cả,0.0
+premise_word__của các,0.0
+premise_word__d autres,0.0
+premise_word__d avoir,0.0
+premise_word__dans le,0.0
+premise_word__dar,0.0
+premise_word__de son,0.0
+premise_word__delivery,0.0
+premise_word__desert,0.0
+premise_word__designs,0.0
+premise_word__development,0.0
+premise_word__devlet,0.0
+premise_word__did not,0.0
+premise_word__dieser,0.0
+premise_word__direct,0.0
+premise_word__dirt,0.0
+premise_word__discussed,0.0
+premise_word__do you,0.0
+premise_word__dont,0.0
+premise_word__dos,0.0
+premise_word__durch,0.0
+premise_word__dẫn,0.0
+premise_word__dữ,0.0
+premise_word__economists,0.0
+premise_word__egg,0.0
+premise_word__einen,0.0
+premise_word__encore,0.0
+premise_word__er,0.0
+premise_word__es ist,0.0
+premise_word__este,0.0
+premise_word__et,0.0
+premise_word__et des,0.0
+premise_word__faire,0.0
+premise_word__fell,0.0
+premise_word__final,0.0
+premise_word__floor,0.0
+premise_word__gibt,0.0
+premise_word__giáo,0.0
+premise_word__giả,0.0
+premise_word__grown,0.0
+premise_word__gut,0.0
+premise_word__habari,0.0
+premise_word__había,0.0
+premise_word__hii,0.0
+premise_word__hillary,0.0
+premise_word__history,0.0
+premise_word__how about,0.0
+premise_word__huo,0.0
+premise_word__hàng,0.0
+premise_word__ihre,0.0
+premise_word__im,0.0
+premise_word__in den,0.0
+premise_word__ist es,0.0
+premise_word__it to,0.0
+premise_word__iyi,0.0
+premise_word__je ne,0.0
+premise_word__jedoch,0.0
+premise_word__ka,0.0
+premise_word__kadar,0.0
+premise_word__kai,0.0
+premise_word__kati ya,0.0
+premise_word__kawaida,0.0
+premise_word__kazi,0.0
+premise_word__keine,0.0
+premise_word__không,0.0
+premise_word__không phải,0.0
+premise_word__kill,0.0
+premise_word__knowledge,0.0
+premise_word__ko,0.0
+premise_word__kubwa,0.0
+premise_word__kuhusu,0.0
+premise_word__kwamba,0.0
+premise_word__kweli,0.0
+premise_word__le,0.0
+premise_word__leur,0.0
+premise_word__likely,0.0
+premise_word__liên,0.0
+premise_word__lui,0.0
+premise_word__là,0.0
+premise_word__làm,0.0
+premise_word__lập,0.0
+premise_word__mara,0.0
+premise_word__marvelous,0.0
+premise_word__mein,0.0
+premise_word__meli,0.0
+premise_word__mi,0.0
+premise_word__mind,0.0
+premise_word__moja,0.0
+premise_word__mtu,0.0
+premise_word__mwingine,0.0
+premise_word__mystery,0.0
+premise_word__mình,0.0
+premise_word__mặc,0.0
+premise_word__named,0.0
+premise_word__napoleon,0.0
+premise_word__nay,0.0
+premise_word__nhiên,0.0
+premise_word__nin,0.0
+premise_word__nos,0.0
+premise_word__notre,0.0
+premise_word__nước,0.0
+premise_word__of modern,0.0
+premise_word__ogle,0.0
+premise_word__olarak,0.0
+premise_word__olduğunu,0.0
+premise_word__park,0.0
+premise_word__plus,0.0
+premise_word__porque,0.0
+premise_word__precision,0.0
+premise_word__previously,0.0
+premise_word__products and,0.0
+premise_word__proposal,0.0
+premise_word__pueden,0.0
+premise_word__pulled,0.0
+premise_word__que no,0.0
+premise_word__qué,0.0
+premise_word__research,0.0
+premise_word__responsibilities,0.0
+premise_word__reviews,0.0
+premise_word__risks,0.0
+premise_word__s about,0.0
+premise_word__s est,0.0
+premise_word__sadece,0.0
+premise_word__sasa,0.0
+premise_word__sat,0.0
+premise_word__sein,0.0
+premise_word__september,0.0
+premise_word__ses,0.0
+premise_word__shirika,0.0
+premise_word__si,0.0
+premise_word__sie,0.0
+premise_word__sio,0.0
+premise_word__sites,0.0
+premise_word__solo,0.0
+premise_word__speeches,0.0
+premise_word__stop,0.0
+premise_word__talking,0.0
+premise_word__tan,0.0
+premise_word__tham gia,0.0
+premise_word__that in,0.0
+premise_word__the final,0.0
+premise_word__the point,0.0
+premise_word__this time,0.0
+premise_word__thuật,0.0
+premise_word__thích,0.0
+premise_word__thường,0.0
+premise_word__todo,0.0
+premise_word__tofauti,0.0
+premise_word__together,0.0
+premise_word__total,0.0
+premise_word__tour,0.0
+premise_word__tout,0.0
+premise_word__towns,0.0
+premise_word__tìm,0.0
+premise_word__tình,0.0
+premise_word__tính,0.0
+premise_word__tôi,0.0
+premise_word__tất,0.0
+premise_word__tất cả,0.0
+premise_word__uzun,0.0
+premise_word__vile,0.0
+premise_word__viên,0.0
+premise_word__von,0.0
+premise_word__votre,0.0
+premise_word__vẫn,0.0
+premise_word__wa,0.0
+premise_word__waiting for,0.0
+premise_word__wenn,0.0
+premise_word__wenye,0.0
+premise_word__werden,0.0
+premise_word__wir,0.0
+premise_word__wirklich,0.0
+premise_word__with some,0.0
+premise_word__worry,0.0
+premise_word__wote,0.0
+premise_word__wurden,0.0
+premise_word__y lo,0.0
+premise_word__yani,0.0
+premise_word__yetu,0.0
+premise_word__you don,0.0
+premise_word__yousef,0.0
+premise_word__zaidi,0.0
+premise_word__zaidi ya,0.0
+premise_word__ça,0.0
+premise_word__ông,0.0
+premise_word__điểm,0.0
+premise_word__đáng,0.0
+premise_word__đó là,0.0
+premise_word__đối,0.0
+premise_word__độ,0.0
+premise_word__động,0.0
+premise_word__şekilde,0.0
+premise_word__şey,0.0
+premise_word__ước,0.0
+premise_word__ένας,0.0
+premise_word__έχω,0.0
+premise_word__ακόμα,0.0
+premise_word__αυτή,0.0
+premise_word__αυτή η,0.0
+premise_word__για την,0.0
+premise_word__γιατί,0.0
+premise_word__δεν,0.0
+premise_word__επειδή,0.0
+premise_word__καθώς,0.0
+premise_word__και να,0.0
+premise_word__με,0.0
+premise_word__μόνο,0.0
+premise_word__ο,0.0
+premise_word__πραγματικά,0.0
+premise_word__σαν,0.0
+premise_word__σε,0.0
+premise_word__στη,0.0
+premise_word__στο,0.0
+premise_word__τι,0.0
+premise_word__τους,0.0
+premise_word__τρόπο,0.0
+premise_word__όπου,0.0
+premise_word__όταν,0.0
+premise_word__беше,0.0
+premise_word__бы,0.0
+premise_word__быть,0.0
+premise_word__вам,0.0
+premise_word__време,0.0
+premise_word__всего,0.0
+premise_word__вы,0.0
+premise_word__го,0.0
+premise_word__для,0.0
+premise_word__добре,0.0
+premise_word__други,0.0
+premise_word__е,0.0
+premise_word__един,0.0
+premise_word__една,0.0
+premise_word__же,0.0
+premise_word__има,0.0
+premise_word__к,0.0
+premise_word__като,0.0
+premise_word__который,0.0
+premise_word__м,0.0
+premise_word__может,0.0
+premise_word__можно,0.0
+premise_word__му,0.0
+premise_word__нам,0.0
+premise_word__не,0.0
+premise_word__ни,0.0
+premise_word__но,0.0
+premise_word__ну,0.0
+premise_word__перед,0.0
+premise_word__под,0.0
+premise_word__при,0.0
+premise_word__просто,0.0
+premise_word__сегодня,0.0
+premise_word__също,0.0
+premise_word__тази,0.0
+premise_word__так,0.0
+premise_word__там,0.0
+premise_word__то,0.0
+premise_word__то что,0.0
+premise_word__того,0.0
+premise_word__тях,0.0
+premise_word__хазми,0.0
+premise_word__что я,0.0
+premise_word__чтобы,0.0
+premise_word__этого,0.0
+premise_word__أكثر,0.0
+premise_word__أو,0.0
+premise_word__أول,0.0
+premise_word__إذا,0.0
+premise_word__إلى,0.0
+premise_word__إنديانا,0.0
+premise_word__اب,0.0
+premise_word__التي,0.0
+premise_word__الذي,0.0
+premise_word__اگر,0.0
+premise_word__بالنسبة,0.0
+premise_word__بہت,0.0
+premise_word__تم,0.0
+premise_word__تک کہ,0.0
+premise_word__جيد,0.0
+premise_word__جیسے,0.0
+premise_word__دوبارہ,0.0
+premise_word__دیکھ,0.0
+premise_word__ربما,0.0
+premise_word__زندگی,0.0
+premise_word__ضرورت,0.0
+premise_word__في,0.0
+premise_word__كان,0.0
+premise_word__لدينا,0.0
+premise_word__ليس,0.0
+premise_word__لہذا,0.0
+premise_word__ما,0.0
+premise_word__موجود,0.0
+premise_word__نفس,0.0
+premise_word__هناك,0.0
+premise_word__هي,0.0
+premise_word__و,0.0
+premise_word__والے,0.0
+premise_word__ومن,0.0
+premise_word__يكون,0.0
+premise_word__يوم,0.0
+premise_word__ٹھیک ہے,0.0
+premise_word__پھر,0.0
+premise_word__کریں,0.0
+premise_word__کرے,0.0
+premise_word__گے,0.0
+premise_word__ہے,0.0
+premise_word__कभ,0.0
+premise_word__ख,0.0
+premise_word__ड ह,0.0
+premise_word__यम,0.0
+premise_word__श द,0.0
+premise_word__ก,0.0
+premise_word__ของ,0.0
+premise_word__ง,0.0
+premise_word__งก,0.0
+premise_word__งม,0.0
+premise_word__นเด,0.0
+premise_word__นเป,0.0
+premise_word__บ ต,0.0
+premise_word__ยม,0.0
+premise_word__ล,0.0
+premise_word__หน,0.0
+premise_word__อ ม,0.0
+premise_word__อนข,0.0
+premise_word__อให,0.0
+premise_word__าง,0.0
+premise_word__างท,0.0
+premise_word__าผ,0.0
+premise_word__าเป,0.0
+premise_word__เด,0.0
+premise_word__เป,0.0
+premise_word__แล,0.0
+premise_word__呃,0.0
+premise_word__嗯,0.0
+premise_char__ ali,0.0
+premise_char__ cho ,0.0
+premise_char__ là,0.0
+premise_char__ кот,0.0
+premise_char__ кото,0.0
+premise_char__ ، ,0.0
+premise_char__ ال,0.0
+premise_char__ الت,0.0
+premise_char__ دو,0.0
+premise_char__ बा,0.0
+premise_char__i z,0.0
+premise_char__iên,0.0
+premise_char__iên ,0.0
+premise_char__iği,0.0
+premise_char__o y,0.0
+premise_char__tôi,0.0
+premise_char__ông,0.0
+premise_char__με ,0.0
+premise_char__ος ,0.0
+premise_char__ους ,0.0
+premise_char__ς τ,0.0
+premise_char__υς ,0.0
+premise_char__ато,0.0
+premise_char__котор,0.0
+premise_char__льн,0.0
+premise_char__нал,0.0
+premise_char__не ,0.0
+"premise_char__о, ",0.0
+premise_char__ска,0.0
+premise_char__ше ,0.0
+premise_char__الت,0.0
+premise_char__بال,0.0
+premise_char__جان,0.0
+premise_char__ذا ,0.0
+premise_char__ن ا,0.0
+premise_char__ن ال,0.0
+premise_char__นกา,0.0
+premise_char__นการ,0.0
+premise_char__นที,0.0
+premise_char__นที่,0.0
+premise_char__นั้,0.0
+premise_char__นั้น,0.0
+premise_char__ประ,0.0
+premise_char__ื่อ,0.0
+hypothesis_word__000,0.0
+hypothesis_word__1,0.0
+hypothesis_word__10,0.0
+hypothesis_word__10 000,0.0
+hypothesis_word__100,0.0
+hypothesis_word__100 000,0.0
+hypothesis_word__1000,0.0
+hypothesis_word__100000,0.0
+hypothesis_word__11,0.0
+hypothesis_word__12,0.0
+hypothesis_word__13,0.0
+hypothesis_word__17,0.0
+hypothesis_word__1996,0.0
+hypothesis_word__20,0.0
+hypothesis_word__200,0.0
+hypothesis_word__2000,0.0
+hypothesis_word__25,0.0
+hypothesis_word__27,0.0
+hypothesis_word__300,0.0
+hypothesis_word__4,0.0
+hypothesis_word__5,0.0
+hypothesis_word__500,0.0
+hypothesis_word__a,0.0
+hypothesis_word__a day,0.0
+hypothesis_word__a little,0.0
+hypothesis_word__a los,0.0
+hypothesis_word__a lot,0.0
+hypothesis_word__a major,0.0
+hypothesis_word__a number,0.0
+hypothesis_word__a program,0.0
+hypothesis_word__a really,0.0
+hypothesis_word__a single,0.0
+hypothesis_word__a été,0.0
+hypothesis_word__about how,0.0
+hypothesis_word__above,0.0
+hypothesis_word__above the,0.0
+hypothesis_word__absolutely,0.0
+hypothesis_word__accurate,0.0
+hypothesis_word__action,0.0
+hypothesis_word__actually,0.0
+hypothesis_word__add,0.0
+hypothesis_word__address,0.0
+hypothesis_word__adrin was,0.0
+hypothesis_word__aegean,0.0
+hypothesis_word__against,0.0
+hypothesis_word__against the,0.0
+hypothesis_word__agreed with,0.0
+hypothesis_word__al,0.0
+hypothesis_word__alikuwa,0.0
+hypothesis_word__alisema,0.0
+hypothesis_word__all,0.0
+hypothesis_word__all of,0.0
+hypothesis_word__all year,0.0
+hypothesis_word__allow,0.0
+hypothesis_word__allowance,0.0
+hypothesis_word__along the,0.0
+hypothesis_word__already,0.0
+hypothesis_word__also,0.0
+hypothesis_word__although,0.0
+hypothesis_word__always,0.0
+hypothesis_word__always been,0.0
+hypothesis_word__am not,0.0
+hypothesis_word__amazing,0.0
+hypothesis_word__an old,0.0
+hypothesis_word__analytical,0.0
+hypothesis_word__and has,0.0
+hypothesis_word__and i,0.0
+hypothesis_word__and it,0.0
+hypothesis_word__and never,0.0
+hypothesis_word__and not,0.0
+hypothesis_word__and other,0.0
+hypothesis_word__and you,0.0
+hypothesis_word__anh ấy,0.0
+hypothesis_word__année,0.0
+hypothesis_word__any,0.0
+hypothesis_word__any other,0.0
+hypothesis_word__anymore,0.0
+hypothesis_word__anything,0.0
+hypothesis_word__approximately,0.0
+hypothesis_word__are at,0.0
+hypothesis_word__are for,0.0
+hypothesis_word__are many,0.0
+hypothesis_word__are no,0.0
+hypothesis_word__are not,0.0
+hypothesis_word__are often,0.0
+hypothesis_word__are only,0.0
+hypothesis_word__are some,0.0
+hypothesis_word__are the,0.0
+hypothesis_word__are very,0.0
+hypothesis_word__are you,0.0
+hypothesis_word__aren,0.0
+hypothesis_word__aren t,0.0
+hypothesis_word__arts,0.0
+hypothesis_word__as long,0.0
+hypothesis_word__as well,0.0
+hypothesis_word__assumed,0.0
+hypothesis_word__assumptions,0.0
+hypothesis_word__at all,0.0
+hypothesis_word__at her,0.0
+hypothesis_word__au,0.0
+hypothesis_word__aucune,0.0
+hypothesis_word__audience,0.0
+hypothesis_word__autres,0.0
+hypothesis_word__aux,0.0
+hypothesis_word__avoided,0.0
+hypothesis_word__aware,0.0
+hypothesis_word__awful,0.0
+hypothesis_word__b,0.0
+hypothesis_word__bao,0.0
+hypothesis_word__bao giờ,0.0
+hypothesis_word__barely,0.0
+hypothesis_word__base,0.0
+hypothesis_word__baseball,0.0
+hypothesis_word__bazı,0.0
+hypothesis_word__başka,0.0
+hypothesis_word__be,0.0
+hypothesis_word__be available,0.0
+hypothesis_word__be found,0.0
+hypothesis_word__be seen,0.0
+hypothesis_word__beach,0.0
+hypothesis_word__beaucoup,0.0
+hypothesis_word__beaucoup de,0.0
+hypothesis_word__beautiful,0.0
+hypothesis_word__became,0.0
+hypothesis_word__because,0.0
+hypothesis_word__because i,0.0
+hypothesis_word__because it,0.0
+hypothesis_word__because the,0.0
+hypothesis_word__because they,0.0
+hypothesis_word__because you,0.0
+hypothesis_word__been a,0.0
+hypothesis_word__before,0.0
+hypothesis_word__bei,0.0
+hypothesis_word__ben,0.0
+hypothesis_word__better,0.0
+hypothesis_word__beyond,0.0
+hypothesis_word__big,0.0
+hypothesis_word__birçok,0.0
+hypothesis_word__bit,0.0
+hypothesis_word__biết,0.0
+hypothesis_word__bland,0.0
+hypothesis_word__boat,0.0
+hypothesis_word__books,0.0
+hypothesis_word__both,0.0
+hypothesis_word__bother,0.0
+hypothesis_word__broken,0.0
+hypothesis_word__but,0.0
+hypothesis_word__but it,0.0
+hypothesis_word__but not,0.0
+hypothesis_word__buy,0.0
+hypothesis_word__by,0.0
+hypothesis_word__by the,0.0
+hypothesis_word__bài,0.0
+hypothesis_word__bán,0.0
+hypothesis_word__bạn,0.0
+hypothesis_word__c est,0.0
+hypothesis_word__calm,0.0
+hypothesis_word__campaign,0.0
+hypothesis_word__can,0.0
+hypothesis_word__can be,0.0
+hypothesis_word__can not,0.0
+hypothesis_word__capable,0.0
+hypothesis_word__captain,0.0
+hypothesis_word__car,0.0
+hypothesis_word__care about,0.0
+hypothesis_word__cases,0.0
+hypothesis_word__center,0.0
+hypothesis_word__certain,0.0
+hypothesis_word__chaque,0.0
+hypothesis_word__chemicals,0.0
+hypothesis_word__chiếc,0.0
+hypothesis_word__chiếc xe,0.0
+hypothesis_word__cho,0.0
+hypothesis_word__chochote,0.0
+hypothesis_word__choice,0.0
+hypothesis_word__chuyện,0.0
+hypothesis_word__chúng tôi,0.0
+hypothesis_word__chưa,0.0
+hypothesis_word__chưa bao,0.0
+hypothesis_word__chỉ,0.0
+hypothesis_word__cia,0.0
+hypothesis_word__cinco,0.0
+hypothesis_word__clinton s,0.0
+hypothesis_word__close,0.0
+hypothesis_word__close to,0.0
+hypothesis_word__closed,0.0
+hypothesis_word__cnn,0.0
+hypothesis_word__coffee,0.0
+hypothesis_word__come,0.0
+hypothesis_word__coming,0.0
+hypothesis_word__committed,0.0
+hypothesis_word__companies,0.0
+hypothesis_word__compared,0.0
+hypothesis_word__compared to,0.0
+hypothesis_word__completely,0.0
+hypothesis_word__con,0.0
+hypothesis_word__concerning,0.0
+hypothesis_word__construction,0.0
+hypothesis_word__cook,0.0
+hypothesis_word__core,0.0
+hypothesis_word__corner,0.0
+hypothesis_word__corruption,0.0
+hypothesis_word__countries,0.0
+hypothesis_word__course,0.0
+hypothesis_word__course of,0.0
+hypothesis_word__created,0.0
+hypothesis_word__crime,0.0
+hypothesis_word__critics,0.0
+hypothesis_word__cuba,0.0
+hypothesis_word__cultural,0.0
+hypothesis_word__current,0.0
+hypothesis_word__cách,0.0
+hypothesis_word__có một,0.0
+hypothesis_word__cô,0.0
+hypothesis_word__cô ấy,0.0
+hypothesis_word__công,0.0
+hypothesis_word__cũng,0.0
+hypothesis_word__cả,0.0
+hypothesis_word__cần,0.0
+hypothesis_word__cử,0.0
+hypothesis_word__d une,0.0
+hypothesis_word__daha,0.0
+hypothesis_word__daha fazla,0.0
+hypothesis_word__dangerous,0.0
+hypothesis_word__day,0.0
+hypothesis_word__dead,0.0
+hypothesis_word__debt,0.0
+hypothesis_word__decrease,0.0
+hypothesis_word__defeated,0.0
+hypothesis_word__definitely,0.0
+hypothesis_word__definitely not,0.0
+hypothesis_word__delivery,0.0
+hypothesis_word__den,0.0
+hypothesis_word__des,0.0
+hypothesis_word__designs,0.0
+hypothesis_word__determine,0.0
+hypothesis_word__deux,0.0
+hypothesis_word__değil,0.0
+hypothesis_word__did not,0.0
+hypothesis_word__diese,0.0
+hypothesis_word__difficult,0.0
+hypothesis_word__difficult to,0.0
+hypothesis_word__discuss,0.0
+hypothesis_word__do,0.0
+hypothesis_word__do anything,0.0
+hypothesis_word__do not,0.0
+hypothesis_word__do that,0.0
+hypothesis_word__do with,0.0
+hypothesis_word__do you,0.0
+hypothesis_word__doctor,0.0
+hypothesis_word__documents,0.0
+hypothesis_word__does,0.0
+hypothesis_word__does not,0.0
+hypothesis_word__doesn,0.0
+hypothesis_word__doesn t,0.0
+hypothesis_word__don,0.0
+hypothesis_word__don t,0.0
+hypothesis_word__dont,0.0
+hypothesis_word__doro,0.0
+hypothesis_word__dry,0.0
+hypothesis_word__due,0.0
+hypothesis_word__due to,0.0
+hypothesis_word__dull,0.0
+hypothesis_word__dân,0.0
+hypothesis_word__dẫn,0.0
+hypothesis_word__dặm,0.0
+hypothesis_word__dịch,0.0
+hypothesis_word__e,0.0
+hypothesis_word__each,0.0
+hypothesis_word__easier,0.0
+hypothesis_word__economists,0.0
+hypothesis_word__edinburgh,0.0
+hypothesis_word__educated,0.0
+hypothesis_word__el,0.0
+hypothesis_word__elaborate,0.0
+hypothesis_word__elle,0.0
+hypothesis_word__elle n,0.0
+hypothesis_word__empty,0.0
+hypothesis_word__en el,0.0
+hypothesis_word__en un,0.0
+hypothesis_word__end of,0.0
+hypothesis_word__enough to,0.0
+hypothesis_word__entre,0.0
+hypothesis_word__equipment,0.0
+hypothesis_word__era,0.0
+hypothesis_word__es gibt,0.0
+hypothesis_word__es war,0.0
+hypothesis_word__est la,0.0
+hypothesis_word__estado,0.0
+hypothesis_word__estado en,0.0
+hypothesis_word__este,0.0
+hypothesis_word__estimate,0.0
+hypothesis_word__estos,0.0
+hypothesis_word__et,0.0
+hypothesis_word__et la,0.0
+hypothesis_word__etmek,0.0
+hypothesis_word__europe,0.0
+hypothesis_word__ever,0.0
+hypothesis_word__every year,0.0
+hypothesis_word__everyone,0.0
+hypothesis_word__everything,0.0
+hypothesis_word__everything is,0.0
+hypothesis_word__exactly,0.0
+hypothesis_word__example,0.0
+hypothesis_word__exceed,0.0
+hypothesis_word__excited,0.0
+hypothesis_word__execution,0.0
+hypothesis_word__expect,0.0
+hypothesis_word__expensive,0.0
+hypothesis_word__exterior,0.0
+hypothesis_word__eye,0.0
+hypothesis_word__factory,0.0
+hypothesis_word__fair,0.0
+hypothesis_word__far from,0.0
+hypothesis_word__farm,0.0
+hypothesis_word__father,0.0
+hypothesis_word__feature,0.0
+hypothesis_word__features,0.0
+hypothesis_word__fedha,0.0
+hypothesis_word__feet,0.0
+hypothesis_word__fell,0.0
+hypothesis_word__figure,0.0
+hypothesis_word__fishing,0.0
+hypothesis_word__five,0.0
+hypothesis_word__fixed,0.0
+hypothesis_word__flood,0.0
+hypothesis_word__floor,0.0
+hypothesis_word__focus,0.0
+hypothesis_word__for one,0.0
+hypothesis_word__for some,0.0
+hypothesis_word__for them,0.0
+hypothesis_word__for years,0.0
+hypothesis_word__forever,0.0
+hypothesis_word__forth,0.0
+hypothesis_word__france,0.0
+hypothesis_word__friends,0.0
+hypothesis_word__from all,0.0
+hypothesis_word__from other,0.0
+hypothesis_word__gab,0.0
+hypothesis_word__game,0.0
+hypothesis_word__generally,0.0
+hypothesis_word__get,0.0
+hypothesis_word__get along,0.0
+hypothesis_word__get involved,0.0
+hypothesis_word__gets,0.0
+hypothesis_word__getting,0.0
+hypothesis_word__gia,0.0
+hypothesis_word__gibt,0.0
+hypothesis_word__giờ,0.0
+hypothesis_word__global,0.0
+hypothesis_word__go with,0.0
+hypothesis_word__good,0.0
+hypothesis_word__got,0.0
+hypothesis_word__great for,0.0
+hypothesis_word__group,0.0
+hypothesis_word__group was,0.0
+hypothesis_word__guess it,0.0
+hypothesis_word__gì,0.0
+hypothesis_word__gì về,0.0
+hypothesis_word__góp,0.0
+hypothesis_word__gün,0.0
+hypothesis_word__gần,0.0
+hypothesis_word__gặp,0.0
+hypothesis_word__ha,0.0
+hypothesis_word__haben,0.0
+hypothesis_word__had,0.0
+hypothesis_word__had been,0.0
+hypothesis_word__had no,0.0
+hypothesis_word__hakuna,0.0
+hypothesis_word__hakuwa,0.0
+hypothesis_word__hala,0.0
+hypothesis_word__half,0.0
+hypothesis_word__half of,0.0
+hypothesis_word__han,0.0
+hypothesis_word__happy to,0.0
+hypothesis_word__has never,0.0
+hypothesis_word__has no,0.0
+hypothesis_word__has over,0.0
+hypothesis_word__has the,0.0
+hypothesis_word__has to,0.0
+hypothesis_word__hate,0.0
+hypothesis_word__hated,0.0
+hypothesis_word__hatte,0.0
+hypothesis_word__hatten,0.0
+hypothesis_word__have any,0.0
+hypothesis_word__have never,0.0
+hypothesis_word__have no,0.0
+hypothesis_word__have taken,0.0
+hypothesis_word__haven t,0.0
+hypothesis_word__hawaii became,0.0
+hypothesis_word__hawana,0.0
+hypothesis_word__hazmi,0.0
+hypothesis_word__he d,0.0
+hypothesis_word__he did,0.0
+hypothesis_word__he saw,0.0
+hypothesis_word__heat,0.0
+hypothesis_word__heavily,0.0
+hypothesis_word__help,0.0
+hypothesis_word__her,0.0
+hypothesis_word__her zaman,0.0
+hypothesis_word__heritage,0.0
+hypothesis_word__hic,0.0
+hypothesis_word__highest,0.0
+hypothesis_word__highway,0.0
+hypothesis_word__hii,0.0
+hypothesis_word__his face,0.0
+hypothesis_word__his life,0.0
+hypothesis_word__hit,0.0
+hypothesis_word__hiyo,0.0
+hypothesis_word__hiç,0.0
+hypothesis_word__hiçbir,0.0
+hypothesis_word__hiçbir zaman,0.0
+hypothesis_word__hold,0.0
+hypothesis_word__holistic,0.0
+hypothesis_word__honolulu,0.0
+hypothesis_word__horrible,0.0
+hypothesis_word__horror,0.0
+hypothesis_word__hospital,0.0
+hypothesis_word__hotels,0.0
+hypothesis_word__hours,0.0
+hypothesis_word__hubo,0.0
+hypothesis_word__huko,0.0
+hypothesis_word__huwa,0.0
+hypothesis_word__hóa,0.0
+hypothesis_word__hơi,0.0
+hypothesis_word__hơn,0.0
+hypothesis_word__i believe,0.0
+hypothesis_word__i do,0.0
+hypothesis_word__i enjoy,0.0
+hypothesis_word__i haven,0.0
+hypothesis_word__i knew,0.0
+hypothesis_word__i know,0.0
+hypothesis_word__i like,0.0
+hypothesis_word__i ll,0.0
+hypothesis_word__i need,0.0
+hypothesis_word__i never,0.0
+hypothesis_word__i used,0.0
+hypothesis_word__i won,0.0
+hypothesis_word__idea,0.0
+hypothesis_word__identified,0.0
+hypothesis_word__if,0.0
+hypothesis_word__if it,0.0
+hypothesis_word__if they,0.0
+hypothesis_word__if we,0.0
+hypothesis_word__ihres,0.0
+hypothesis_word__il y,0.0
+hypothesis_word__ilikuwa,0.0
+hypothesis_word__ils,0.0
+hypothesis_word__immediately,0.0
+hypothesis_word__important to,0.0
+hypothesis_word__improved,0.0
+hypothesis_word__in 1996,0.0
+hypothesis_word__in 2000,0.0
+hypothesis_word__in any,0.0
+hypothesis_word__in dallas,0.0
+hypothesis_word__in der,0.0
+hypothesis_word__in every,0.0
+hypothesis_word__in honolulu,0.0
+hypothesis_word__in italy,0.0
+hypothesis_word__in order,0.0
+hypothesis_word__in spain,0.0
+hypothesis_word__ina,0.0
+hypothesis_word__inc,0.0
+hypothesis_word__include the,0.0
+hypothesis_word__including,0.0
+hypothesis_word__including the,0.0
+hypothesis_word__increase,0.0
+hypothesis_word__información,0.0
+hypothesis_word__information is,0.0
+hypothesis_word__informations,0.0
+hypothesis_word__insanlar,0.0
+hypothesis_word__insanların,0.0
+hypothesis_word__instance,0.0
+hypothesis_word__interesting to,0.0
+hypothesis_word__involved in,0.0
+hypothesis_word__is a,0.0
+hypothesis_word__is an,0.0
+hypothesis_word__is good,0.0
+hypothesis_word__is important,0.0
+hypothesis_word__is in,0.0
+hypothesis_word__is located,0.0
+hypothesis_word__is meant,0.0
+hypothesis_word__is never,0.0
+hypothesis_word__is no,0.0
+hypothesis_word__is not,0.0
+hypothesis_word__is nothing,0.0
+hypothesis_word__is only,0.0
+hypothesis_word__is open,0.0
+hypothesis_word__is possible,0.0
+hypothesis_word__is so,0.0
+hypothesis_word__is the,0.0
+hypothesis_word__is very,0.0
+hypothesis_word__isn,0.0
+hypothesis_word__isn t,0.0
+hypothesis_word__ist ein,0.0
+hypothesis_word__istiyor,0.0
+hypothesis_word__it all,0.0
+hypothesis_word__it can,0.0
+hypothesis_word__it doesn,0.0
+hypothesis_word__it had,0.0
+hypothesis_word__it in,0.0
+hypothesis_word__it may,0.0
+hypothesis_word__it might,0.0
+hypothesis_word__it takes,0.0
+hypothesis_word__it wasn,0.0
+hypothesis_word__italy,0.0
+hypothesis_word__için çok,0.0
+hypothesis_word__jamais,0.0
+hypothesis_word__james,0.0
+hypothesis_word__je n,0.0
+hypothesis_word__je ne,0.0
+hypothesis_word__julius,0.0
+hypothesis_word__juu,0.0
+hypothesis_word__juu sana,0.0
+hypothesis_word__kabisa,0.0
+hypothesis_word__kadar,0.0
+hypothesis_word__kazi,0.0
+hypothesis_word__ke,0.0
+hypothesis_word__keine,0.0
+hypothesis_word__kennedy,0.0
+hypothesis_word__kept,0.0
+hypothesis_word__kept her,0.0
+hypothesis_word__khi,0.0
+hypothesis_word__khu vực,0.0
+hypothesis_word__không,0.0
+hypothesis_word__không ai,0.0
+hypothesis_word__không biết,0.0
+hypothesis_word__không có,0.0
+hypothesis_word__kids to,0.0
+hypothesis_word__kill,0.0
+hypothesis_word__kind,0.0
+hypothesis_word__kitap,0.0
+hypothesis_word__kiểm,0.0
+hypothesis_word__kiểm soát,0.0
+hypothesis_word__knife,0.0
+hypothesis_word__know,0.0
+hypothesis_word__know everything,0.0
+hypothesis_word__know exactly,0.0
+hypothesis_word__know it,0.0
+hypothesis_word__know that,0.0
+hypothesis_word__know what,0.0
+hypothesis_word__knowledge,0.0
+hypothesis_word__known,0.0
+hypothesis_word__ko,0.0
+hypothesis_word__koi,0.0
+hypothesis_word__kommen,0.0
+hypothesis_word__ksm,0.0
+hypothesis_word__kufanya,0.0
+hypothesis_word__kuhusu,0.0
+hypothesis_word__kujifunza,0.0
+hypothesis_word__kule,0.0
+hypothesis_word__kuliko,0.0
+hypothesis_word__kuna,0.0
+hypothesis_word__kupata,0.0
+hypothesis_word__kuwa,0.0
+hypothesis_word__kwenye,0.0
+hypothesis_word__kế,0.0
+hypothesis_word__kỳ,0.0
+hypothesis_word__l année,0.0
+hypothesis_word__la plupart,0.0
+hypothesis_word__la ville,0.0
+hypothesis_word__lack,0.0
+hypothesis_word__lack of,0.0
+hypothesis_word__lacked,0.0
+hypothesis_word__largest,0.0
+hypothesis_word__las vegas,0.0
+hypothesis_word__lasted,0.0
+hypothesis_word__late,0.0
+hypothesis_word__lax,0.0
+hypothesis_word__le,0.0
+hypothesis_word__leaned,0.0
+hypothesis_word__left the,0.0
+hypothesis_word__less,0.0
+hypothesis_word__let,0.0
+hypothesis_word__leurs,0.0
+hypothesis_word__like he,0.0
+hypothesis_word__likely,0.0
+hypothesis_word__likes,0.0
+hypothesis_word__listen,0.0
+hypothesis_word__lists,0.0
+hypothesis_word__living,0.0
+hypothesis_word__living in,0.0
+hypothesis_word__livre,0.0
+hypothesis_word__ll,0.0
+hypothesis_word__located,0.0
+hypothesis_word__located there,0.0
+hypothesis_word__long as,0.0
+hypothesis_word__longer,0.0
+hypothesis_word__look at,0.0
+hypothesis_word__looking,0.0
+hypothesis_word__los,0.0
+hypothesis_word__los niños,0.0
+hypothesis_word__lot,0.0
+hypothesis_word__lot of,0.0
+hypothesis_word__louis,0.0
+hypothesis_word__love,0.0
+hypothesis_word__loved,0.0
+hypothesis_word__lovely,0.0
+hypothesis_word__loves,0.0
+hypothesis_word__lower,0.0
+hypothesis_word__luxury,0.0
+hypothesis_word__làm,0.0
+hypothesis_word__lý,0.0
+hypothesis_word__lời,0.0
+hypothesis_word__lợi,0.0
+hypothesis_word__madrid,0.0
+hypothesis_word__mai,0.0
+hypothesis_word__mais,0.0
+hypothesis_word__make,0.0
+hypothesis_word__make it,0.0
+hypothesis_word__make sure,0.0
+hypothesis_word__make the,0.0
+hypothesis_word__many,0.0
+hypothesis_word__many other,0.0
+hypothesis_word__many people,0.0
+hypothesis_word__mara,0.0
+hypothesis_word__may,0.0
+hypothesis_word__may be,0.0
+hypothesis_word__may have,0.0
+hypothesis_word__meli,0.0
+hypothesis_word__menos,0.0
+hypothesis_word__method,0.0
+hypothesis_word__mexico,0.0
+hypothesis_word__miaka,0.0
+hypothesis_word__michael,0.0
+hypothesis_word__might,0.0
+hypothesis_word__might be,0.0
+hypothesis_word__mile,0.0
+hypothesis_word__minutes,0.0
+hypothesis_word__model is,0.0
+hypothesis_word__modern,0.0
+hypothesis_word__months,0.0
+hypothesis_word__morning,0.0
+hypothesis_word__most,0.0
+hypothesis_word__movement,0.0
+hypothesis_word__mozart,0.0
+hypothesis_word__mtu,0.0
+hypothesis_word__much as,0.0
+hypothesis_word__muchas,0.0
+hypothesis_word__mucho,0.0
+hypothesis_word__multiple,0.0
+hypothesis_word__museum,0.0
+hypothesis_word__muy,0.0
+hypothesis_word__mystery,0.0
+hypothesis_word__mình,0.0
+hypothesis_word__một,0.0
+hypothesis_word__một số,0.0
+hypothesis_word__n,0.0
+hypothesis_word__n a,0.0
+hypothesis_word__n ai,0.0
+hypothesis_word__n est,0.0
+hypothesis_word__n ont,0.0
+hypothesis_word__nada,0.0
+hypothesis_word__nadie,0.0
+hypothesis_word__nahi hai,0.0
+hypothesis_word__named,0.0
+hypothesis_word__nba,0.0
+hypothesis_word__ne,0.0
+hypothesis_word__ne peut,0.0
+hypothesis_word__needed,0.0
+hypothesis_word__needed to,0.0
+hypothesis_word__needs,0.0
+hypothesis_word__needs to,0.0
+hypothesis_word__never been,0.0
+hypothesis_word__nghĩ,0.0
+hypothesis_word__nhiều,0.0
+hypothesis_word__nhưng,0.0
+hypothesis_word__nhất,0.0
+hypothesis_word__nie,0.0
+hypothesis_word__ningún,0.0
+hypothesis_word__no,0.0
+hypothesis_word__no hay,0.0
+hypothesis_word__no one,0.0
+hypothesis_word__no way,0.0
+hypothesis_word__nobody,0.0
+hypothesis_word__none,0.0
+hypothesis_word__none of,0.0
+hypothesis_word__nos,0.0
+hypothesis_word__not,0.0
+hypothesis_word__not a,0.0
+hypothesis_word__not able,0.0
+hypothesis_word__not allowed,0.0
+hypothesis_word__not be,0.0
+hypothesis_word__not being,0.0
+hypothesis_word__not for,0.0
+hypothesis_word__not go,0.0
+hypothesis_word__not going,0.0
+hypothesis_word__not have,0.0
+hypothesis_word__not need,0.0
+hypothesis_word__not related,0.0
+hypothesis_word__not something,0.0
+hypothesis_word__not sure,0.0
+hypothesis_word__not the,0.0
+hypothesis_word__nothing,0.0
+hypothesis_word__nothing to,0.0
+hypothesis_word__noticeable,0.0
+hypothesis_word__nunca,0.0
+hypothesis_word__nur,0.0
+hypothesis_word__nypd,0.0
+hypothesis_word__nzuri,0.0
+hypothesis_word__nào,0.0
+hypothesis_word__nói rằng,0.0
+hypothesis_word__nước,0.0
+hypothesis_word__oder,0.0
+hypothesis_word__of all,0.0
+hypothesis_word__of an,0.0
+hypothesis_word__of course,0.0
+hypothesis_word__of its,0.0
+hypothesis_word__of life,0.0
+hypothesis_word__of other,0.0
+hypothesis_word__of their,0.0
+hypothesis_word__of time,0.0
+hypothesis_word__ogle,0.0
+hypothesis_word__oh,0.0
+hypothesis_word__olarak,0.0
+hypothesis_word__olmak,0.0
+hypothesis_word__on it,0.0
+hypothesis_word__on the,0.0
+hypothesis_word__ones,0.0
+hypothesis_word__only one,0.0
+hypothesis_word__only way,0.0
+hypothesis_word__ont pas,0.0
+hypothesis_word__onu,0.0
+hypothesis_word__onun,0.0
+hypothesis_word__operating,0.0
+hypothesis_word__opinion,0.0
+hypothesis_word__option,0.0
+hypothesis_word__or,0.0
+hypothesis_word__order,0.0
+hypothesis_word__order to,0.0
+hypothesis_word__other,0.0
+hypothesis_word__our,0.0
+hypothesis_word__out for,0.0
+hypothesis_word__over,0.0
+hypothesis_word__painted,0.0
+hypothesis_word__palace,0.0
+hypothesis_word__paper,0.0
+hypothesis_word__para,0.0
+hypothesis_word__park,0.0
+hypothesis_word__pas de,0.0
+hypothesis_word__people,0.0
+hypothesis_word__people to,0.0
+hypothesis_word__people were,0.0
+hypothesis_word__people will,0.0
+hypothesis_word__per,0.0
+hypothesis_word__percent of,0.0
+hypothesis_word__perfect,0.0
+hypothesis_word__perfectly,0.0
+hypothesis_word__perform,0.0
+hypothesis_word__person,0.0
+hypothesis_word__pesa,0.0
+hypothesis_word__peut être,0.0
+hypothesis_word__play,0.0
+hypothesis_word__played,0.0
+hypothesis_word__plupart,0.0
+hypothesis_word__plus,0.0
+hypothesis_word__point,0.0
+hypothesis_word__policies,0.0
+hypothesis_word__poor,0.0
+hypothesis_word__por,0.0
+hypothesis_word__possibility,0.0
+hypothesis_word__possible,0.0
+hypothesis_word__post,0.0
+hypothesis_word__preferred,0.0
+hypothesis_word__presidential,0.0
+hypothesis_word__pretty,0.0
+hypothesis_word__prevent,0.0
+hypothesis_word__prices,0.0
+hypothesis_word__proposal,0.0
+hypothesis_word__protect,0.0
+hypothesis_word__publish,0.0
+hypothesis_word__published,0.0
+hypothesis_word__pueden,0.0
+hypothesis_word__que je,0.0
+hypothesis_word__que le,0.0
+hypothesis_word__que se,0.0
+hypothesis_word__quelques,0.0
+hypothesis_word__questions can,0.0
+hypothesis_word__quickly,0.0
+hypothesis_word__quite,0.0
+hypothesis_word__quyên,0.0
+hypothesis_word__quyên góp,0.0
+hypothesis_word__quá,0.0
+hypothesis_word__race,0.0
+hypothesis_word__rain,0.0
+hypothesis_word__rate,0.0
+hypothesis_word__rather,0.0
+hypothesis_word__rather than,0.0
+hypothesis_word__rağmen,0.0
+hypothesis_word__re,0.0
+hypothesis_word__reading,0.0
+hypothesis_word__realize,0.0
+hypothesis_word__recent,0.0
+hypothesis_word__refuse,0.0
+hypothesis_word__refused,0.0
+hypothesis_word__refused to,0.0
+hypothesis_word__regardless,0.0
+hypothesis_word__region,0.0
+hypothesis_word__remained,0.0
+hypothesis_word__remember,0.0
+hypothesis_word__reporting,0.0
+hypothesis_word__requesters,0.0
+hypothesis_word__require,0.0
+hypothesis_word__researchers,0.0
+hypothesis_word__responded,0.0
+hypothesis_word__rest,0.0
+hypothesis_word__retirement,0.0
+hypothesis_word__rien,0.0
+hypothesis_word__ritz,0.0
+hypothesis_word__rivers,0.0
+hypothesis_word__rooms,0.0
+hypothesis_word__round,0.0
+hypothesis_word__rất,0.0
+hypothesis_word__s not,0.0
+hypothesis_word__sa,0.0
+hypothesis_word__sabbath,0.0
+hypothesis_word__sadece,0.0
+hypothesis_word__said that,0.0
+hypothesis_word__san,0.0
+hypothesis_word__san doro,0.0
+hypothesis_word__sat,0.0
+hypothesis_word__saved,0.0
+hypothesis_word__scotland,0.0
+hypothesis_word__seated,0.0
+hypothesis_word__secret,0.0
+hypothesis_word__see that,0.0
+hypothesis_word__selling,0.0
+hypothesis_word__senate,0.0
+hypothesis_word__sense,0.0
+hypothesis_word__serious,0.0
+hypothesis_word__serve,0.0
+hypothesis_word__several times,0.0
+hypothesis_word__she would,0.0
+hypothesis_word__shop,0.0
+hypothesis_word__sie,0.0
+hypothesis_word__significant,0.0
+hypothesis_word__siku,0.0
+hypothesis_word__similar,0.0
+hypothesis_word__since i,0.0
+hypothesis_word__sind,0.0
+hypothesis_word__single,0.0
+hypothesis_word__slaves,0.0
+hypothesis_word__smaller,0.0
+hypothesis_word__smoking,0.0
+hypothesis_word__sobre,0.0
+hypothesis_word__sollte,0.0
+hypothesis_word__solo,0.0
+hypothesis_word__some,0.0
+hypothesis_word__some of,0.0
+hypothesis_word__some people,0.0
+hypothesis_word__someone,0.0
+hypothesis_word__something,0.0
+hypothesis_word__something that,0.0
+hypothesis_word__sometimes,0.0
+hypothesis_word__son,0.0
+hypothesis_word__soon,0.0
+hypothesis_word__sought,0.0
+hypothesis_word__sound,0.0
+hypothesis_word__space,0.0
+hypothesis_word__spanish,0.0
+hypothesis_word__speeches,0.0
+hypothesis_word__spend,0.0
+hypothesis_word__sports,0.0
+hypothesis_word__st,0.0
+hypothesis_word__stand,0.0
+hypothesis_word__standards,0.0
+hypothesis_word__standing,0.0
+hypothesis_word__stations,0.0
+hypothesis_word__statues,0.0
+hypothesis_word__stay,0.0
+hypothesis_word__stay in,0.0
+hypothesis_word__stayed,0.0
+hypothesis_word__still,0.0
+hypothesis_word__stop,0.0
+hypothesis_word__su,0.0
+hypothesis_word__subject,0.0
+hypothesis_word__sugar,0.0
+hypothesis_word__suggest,0.0
+hypothesis_word__suggest that,0.0
+hypothesis_word__suis,0.0
+hypothesis_word__sur l,0.0
+hypothesis_word__surface,0.0
+hypothesis_word__survive,0.0
+hypothesis_word__swinging,0.0
+hypothesis_word__swords,0.0
+hypothesis_word__system,0.0
+hypothesis_word__system is,0.0
+hypothesis_word__sân,0.0
+hypothesis_word__sơ,0.0
+hypothesis_word__số,0.0
+hypothesis_word__sức,0.0
+hypothesis_word__t,0.0
+hypothesis_word__t a,0.0
+hypothesis_word__t afford,0.0
+hypothesis_word__t allow,0.0
+hypothesis_word__t any,0.0
+hypothesis_word__t bother,0.0
+hypothesis_word__t have,0.0
+hypothesis_word__t hold,0.0
+hypothesis_word__t much,0.0
+hypothesis_word__t need,0.0
+hypothesis_word__t see,0.0
+hypothesis_word__t think,0.0
+hypothesis_word__t work,0.0
+hypothesis_word__takes,0.0
+hypothesis_word__talked,0.0
+hypothesis_word__tarafından,0.0
+hypothesis_word__taxes,0.0
+hypothesis_word__terrible,0.0
+hypothesis_word__tham,0.0
+hypothesis_word__than,0.0
+hypothesis_word__than any,0.0
+hypothesis_word__than the,0.0
+hypothesis_word__that,0.0
+hypothesis_word__that are,0.0
+hypothesis_word__that can,0.0
+hypothesis_word__that everything,0.0
+hypothesis_word__that had,0.0
+hypothesis_word__that i,0.0
+hypothesis_word__that isn,0.0
+hypothesis_word__that the,0.0
+hypothesis_word__that were,0.0
+hypothesis_word__the audience,0.0
+hypothesis_word__the author,0.0
+hypothesis_word__the commission,0.0
+hypothesis_word__the company,0.0
+hypothesis_word__the conversation,0.0
+hypothesis_word__the corner,0.0
+hypothesis_word__the course,0.0
+hypothesis_word__the door,0.0
+hypothesis_word__the entrance,0.0
+hypothesis_word__the floor,0.0
+hypothesis_word__the great,0.0
+hypothesis_word__the head,0.0
+hypothesis_word__the highest,0.0
+hypothesis_word__the home,0.0
+hypothesis_word__the idea,0.0
+hypothesis_word__the information,0.0
+hypothesis_word__the largest,0.0
+hypothesis_word__the least,0.0
+hypothesis_word__the legal,0.0
+hypothesis_word__the main,0.0
+hypothesis_word__the most,0.0
+hypothesis_word__the mountains,0.0
+hypothesis_word__the only,0.0
+hypothesis_word__the park,0.0
+hypothesis_word__the person,0.0
+hypothesis_word__the platform,0.0
+hypothesis_word__the question,0.0
+hypothesis_word__the rain,0.0
+hypothesis_word__the rest,0.0
+hypothesis_word__the restaurant,0.0
+hypothesis_word__the ritz,0.0
+hypothesis_word__the site,0.0
+hypothesis_word__the situation,0.0
+hypothesis_word__the start,0.0
+hypothesis_word__the subway,0.0
+hypothesis_word__the system,0.0
+hypothesis_word__the temple,0.0
+hypothesis_word__the time,0.0
+hypothesis_word__the us,0.0
+hypothesis_word__the whole,0.0
+hypothesis_word__the winter,0.0
+hypothesis_word__the world,0.0
+hypothesis_word__the worst,0.0
+hypothesis_word__their own,0.0
+hypothesis_word__them to,0.0
+hypothesis_word__there,0.0
+hypothesis_word__there aren,0.0
+hypothesis_word__there is,0.0
+hypothesis_word__there isn,0.0
+hypothesis_word__therefore,0.0
+hypothesis_word__these,0.0
+hypothesis_word__they,0.0
+hypothesis_word__they could,0.0
+hypothesis_word__they don,0.0
+hypothesis_word__they go,0.0
+hypothesis_word__they had,0.0
+hypothesis_word__they know,0.0
+hypothesis_word__they used,0.0
+hypothesis_word__they wanted,0.0
+hypothesis_word__things,0.0
+hypothesis_word__things to,0.0
+hypothesis_word__think that,0.0
+hypothesis_word__this,0.0
+hypothesis_word__though i,0.0
+hypothesis_word__through,0.0
+hypothesis_word__throw,0.0
+hypothesis_word__thành,0.0
+hypothesis_word__thường,0.0
+hypothesis_word__thế,0.0
+hypothesis_word__thực,0.0
+hypothesis_word__thực hiện,0.0
+hypothesis_word__tiempo,0.0
+hypothesis_word__tiene,0.0
+hypothesis_word__tired,0.0
+hypothesis_word__tiếp,0.0
+hypothesis_word__to,0.0
+hypothesis_word__to address,0.0
+hypothesis_word__to any,0.0
+hypothesis_word__to change,0.0
+hypothesis_word__to come,0.0
+hypothesis_word__to determine,0.0
+hypothesis_word__to fight,0.0
+hypothesis_word__to have,0.0
+hypothesis_word__to help,0.0
+hypothesis_word__to keep,0.0
+hypothesis_word__to kill,0.0
+hypothesis_word__to make,0.0
+hypothesis_word__to me,0.0
+hypothesis_word__to more,0.0
+hypothesis_word__to prevent,0.0
+hypothesis_word__to protect,0.0
+hypothesis_word__to prove,0.0
+hypothesis_word__to run,0.0
+hypothesis_word__to worry,0.0
+hypothesis_word__to you,0.0
+hypothesis_word__todas,0.0
+hypothesis_word__todas las,0.0
+hypothesis_word__todo,0.0
+hypothesis_word__todos,0.0
+hypothesis_word__todos los,0.0
+hypothesis_word__tofauti,0.0
+hypothesis_word__told to,0.0
+hypothesis_word__tommy was,0.0
+hypothesis_word__too,0.0
+hypothesis_word__too much,0.0
+hypothesis_word__totally,0.0
+hypothesis_word__tough,0.0
+hypothesis_word__tourists,0.0
+hypothesis_word__tous,0.0
+hypothesis_word__tous les,0.0
+hypothesis_word__tout,0.0
+hypothesis_word__toward,0.0
+hypothesis_word__towns,0.0
+hypothesis_word__toàn,0.0
+hypothesis_word__trade center,0.0
+hypothesis_word__traditions,0.0
+hypothesis_word__transformation,0.0
+hypothesis_word__travel,0.0
+hypothesis_word__treat,0.0
+hypothesis_word__trẻ,0.0
+hypothesis_word__trọng,0.0
+hypothesis_word__trực,0.0
+hypothesis_word__turn,0.0
+hypothesis_word__turned,0.0
+hypothesis_word__typically,0.0
+hypothesis_word__tàu,0.0
+hypothesis_word__tôi,0.0
+hypothesis_word__tôi đã,0.0
+hypothesis_word__tüm,0.0
+hypothesis_word__từ,0.0
+hypothesis_word__từng,0.0
+hypothesis_word__tự,0.0
+hypothesis_word__u2,0.0
+hypothesis_word__ulikuwa,0.0
+hypothesis_word__un,0.0
+hypothesis_word__uncomfortable,0.0
+hypothesis_word__und,0.0
+hypothesis_word__unique,0.0
+hypothesis_word__unless,0.0
+hypothesis_word__up in,0.0
+hypothesis_word__upole,0.0
+hypothesis_word__upon,0.0
+hypothesis_word__use the,0.0
+hypothesis_word__usiku,0.0
+hypothesis_word__using,0.0
+hypothesis_word__usual,0.0
+hypothesis_word__uzun,0.0
+hypothesis_word__value,0.0
+hypothesis_word__var,0.0
+hypothesis_word__various,0.0
+hypothesis_word__ve,0.0
+hypothesis_word__ve never,0.0
+hypothesis_word__vegas,0.0
+hypothesis_word__veinte,0.0
+hypothesis_word__versucht,0.0
+hypothesis_word__very,0.0
+hypothesis_word__viele,0.0
+hypothesis_word__village in,0.0
+hypothesis_word__visitors,0.0
+hypothesis_word__vitu,0.0
+hypothesis_word__viên,0.0
+hypothesis_word__việc,0.0
+hypothesis_word__volume,0.0
+hypothesis_word__vài,0.0
+hypothesis_word__vực,0.0
+hypothesis_word__wa,0.0
+hypothesis_word__wake,0.0
+hypothesis_word__walk,0.0
+hypothesis_word__wanaweza,0.0
+hypothesis_word__wangu,0.0
+hypothesis_word__want a,0.0
+hypothesis_word__want to,0.0
+hypothesis_word__wanted,0.0
+hypothesis_word__wanted to,0.0
+hypothesis_word__wants,0.0
+hypothesis_word__wao,0.0
+hypothesis_word__war,0.0
+hypothesis_word__was a,0.0
+hypothesis_word__was always,0.0
+hypothesis_word__was an,0.0
+hypothesis_word__was built,0.0
+hypothesis_word__was created,0.0
+hypothesis_word__was going,0.0
+hypothesis_word__was it,0.0
+hypothesis_word__was never,0.0
+hypothesis_word__was no,0.0
+hypothesis_word__was not,0.0
+hypothesis_word__was one,0.0
+hypothesis_word__was only,0.0
+hypothesis_word__was perfectly,0.0
+hypothesis_word__was seen,0.0
+hypothesis_word__was still,0.0
+hypothesis_word__watch,0.0
+hypothesis_word__watu,0.0
+hypothesis_word__way,0.0
+hypothesis_word__we,0.0
+hypothesis_word__we could,0.0
+hypothesis_word__we don,0.0
+hypothesis_word__we need,0.0
+hypothesis_word__we ve,0.0
+hypothesis_word__well,0.0
+hypothesis_word__well as,0.0
+hypothesis_word__went into,0.0
+hypothesis_word__went up,0.0
+hypothesis_word__were never,0.0
+hypothesis_word__were trying,0.0
+hypothesis_word__what he,0.0
+hypothesis_word__whatever,0.0
+hypothesis_word__whatsoever,0.0
+hypothesis_word__when he,0.0
+hypothesis_word__where,0.0
+hypothesis_word__while,0.0
+hypothesis_word__why,0.0
+hypothesis_word__will not,0.0
+hypothesis_word__will you,0.0
+hypothesis_word__wird,0.0
+hypothesis_word__wish,0.0
+hypothesis_word__with it,0.0
+hypothesis_word__with no,0.0
+hypothesis_word__with you,0.0
+hypothesis_word__wolf,0.0
+hypothesis_word__wollen,0.0
+hypothesis_word__work in,0.0
+hypothesis_word__worked,0.0
+hypothesis_word__worker,0.0
+hypothesis_word__world,0.0
+hypothesis_word__worry,0.0
+hypothesis_word__worst,0.0
+hypothesis_word__write,0.0
+hypothesis_word__written in,0.0
+hypothesis_word__wrong,0.0
+hypothesis_word__wurden,0.0
+hypothesis_word__xe,0.0
+hypothesis_word__xuất hiện,0.0
+hypothesis_word__ya,0.0
+hypothesis_word__ye,0.0
+hypothesis_word__year,0.0
+hypothesis_word__year round,0.0
+hypothesis_word__years,0.0
+hypothesis_word__yelled,0.0
+hypothesis_word__yes,0.0
+hypothesis_word__yet,0.0
+hypothesis_word__yeye,0.0
+hypothesis_word__yidiş,0.0
+hypothesis_word__yok,0.0
+hypothesis_word__yoktu,0.0
+hypothesis_word__yote,0.0
+hypothesis_word__you are,0.0
+hypothesis_word__you don,0.0
+hypothesis_word__you have,0.0
+hypothesis_word__you like,0.0
+hypothesis_word__you should,0.0
+hypothesis_word__you think,0.0
+hypothesis_word__you will,0.0
+hypothesis_word__your,0.0
+hypothesis_word__yoyote,0.0
+hypothesis_word__yıl,0.0
+hypothesis_word__zaidi ya,0.0
+hypothesis_word__zaman,0.0
+hypothesis_word__ça,0.0
+hypothesis_word__él,0.0
+hypothesis_word__ít,0.0
+hypothesis_word__ông,0.0
+hypothesis_word__önce,0.0
+hypothesis_word__über,0.0
+hypothesis_word__ăn,0.0
+hypothesis_word__điều,0.0
+hypothesis_word__đánh,0.0
+hypothesis_word__đã,0.0
+hypothesis_word__đã làm,0.0
+hypothesis_word__đã thực,0.0
+hypothesis_word__đường,0.0
+hypothesis_word__đạo,0.0
+hypothesis_word__đạo đức,0.0
+hypothesis_word__đến từ,0.0
+hypothesis_word__để,0.0
+hypothesis_word__đồ,0.0
+hypothesis_word__động,0.0
+hypothesis_word__đức,0.0
+hypothesis_word__şeyi,0.0
+hypothesis_word__ước,0.0
+hypothesis_word__ένα,0.0
+hypothesis_word__έναν,0.0
+hypothesis_word__έχει,0.0
+hypothesis_word__έχουμε,0.0
+hypothesis_word__έχω,0.0
+hypothesis_word__ή,0.0
+hypothesis_word__ήταν,0.0
+hypothesis_word__αλλά,0.0
+hypothesis_word__αν,0.0
+hypothesis_word__από την,0.0
+hypothesis_word__από το,0.0
+hypothesis_word__αρέσει,0.0
+hypothesis_word__αυτές,0.0
+hypothesis_word__για,0.0
+hypothesis_word__δεν,0.0
+hypothesis_word__δεν έχει,0.0
+hypothesis_word__δεν θα,0.0
+hypothesis_word__διαφορετικές,0.0
+hypothesis_word__είναι ένα,0.0
+hypothesis_word__είχε,0.0
+hypothesis_word__ερωτήσεις,0.0
+hypothesis_word__ηθοποιοί,0.0
+hypothesis_word__κάθε,0.0
+hypothesis_word__κάποιες,0.0
+hypothesis_word__κάτι,0.0
+hypothesis_word__μπορεί,0.0
+hypothesis_word__μπορεί να,0.0
+hypothesis_word__μπορούν,0.0
+hypothesis_word__μπορούν να,0.0
+hypothesis_word__να είναι,0.0
+hypothesis_word__να το,0.0
+hypothesis_word__οι,0.0
+hypothesis_word__πάνω,0.0
+hypothesis_word__πάνω από,0.0
+hypothesis_word__παιδιά,0.0
+hypothesis_word__περισσότερο,0.0
+hypothesis_word__ποτέ,0.0
+hypothesis_word__που,0.0
+hypothesis_word__πως,0.0
+hypothesis_word__σε,0.0
+hypothesis_word__στη,0.0
+hypothesis_word__στην,0.0
+hypothesis_word__στις,0.0
+hypothesis_word__της,0.0
+hypothesis_word__του,0.0
+hypothesis_word__υπάρχει,0.0
+hypothesis_word__όταν,0.0
+hypothesis_word__беше,0.0
+hypothesis_word__более,0.0
+hypothesis_word__бяха,0.0
+hypothesis_word__время,0.0
+hypothesis_word__все,0.0
+hypothesis_word__всички,0.0
+hypothesis_word__го,0.0
+hypothesis_word__години,0.0
+hypothesis_word__да се,0.0
+hypothesis_word__даже,0.0
+hypothesis_word__деньги,0.0
+hypothesis_word__для,0.0
+hypothesis_word__долара,0.0
+hypothesis_word__должны,0.0
+hypothesis_word__ему,0.0
+hypothesis_word__защото,0.0
+hypothesis_word__и,0.0
+hypothesis_word__из,0.0
+hypothesis_word__им,0.0
+hypothesis_word__има,0.0
+hypothesis_word__имат,0.0
+hypothesis_word__имаше,0.0
+hypothesis_word__как,0.0
+hypothesis_word__когда,0.0
+hypothesis_word__което,0.0
+hypothesis_word__който,0.0
+hypothesis_word__кто,0.0
+hypothesis_word__ли,0.0
+hypothesis_word__людей,0.0
+hypothesis_word__люди,0.0
+hypothesis_word__меня,0.0
+hypothesis_word__ми,0.0
+hypothesis_word__много,0.0
+hypothesis_word__може,0.0
+hypothesis_word__может,0.0
+hypothesis_word__над,0.0
+hypothesis_word__най,0.0
+hypothesis_word__не,0.0
+hypothesis_word__не са,0.0
+hypothesis_word__не се,0.0
+hypothesis_word__не съм,0.0
+hypothesis_word__не трябва,0.0
+hypothesis_word__несколько,0.0
+hypothesis_word__нет,0.0
+hypothesis_word__ни,0.0
+hypothesis_word__никакви,0.0
+hypothesis_word__никога,0.0
+hypothesis_word__никога не,0.0
+hypothesis_word__никогда,0.0
+hypothesis_word__никогда не,0.0
+hypothesis_word__ничего,0.0
+hypothesis_word__няколко,0.0
+hypothesis_word__няма,0.0
+hypothesis_word__об,0.0
+hypothesis_word__она,0.0
+hypothesis_word__още,0.0
+hypothesis_word__повече,0.0
+hypothesis_word__повече от,0.0
+hypothesis_word__после,0.0
+hypothesis_word__потому,0.0
+hypothesis_word__потому что,0.0
+hypothesis_word__поэтому,0.0
+hypothesis_word__са,0.0
+hypothesis_word__само,0.0
+hypothesis_word__само от,0.0
+hypothesis_word__се,0.0
+hypothesis_word__сейчас,0.0
+hypothesis_word__си,0.0
+hypothesis_word__стоит,0.0
+hypothesis_word__съм,0.0
+hypothesis_word__със,0.0
+hypothesis_word__так,0.0
+hypothesis_word__так как,0.0
+hypothesis_word__то,0.0
+hypothesis_word__того,0.0
+hypothesis_word__тя,0.0
+hypothesis_word__у меня,0.0
+hypothesis_word__хората,0.0
+hypothesis_word__чем,0.0
+hypothesis_word__ще се,0.0
+hypothesis_word__я не,0.0
+hypothesis_word__أبدا,0.0
+hypothesis_word__أكثر من,0.0
+hypothesis_word__أن تكون,0.0
+hypothesis_word__أنا,0.0
+hypothesis_word__أي,0.0
+hypothesis_word__إلى,0.0
+hypothesis_word__ا,0.0
+hypothesis_word__اب,0.0
+hypothesis_word__اس نے,0.0
+hypothesis_word__الأطفال,0.0
+hypothesis_word__الإطلاق,0.0
+hypothesis_word__التي,0.0
+hypothesis_word__العديد,0.0
+hypothesis_word__العديد من,0.0
+hypothesis_word__الكثير,0.0
+hypothesis_word__الكثير من,0.0
+hypothesis_word__الناس,0.0
+hypothesis_word__اليوم,0.0
+hypothesis_word__ان,0.0
+hypothesis_word__ان کے,0.0
+hypothesis_word__انہیں,0.0
+hypothesis_word__ایچ,0.0
+hypothesis_word__بات,0.0
+hypothesis_word__بعض,0.0
+hypothesis_word__بھی,0.0
+hypothesis_word__بہت,0.0
+hypothesis_word__تحصل,0.0
+hypothesis_word__تر,0.0
+hypothesis_word__تكساس,0.0
+hypothesis_word__تكون,0.0
+hypothesis_word__توجد,0.0
+hypothesis_word__تھی,0.0
+hypothesis_word__جانوروں,0.0
+hypothesis_word__حتى,0.0
+hypothesis_word__حول,0.0
+hypothesis_word__د,0.0
+hypothesis_word__دائما,0.0
+hypothesis_word__دولار,0.0
+hypothesis_word__ذلك,0.0
+hypothesis_word__ر,0.0
+hypothesis_word__رہا,0.0
+hypothesis_word__زندگی,0.0
+hypothesis_word__زیادہ,0.0
+hypothesis_word__ساتھ,0.0
+hypothesis_word__سکتے,0.0
+hypothesis_word__سکتے ہیں,0.0
+hypothesis_word__شيء,0.0
+hypothesis_word__صرف,0.0
+hypothesis_word__طرح,0.0
+hypothesis_word__طرف,0.0
+hypothesis_word__طرف سے,0.0
+hypothesis_word__طور,0.0
+hypothesis_word__طور پر,0.0
+hypothesis_word__علم,0.0
+hypothesis_word__على,0.0
+hypothesis_word__على الإطلاق,0.0
+hypothesis_word__عن,0.0
+hypothesis_word__عندما,0.0
+hypothesis_word__فقط,0.0
+hypothesis_word__كان,0.0
+hypothesis_word__لئے,0.0
+hypothesis_word__لا,0.0
+hypothesis_word__لا توجد,0.0
+hypothesis_word__لا يمكن,0.0
+hypothesis_word__لدى,0.0
+hypothesis_word__لديه,0.0
+hypothesis_word__للغاية,0.0
+hypothesis_word__لم,0.0
+hypothesis_word__لمدة,0.0
+hypothesis_word__لن,0.0
+hypothesis_word__ليس,0.0
+hypothesis_word__ليست,0.0
+hypothesis_word__لیے,0.0
+hypothesis_word__مجھے,0.0
+hypothesis_word__مع,0.0
+hypothesis_word__من,0.0
+hypothesis_word__میں,0.0
+hypothesis_word__نام,0.0
+hypothesis_word__نظر,0.0
+hypothesis_word__نہیں,0.0
+hypothesis_word__نہیں کیا,0.0
+hypothesis_word__نہیں ہے,0.0
+hypothesis_word__هذا,0.0
+hypothesis_word__هو,0.0
+hypothesis_word__واحد,0.0
+hypothesis_word__والا,0.0
+hypothesis_word__وجہ,0.0
+hypothesis_word__وقت,0.0
+hypothesis_word__يتم,0.0
+hypothesis_word__يجب,0.0
+hypothesis_word__کئی,0.0
+hypothesis_word__کبھی,0.0
+hypothesis_word__کبھی بھی,0.0
+hypothesis_word__کرتے,0.0
+hypothesis_word__کرتے ہیں,0.0
+hypothesis_word__کرنا,0.0
+hypothesis_word__کرنے,0.0
+hypothesis_word__کرنے کے,0.0
+hypothesis_word__کسی,0.0
+hypothesis_word__کوئی,0.0
+hypothesis_word__کی ضرورت,0.0
+hypothesis_word__کی طرف,0.0
+hypothesis_word__کیا,0.0
+hypothesis_word__کیونکہ,0.0
+hypothesis_word__کے ساتھ,0.0
+hypothesis_word__کے لئے,0.0
+hypothesis_word__ہم,0.0
+hypothesis_word__ہمیشہ,0.0
+hypothesis_word__ہوئے,0.0
+hypothesis_word__ہے,0.0
+hypothesis_word__یا,0.0
+hypothesis_word__अच,0.0
+hypothesis_word__अच छ,0.0
+hypothesis_word__अध,0.0
+hypothesis_word__अध क,0.0
+hypothesis_word__अर,0.0
+hypothesis_word__ई,0.0
+hypothesis_word__उस,0.0
+hypothesis_word__उसन,0.0
+hypothesis_word__ए क,0.0
+hypothesis_word__ओ क,0.0
+hypothesis_word__और,0.0
+hypothesis_word__क ई,0.0
+hypothesis_word__क वल,0.0
+hypothesis_word__कम,0.0
+hypothesis_word__करन,0.0
+hypothesis_word__करन क,0.0
+hypothesis_word__खत,0.0
+hypothesis_word__त नह,0.0
+hypothesis_word__त म,0.0
+hypothesis_word__थ न,0.0
+hypothesis_word__द न,0.0
+hypothesis_word__न क,0.0
+hypothesis_word__न ब,0.0
+hypothesis_word__नर,0.0
+hypothesis_word__नह,0.0
+hypothesis_word__नह ह,0.0
+hypothesis_word__ब,0.0
+hypothesis_word__ब क,0.0
+hypothesis_word__म करन,0.0
+hypothesis_word__र नह,0.0
+hypothesis_word__ल न,0.0
+hypothesis_word__लग,0.0
+hypothesis_word__व च,0.0
+hypothesis_word__वल,0.0
+hypothesis_word__वल एक,0.0
+hypothesis_word__स त,0.0
+hypothesis_word__स फ,0.0
+hypothesis_word__सब,0.0
+hypothesis_word__ह और,0.0
+hypothesis_word__हम श,0.0
+hypothesis_word__ก,0.0
+hypothesis_word__กล,0.0
+hypothesis_word__ข,0.0
+hypothesis_word__ง,0.0
+hypothesis_word__งไม,0.0
+hypothesis_word__ด,0.0
+hypothesis_word__ทธ,0.0
+hypothesis_word__นก,0.0
+hypothesis_word__นค,0.0
+hypothesis_word__นม,0.0
+hypothesis_word__นร,0.0
+hypothesis_word__นส,0.0
+hypothesis_word__นเร,0.0
+hypothesis_word__นไม,0.0
+hypothesis_word__บ,0.0
+hypothesis_word__ป,0.0
+hypothesis_word__ผ,0.0
+hypothesis_word__พ,0.0
+hypothesis_word__มท,0.0
+hypothesis_word__ยน,0.0
+hypothesis_word__ยวข องก,0.0
+hypothesis_word__รณ,0.0
+hypothesis_word__ล,0.0
+hypothesis_word__วนใหญ,0.0
+hypothesis_word__ส,0.0
+hypothesis_word__ส ด,0.0
+hypothesis_word__หน,0.0
+hypothesis_word__อง,0.0
+hypothesis_word__องก,0.0
+hypothesis_word__อน,0.0
+hypothesis_word__างสมบ,0.0
+hypothesis_word__างสมบ รณ,0.0
+hypothesis_word__าร,0.0
+hypothesis_word__เก,0.0
+hypothesis_word__เก ยวก,0.0
+hypothesis_word__เง,0.0
+hypothesis_word__เช,0.0
+hypothesis_word__เด,0.0
+hypothesis_word__เป,0.0
+hypothesis_word__เหม,0.0
+hypothesis_word__เหล,0.0
+hypothesis_word__เหล าน,0.0
+hypothesis_word__ใช,0.0
+hypothesis_word__ให,0.0
+hypothesis_word__ไม,0.0
+hypothesis_word__ไม ม,0.0
+hypothesis_word__ไม ได,0.0
+hypothesis_word__ấy,0.0
+hypothesis_char__ 10,0.0
+hypothesis_char__ 10 ,0.0
+hypothesis_char__ 100,0.0
+hypothesis_char__ 12,0.0
+hypothesis_char__ al,0.0
+hypothesis_char__ all,0.0
+hypothesis_char__ als,0.0
+hypothesis_char__ also,0.0
+hypothesis_char__ alw,0.0
+hypothesis_char__ alwa,0.0
+hypothesis_char__ any,0.0
+hypothesis_char__ any ,0.0
+hypothesis_char__ anyt,0.0
+hypothesis_char__ aren,0.0
+hypothesis_char__ at a,0.0
+hypothesis_char__ bec,0.0
+hypothesis_char__ beca,0.0
+hypothesis_char__ bet,0.0
+hypothesis_char__ bett,0.0
+hypothesis_char__ by,0.0
+hypothesis_char__ by ,0.0
+hypothesis_char__ by t,0.0
+hypothesis_char__ bạ,0.0
+hypothesis_char__ bạn,0.0
+hypothesis_char__ can ,0.0
+hypothesis_char__ do,0.0
+hypothesis_char__ do n,0.0
+hypothesis_char__ doe,0.0
+hypothesis_char__ does,0.0
+hypothesis_char__ don,0.0
+hypothesis_char__ don',0.0
+hypothesis_char__ ev,0.0
+hypothesis_char__ ever,0.0
+hypothesis_char__ gro,0.0
+hypothesis_char__ inco,0.0
+hypothesis_char__ is n,0.0
+hypothesis_char__ it i,0.0
+hypothesis_char__ lot ,0.0
+hypothesis_char__ many,0.0
+hypothesis_char__ may ,0.0
+hypothesis_char__ more,0.0
+hypothesis_char__ n',0.0
+hypothesis_char__ ne,0.0
+hypothesis_char__ ne ,0.0
+hypothesis_char__ nev,0.0
+hypothesis_char__ neve,0.0
+hypothesis_char__ nh,0.0
+hypothesis_char__ no,0.0
+hypothesis_char__ no ,0.0
+hypothesis_char__ no s,0.0
+hypothesis_char__ not,0.0
+hypothesis_char__ not ,0.0
+hypothesis_char__ noth,0.0
+hypothesis_char__ onl,0.0
+hypothesis_char__ only,0.0
+hypothesis_char__ plu,0.0
+hypothesis_char__ poin,0.0
+hypothesis_char__ poo,0.0
+hypothesis_char__ som,0.0
+hypothesis_char__ some,0.0
+hypothesis_char__ tha,0.0
+hypothesis_char__ than,0.0
+hypothesis_char__ that,0.0
+hypothesis_char__ tô,0.0
+hypothesis_char__ tôi,0.0
+hypothesis_char__ từ,0.0
+hypothesis_char__ un ,0.0
+hypothesis_char__ var,0.0
+hypothesis_char__ đã,0.0
+hypothesis_char__ đã ,0.0
+hypothesis_char__ έν,0.0
+hypothesis_char__ ένα,0.0
+hypothesis_char__ δε,0.0
+hypothesis_char__ δεν,0.0
+hypothesis_char__ δεν ,0.0
+hypothesis_char__ πε,0.0
+hypothesis_char__ περ,0.0
+hypothesis_char__ περι,0.0
+hypothesis_char__ σε,0.0
+hypothesis_char__ στη,0.0
+hypothesis_char__ της,0.0
+hypothesis_char__ της ,0.0
+hypothesis_char__ υπ,0.0
+hypothesis_char__ мн,0.0
+hypothesis_char__ мно,0.0
+hypothesis_char__ мног,0.0
+hypothesis_char__ на,0.0
+hypothesis_char__ не,0.0
+hypothesis_char__ не ,0.0
+hypothesis_char__ ни,0.0
+hypothesis_char__ ник,0.0
+hypothesis_char__ пр,0.0
+hypothesis_char__ са,0.0
+hypothesis_char__ са ,0.0
+hypothesis_char__ أي,0.0
+hypothesis_char__ ال,0.0
+hypothesis_char__ الك,0.0
+hypothesis_char__ الن,0.0
+hypothesis_char__ على,0.0
+hypothesis_char__ على ,0.0
+hypothesis_char__ عن,0.0
+hypothesis_char__ لل,0.0
+hypothesis_char__ لم,0.0
+hypothesis_char__ من ا,0.0
+hypothesis_char__ می,0.0
+hypothesis_char__ نہ,0.0
+hypothesis_char__ نہی,0.0
+hypothesis_char__ نہیں,0.0
+hypothesis_char__ ہے۔,0.0
+hypothesis_char__ अध,0.0
+hypothesis_char__ और,0.0
+hypothesis_char__ और ,0.0
+hypothesis_char__ करन,0.0
+hypothesis_char__ के,0.0
+hypothesis_char__ के ,0.0
+hypothesis_char__ को,0.0
+hypothesis_char__ नह,0.0
+hypothesis_char__ नही,0.0
+hypothesis_char__ नहीं,0.0
+hypothesis_char__ बा,0.0
+hypothesis_char__ वि,0.0
+hypothesis_char__ है।,0.0
+hypothesis_char__'t ,0.0
+hypothesis_char__'t h,0.0
+hypothesis_char__'t t,0.0
+"hypothesis_char__, no",0.0
+hypothesis_char__00 ,0.0
+hypothesis_char__000,0.0
+hypothesis_char__000 ,0.0
+hypothesis_char__10 ,0.0
+hypothesis_char__100,0.0
+hypothesis_char__100 ,0.0
+hypothesis_char__199,0.0
+hypothesis_char__a lot,0.0
+hypothesis_char__aa ,0.0
+hypothesis_char__ad n,0.0
+hypothesis_char__adı,0.0
+hypothesis_char__aku,0.0
+hypothesis_char__also,0.0
+hypothesis_char__also ,0.0
+hypothesis_char__alw,0.0
+hypothesis_char__alwa,0.0
+hypothesis_char__alway,0.0
+hypothesis_char__an be,0.0
+hypothesis_char__an th,0.0
+hypothesis_char__and n,0.0
+hypothesis_char__any,0.0
+hypothesis_char__anyt,0.0
+hypothesis_char__anyth,0.0
+hypothesis_char__ar e,0.0
+hypothesis_char__ara,0.0
+hypothesis_char__are f,0.0
+hypothesis_char__are n,0.0
+hypothesis_char__as n,0.0
+hypothesis_char__as ne,0.0
+hypothesis_char__as no,0.0
+hypothesis_char__assu,0.0
+hypothesis_char__at al,0.0
+hypothesis_char__aus,0.0
+hypothesis_char__ause,0.0
+hypothesis_char__ause ,0.0
+hypothesis_char__ave n,0.0
+hypothesis_char__ay i,0.0
+hypothesis_char__bec,0.0
+hypothesis_char__beca,0.0
+hypothesis_char__becau,0.0
+hypothesis_char__body,0.0
+hypothesis_char__by ,0.0
+hypothesis_char__by t,0.0
+hypothesis_char__by th,0.0
+hypothesis_char__c n,0.0
+hypothesis_char__c t,0.0
+hypothesis_char__can b,0.0
+hypothesis_char__cau,0.0
+hypothesis_char__caus,0.0
+hypothesis_char__cause,0.0
+hypothesis_char__certa,0.0
+hypothesis_char__d an,0.0
+hypothesis_char__d by,0.0
+hypothesis_char__d by ,0.0
+hypothesis_char__d n,0.0
+hypothesis_char__d no,0.0
+hypothesis_char__d no ,0.0
+hypothesis_char__d not,0.0
+hypothesis_char__dec,0.0
+hypothesis_char__do ,0.0
+hypothesis_char__do n,0.0
+hypothesis_char__do no,0.0
+hypothesis_char__do y,0.0
+hypothesis_char__do yo,0.0
+hypothesis_char__doe,0.0
+hypothesis_char__does,0.0
+hypothesis_char__don,0.0
+hypothesis_char__don',0.0
+hypothesis_char__don't,0.0
+hypothesis_char__dı.,0.0
+hypothesis_char__e any,0.0
+hypothesis_char__e il,0.0
+hypothesis_char__e n,0.0
+hypothesis_char__e nev,0.0
+hypothesis_char__e no,0.0
+hypothesis_char__e no ,0.0
+hypothesis_char__e tha,0.0
+hypothesis_char__eca,0.0
+hypothesis_char__ecau,0.0
+hypothesis_char__ecaus,0.0
+hypothesis_char__eine ,0.0
+hypothesis_char__ely,0.0
+hypothesis_char__en g,0.0
+hypothesis_char__en h,0.0
+hypothesis_char__en n,0.0
+hypothesis_char__en u,0.0
+hypothesis_char__en un,0.0
+hypothesis_char__en't,0.0
+hypothesis_char__en't ,0.0
+hypothesis_char__ere i,0.0
+hypothesis_char__ertai,0.0
+hypothesis_char__ery s,0.0
+hypothesis_char__eryt,0.0
+hypothesis_char__eryth,0.0
+hypothesis_char__es n,0.0
+hypothesis_char__es no,0.0
+hypothesis_char__est ,0.0
+hypothesis_char__ethi,0.0
+hypothesis_char__etr,0.0
+hypothesis_char__eve,0.0
+hypothesis_char__ever,0.0
+hypothesis_char__ever ,0.0
+hypothesis_char__f o,0.0
+hypothesis_char__frie,0.0
+hypothesis_char__frien,0.0
+hypothesis_char__g b,0.0
+hypothesis_char__g tr,0.0
+hypothesis_char__gel,0.0
+hypothesis_char__ging,0.0
+hypothesis_char__gro,0.0
+hypothesis_char__had n,0.0
+hypothesis_char__hak,0.0
+hypothesis_char__haku,0.0
+hypothesis_char__han ,0.0
+hypothesis_char__has n,0.0
+hypothesis_char__hat a,0.0
+hypothesis_char__hin,0.0
+hypothesis_char__hing,0.0
+hypothesis_char__hing ,0.0
+hypothesis_char__hiç,0.0
+hypothesis_char__hôn,0.0
+hypothesis_char__hông,0.0
+hypothesis_char__hông ,0.0
+hypothesis_char__i kn,0.0
+hypothesis_char__i đ,0.0
+hypothesis_char__ibl,0.0
+hypothesis_char__ien,0.0
+hypothesis_char__iend,0.0
+hypothesis_char__ier,0.0
+hypothesis_char__inco,0.0
+hypothesis_char__is in,0.0
+hypothesis_char__is lo,0.0
+hypothesis_char__is n,0.0
+hypothesis_char__is no,0.0
+hypothesis_char__ists,0.0
+hypothesis_char__ists ,0.0
+hypothesis_char__iên,0.0
+hypothesis_char__iên ,0.0
+hypothesis_char__khô,0.0
+hypothesis_char__khôn,0.0
+hypothesis_char__không,0.0
+hypothesis_char__ld.,0.0
+hypothesis_char__liy,0.0
+hypothesis_char__lot ,0.0
+hypothesis_char__ls a,0.0
+hypothesis_char__lso,0.0
+hypothesis_char__lso ,0.0
+hypothesis_char__lwa,0.0
+hypothesis_char__lway,0.0
+hypothesis_char__lways,0.0
+hypothesis_char__many,0.0
+hypothesis_char__many ,0.0
+hypothesis_char__may ,0.0
+hypothesis_char__me.,0.0
+hypothesis_char__more,0.0
+hypothesis_char__more ,0.0
+hypothesis_char__n be ,0.0
+hypothesis_char__n mi,0.0
+hypothesis_char__n ne,0.0
+hypothesis_char__n tr,0.0
+hypothesis_char__n đ,0.0
+hypothesis_char__n't,0.0
+hypothesis_char__n't ,0.0
+hypothesis_char__n't h,0.0
+hypothesis_char__n't t,0.0
+hypothesis_char__nad,0.0
+hypothesis_char__nca,0.0
+hypothesis_char__nd n,0.0
+hypothesis_char__ne s,0.0
+hypothesis_char__nev,0.0
+hypothesis_char__neve,0.0
+hypothesis_char__never,0.0
+hypothesis_char__ng b,0.0
+hypothesis_char__ng ch,0.0
+hypothesis_char__ng tô,0.0
+hypothesis_char__ngin,0.0
+hypothesis_char__nh ,0.0
+hypothesis_char__nly,0.0
+hypothesis_char__nly ,0.0
+hypothesis_char__no ,0.0
+hypothesis_char__no d,0.0
+hypothesis_char__no s,0.0
+hypothesis_char__not,0.0
+hypothesis_char__not ,0.0
+hypothesis_char__not a,0.0
+hypothesis_char__not h,0.0
+hypothesis_char__not p,0.0
+hypothesis_char__noth,0.0
+hypothesis_char__nothi,0.0
+hypothesis_char__nun,0.0
+hypothesis_char__nyt,0.0
+hypothesis_char__nyth,0.0
+hypothesis_char__nythi,0.0
+hypothesis_char__o ma,0.0
+hypothesis_char__o n,0.0
+hypothesis_char__o no,0.0
+hypothesis_char__o not,0.0
+hypothesis_char__o on,0.0
+hypothesis_char__o yo,0.0
+hypothesis_char__o you,0.0
+"hypothesis_char__o, ",0.0
+hypothesis_char__obo,0.0
+hypothesis_char__oes n,0.0
+hypothesis_char__ome,0.0
+hypothesis_char__ome ,0.0
+hypothesis_char__omet,0.0
+hypothesis_char__on',0.0
+hypothesis_char__on't,0.0
+hypothesis_char__on't ,0.0
+hypothesis_char__onl,0.0
+hypothesis_char__only,0.0
+hypothesis_char__only ,0.0
+hypothesis_char__ople ,0.0
+hypothesis_char__ople.,0.0
+hypothesis_char__ot ,0.0
+hypothesis_char__ot a,0.0
+hypothesis_char__ot of,0.0
+hypothesis_char__ot p,0.0
+hypothesis_char__ot r,0.0
+hypothesis_char__othi,0.0
+hypothesis_char__othin,0.0
+hypothesis_char__plu,0.0
+hypothesis_char__poo,0.0
+hypothesis_char__r de,0.0
+hypothesis_char__r su,0.0
+hypothesis_char__rain,0.0
+hypothesis_char__re f,0.0
+hypothesis_char__re fo,0.0
+hypothesis_char__re is,0.0
+hypothesis_char__re n,0.0
+hypothesis_char__re ne,0.0
+hypothesis_char__re no,0.0
+hypothesis_char__ren',0.0
+hypothesis_char__ribl,0.0
+hypothesis_char__rich,0.0
+hypothesis_char__riend,0.0
+hypothesis_char__rou,0.0
+hypothesis_char__rrib,0.0
+hypothesis_char__rribl,0.0
+hypothesis_char__rs w,0.0
+hypothesis_char__rtain,0.0
+hypothesis_char__ry s,0.0
+hypothesis_char__ryt,0.0
+hypothesis_char__ryth,0.0
+hypothesis_char__rythi,0.0
+hypothesis_char__s al,0.0
+hypothesis_char__s it,0.0
+hypothesis_char__s n,0.0
+hypothesis_char__s nev,0.0
+hypothesis_char__s no,0.0
+hypothesis_char__s no ,0.0
+hypothesis_char__s not,0.0
+hypothesis_char__s onl,0.0
+hypothesis_char__s wel,0.0
+hypothesis_char__se t,0.0
+hypothesis_char__se th,0.0
+hypothesis_char__som,0.0
+hypothesis_char__some,0.0
+hypothesis_char__some ,0.0
+hypothesis_char__somet,0.0
+hypothesis_char__st r,0.0
+hypothesis_char__stad,0.0
+hypothesis_char__stay,0.0
+hypothesis_char__t al,0.0
+hypothesis_char__t all,0.0
+hypothesis_char__t go,0.0
+hypothesis_char__t hav,0.0
+hypothesis_char__t ne,0.0
+hypothesis_char__t tha,0.0
+hypothesis_char__tay,0.0
+hypothesis_char__tely,0.0
+hypothesis_char__tely ,0.0
+hypothesis_char__than,0.0
+hypothesis_char__than ,0.0
+hypothesis_char__thin,0.0
+hypothesis_char__thing,0.0
+hypothesis_char__tod,0.0
+hypothesis_char__tter ,0.0
+hypothesis_char__tôi,0.0
+hypothesis_char__tôi ,0.0
+hypothesis_char__uch,0.0
+hypothesis_char__unc,0.0
+hypothesis_char__up.,0.0
+hypothesis_char__use ,0.0
+hypothesis_char__use t,0.0
+hypothesis_char__uti,0.0
+hypothesis_char__utio,0.0
+hypothesis_char__ution,0.0
+hypothesis_char__var,0.0
+hypothesis_char__ve n,0.0
+hypothesis_char__ve ne,0.0
+hypothesis_char__ve no,0.0
+hypothesis_char__ver,0.0
+hypothesis_char__ver ,0.0
+hypothesis_char__very,0.0
+hypothesis_char__veryt,0.0
+hypothesis_char__was n,0.0
+hypothesis_char__was s,0.0
+hypothesis_char__y be,0.0
+hypothesis_char__yth,0.0
+hypothesis_char__ythi,0.0
+hypothesis_char__ythin,0.0
+hypothesis_char__ôi ,0.0
+hypothesis_char__ông,0.0
+hypothesis_char__ông ,0.0
+hypothesis_char__đã ,0.0
+hypothesis_char__ườn,0.0
+hypothesis_char__ường,0.0
+hypothesis_char__ένα,0.0
+hypothesis_char__ές ,0.0
+hypothesis_char__α μ,0.0
+hypothesis_char__α π,0.0
+hypothesis_char__δεν,0.0
+hypothesis_char__δεν ,0.0
+hypothesis_char__εν ,0.0
+hypothesis_char__ερι,0.0
+hypothesis_char__ις ,0.0
+hypothesis_char__ν μ,0.0
+hypothesis_char__ντα,0.0
+hypothesis_char__ούν,0.0
+hypothesis_char__ούν ,0.0
+hypothesis_char__περ,0.0
+hypothesis_char__περι,0.0
+hypothesis_char__ποτ,0.0
+hypothesis_char__ύν ,0.0
+hypothesis_char__а н,0.0
+hypothesis_char__а не,0.0
+hypothesis_char__а не ,0.0
+hypothesis_char__а се ,0.0
+hypothesis_char__аме,0.0
+hypothesis_char__ане,0.0
+hypothesis_char__дин,0.0
+hypothesis_char__е пр,0.0
+"hypothesis_char__е, ",0.0
+hypothesis_char__ере,0.0
+hypothesis_char__еск,0.0
+hypothesis_char__и з,0.0
+hypothesis_char__ие ,0.0
+hypothesis_char__иче,0.0
+hypothesis_char__как,0.0
+hypothesis_char__ки ,0.0
+hypothesis_char__ког,0.0
+hypothesis_char__кол,0.0
+hypothesis_char__мер,0.0
+hypothesis_char__ми ,0.0
+hypothesis_char__мно,0.0
+hypothesis_char__много,0.0
+hypothesis_char__нат,0.0
+hypothesis_char__не ,0.0
+hypothesis_char__ник,0.0
+hypothesis_char__о б,0.0
+hypothesis_char__под,0.0
+hypothesis_char__рем,0.0
+hypothesis_char__са ,0.0
+hypothesis_char__ски,0.0
+hypothesis_char__т п,0.0
+hypothesis_char__чес,0.0
+hypothesis_char__ئی ,0.0
+hypothesis_char__ار ,0.0
+hypothesis_char__الا,0.0
+hypothesis_char__الك,0.0
+hypothesis_char__الن,0.0
+hypothesis_char__بھی,0.0
+hypothesis_char__تے ,0.0
+hypothesis_char__تے ہ,0.0
+hypothesis_char__دة ,0.0
+hypothesis_char__على,0.0
+hypothesis_char__على ,0.0
+hypothesis_char__على ا,0.0
+hypothesis_char__ل ال,0.0
+hypothesis_char__لا ,0.0
+hypothesis_char__لم ,0.0
+hypothesis_char__لى ,0.0
+hypothesis_char__لى ا,0.0
+hypothesis_char__لى ال,0.0
+hypothesis_char__ما ,0.0
+hypothesis_char__ن أ,0.0
+hypothesis_char__ن ل,0.0
+hypothesis_char__ن ن,0.0
+hypothesis_char__نہی,0.0
+hypothesis_char__نہیں,0.0
+hypothesis_char__نہیں ,0.0
+hypothesis_char__وئی,0.0
+hypothesis_char__ى ا,0.0
+hypothesis_char__ى ال,0.0
+hypothesis_char__ية ,0.0
+hypothesis_char__ين ,0.0
+hypothesis_char__ھی ,0.0
+hypothesis_char__ہیں ,0.0
+hypothesis_char__ہے۔,0.0
+hypothesis_char__ی ب,0.0
+hypothesis_char__یں ک,0.0
+hypothesis_char__ं ह,0.0
+hypothesis_char__ं है,0.0
+hypothesis_char__और ,0.0
+hypothesis_char__करन,0.0
+hypothesis_char__ते ,0.0
+hypothesis_char__नही,0.0
+hypothesis_char__नहीं,0.0
+hypothesis_char__नहीं ,0.0
+hypothesis_char__ने क,0.0
+hypothesis_char__भी ,0.0
+hypothesis_char__हीं,0.0
+hypothesis_char__हीं ,0.0
+hypothesis_char__है।,0.0
+hypothesis_char__ीं ,0.0
+hypothesis_char__े क,0.0
+hypothesis_char__े ब,0.0
+hypothesis_char__การเ,0.0
+hypothesis_char__ป็น,0.0
+hypothesis_char__ผู้,0.0
+hypothesis_char__พวก,0.0
+hypothesis_char__ารเ,0.0
+hypothesis_char__เป็,0.0
+hypothesis_char__เป็น,0.0
+hypothesis_char__และ,0.0
+hypothesis_char__ไม่,0.0
+hypothesis_char__ại ,0.0
+hypothesis_char__ất ,0.0
+hypothesis_char__ấy ,0.0
+hypothesis_char__ằng,0.0
+hypothesis_char__ờng,0.0
+hypothesis_char__ờng ,0.0
+hypothesis_char__ực ,0.0
+pair__premise_chars_log,0.0
+pair__hypothesis_chars_log,0.0
+pair__length_difference_log,0.0
+pos_difference__other,0.0
+premise_word__baadhi,0.0
+pair__hypothesis_units_log,0.0
+lang_abv_zh,0.0
+premise_word__a los,0.0
+premise_word__al,0.0
+pair__premise_negation,0.0
+pair__hypothesis_negation,0.0
+pair__negation_mismatch,0.0
+premise_word__alikuwa,0.0
+pair__premise_number_count,0.0
+pair__hypothesis_number_count,0.0
+premise_word__an attempt,0.0
+pair__number_mismatch,0.0
+pair__identical_text,0.0
+pair__premise_missing,0.0
+pair__hypothesis_missing,0.0
+pos_premise__noun,0.0
+pos_premise__verb,0.0
+pos_premise__adjective,0.0
+pos_premise__adverb,0.0
+pos_premise__pronoun,0.0
+premise_word__assumptions,0.0
+lang_abv_ar,0.0
+lang_abv_bg,0.0
+lang_abv_de,0.0
+lang_abv_el,0.0
+lang_abv_en,0.0
+lang_abv_es,0.0
+lang_abv_fr,0.0
+lang_abv_hi,0.0
+lang_abv_ru,0.0
+lang_abv_sw,0.0
+lang_abv_th,0.0
+lang_abv_tr,0.0
+lang_abv_ur,0.0
+lang_abv_vi,0.0
+premise_word__and services,0.0
+premise_word__autres,0.0
+premise_word__baadhi ya,0.0
+premise_word__base,0.0
+premise_word__bay,0.0
+premise_word__beds,0.0
+premise_word__bile,0.0
+premise_word__bir şey,0.0
+premise_word__bishop,0.0
+premise_word__boyunca,0.0
+premise_word__bên,0.0
+premise_word__bố,0.0
+premise_word__cases,0.0
+premise_word__ce,0.0
+premise_word__cha,0.0
+premise_word__chapter,0.0
+pos__supported,0.0
