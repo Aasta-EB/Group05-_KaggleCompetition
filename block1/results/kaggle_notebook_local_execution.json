@@ -1,0 +1,22 @@
+{
+  "model": {
+    "name": "RF_selected_pos_0",
+    "algorithm": "RandomForest",
+    "mode": "selected",
+    "pos": true,
+    "params": {
+      "n_estimators": 120,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    }
+  },
+  "full_training_rows": 12120,
+  "test_rows": 5195,
+  "seconds": 44.52609369996935,
+  "sha256": "d38d731033d80b8c3dfa197a69b0f8d81abc95bc6d3683655802ba0b3f8063e9",
+  "environment": "local",
+  "submitted_to_kaggle": false,
+  "score": null,
+  "notebook_version": null
+}

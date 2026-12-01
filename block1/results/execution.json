@@ -1,0 +1,29 @@
+{
+  "total_seconds": 3124.456767400261,
+  "resumed_completion_seconds": 482.3856304003857,
+  "python": "3.13.0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "nltk": "3.10.4"
+  },
+  "seed": 42,
+  "chosen_before_validation": {
+    "name": "RF_selected_pos_0",
+    "algorithm": "RandomForest",
+    "mode": "selected",
+    "pos": true,
+    "params": {
+      "n_estimators": 120,
+      "max_depth": null,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt"
+    }
+  },
+  "kaggle_execution_confirmed": false,
+  "search_recomputed_this_run": true,
+  "resume_note": "400 cached fits plus 17 newly executed missing fits. SVD retained for comparison, excluded from deployment for unpredictable cost."
+}
