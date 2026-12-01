@@ -1,0 +1,10 @@
+data/
+.audit/
+artifacts/
+__pycache__/
+.ipynb_checkpoints/
+*.joblib
+*.log
+.venv/
+kaggle.json
+.env
