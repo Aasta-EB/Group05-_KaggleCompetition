@@ -21,6 +21,12 @@ Open PR [#1](https://github.com/Aasta-EB/Group05-_KaggleCompetition/pull/1)
 contains Hamdi's preprocessing only and was not modified or merged.
 No other PR was returned by the repository-wide PR search during audit.
 
+Ayça's nonsignificant language-by-label chi-square result (p≈0.23) does not
+prove independence; it means that this test did not establish an association.
+The new split assessment therefore reports observed class/language share
+differences directly. Her punctuation-removing normalization is treated as an
+exploratory overlap view, not as the model's sentence-cleaning procedure.
+
 ## Reuse and implementation decisions
 
 The implementation branch starts directly at Ayça's commit. Her original
