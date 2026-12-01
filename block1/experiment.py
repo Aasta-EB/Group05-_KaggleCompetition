@@ -22,7 +22,7 @@ from sklearn.metrics import accuracy_score, f1_score, classification_report, con
 from sklearn.model_selection import GroupShuffleSplit, StratifiedGroupKFold, ParameterSampler
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_extraction.text import HashingVectorizer, TfidfTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 from threadpoolctl import threadpool_limits
 
@@ -86,21 +86,32 @@ def audit_and_split(train, test, data_dir, root, out):
               'split_limitation':'Groups exact normalized premises only, not translations or all near-duplicate semantics. No validation rows removed after inspecting similarity.'}
     # Extend Hamdi's sampled audit to every unique validation premise. This is
     # an audit only: fit on training, never alter the saved validation partition.
-    vectorizer = TfidfVectorizer(analyzer='char',ngram_range=(3,5),min_df=2,max_features=15000)
+    # A capped learned vocabulary can collapse unrelated low-resource-language
+    # sentences onto common digits/punctuation. Fixed hashing includes all
+    # scripts; only IDF is learned, exclusively from training premises.
+    vectorizer = HashingVectorizer(analyzer='char',ngram_range=(3,5),
+        n_features=2**19,alternate_sign=False,norm=None,dtype=np.float32)
     unique_tr = tr.drop_duplicates('premise_group')
     unique_va = va.drop_duplicates('premise_group')
-    xt = vectorizer.fit_transform(unique_tr.premise_clean)
-    xv = vectorizer.transform(unique_va.premise_clean)
+    idf=TfidfTransformer()
+    xt = idf.fit_transform(vectorizer.transform(unique_tr.premise_clean))
+    xv = idf.transform(vectorizer.transform(unique_va.premise_clean))
     rows=[]
     for start in range(0,len(unique_va),128):
         similarities = cosine_similarity(xv[start:start+128],xt)
         nearest = similarities.argmax(axis=1)
         for offset, index in enumerate(nearest):
+            vp=unique_va.iloc[start+offset].premise_group
+            tp=unique_tr.iloc[index].premise_group
+            vg={vp[i:i+3] for i in range(max(len(vp)-2,0))}
+            tg={tp[i:i+3] for i in range(max(len(tp)-2,0))}
             rows.append({'validation_id':unique_va.iloc[start+offset].id,'train_id':unique_tr.iloc[index].id,
-                         'cosine':float(similarities[offset,index])})
+                         'cosine':float(similarities[offset,index]),
+                         'direct_char_trigram_jaccard':len(vg&tg)/max(len(vg|tg),1)})
     audit = pd.DataFrame(rows).sort_values('cosine',ascending=False)
     audit.to_csv(out/'near_duplicate_audit.csv',index=False)
     report['near_duplicate_unique_validation_premises_ge_095'] = int(audit.cosine.ge(.95).sum())
+    report['near_duplicate_method']='All unique validation premises; fixed char(3,5) hashing 2**19; IDF fit on unique training premises only; direct trigram Jaccard for interpretation; hashing collisions possible.'
     write_json(out/'data_quality.json',report)
     write_json(out/'preprocessing_summary.json',report)
     return tr,va,report
@@ -265,6 +276,44 @@ def run(data_dir='data', output_dir='artifacts/block1', root='.'):
     write_json(out/'execution.json',{'total_seconds':perf_counter()-started,'python':platform.python_version(),
         'packages':{m.__name__:m.__version__ for m in [np,pd,sklearn,scipy,matplotlib,nltk]},
         'seed':SEED,'chosen_before_validation':chosen,'kaggle_execution_confirmed':False})
+    return results
+
+def reproduce_frozen(data_dir='data', output_dir='artifacts/notebook_run', root='.', evidence='block1/results'):
+    """Reproduce fits/predictions after the already-executed grouped search.
+
+    Search evidence is copied, not presented as newly recomputed. Set the
+    notebook's REPEAT_SEARCH flag to execute the full training-only search.
+    """
+    import shutil
+    started=perf_counter();root=Path(root);out=Path(output_dir);out.mkdir(parents=True,exist_ok=True)
+    evidence=Path(evidence)
+    prior=json.loads((evidence/'data_quality.json').read_text(encoding='utf-8'))
+    for name,digest in prior['source_sha256'].items():
+        assert sha(Path(data_dir)/name)==digest, 'Frozen search requires identical official input files'
+    assert sha(root/'preprocessing/split_manifest.csv')==prior['shared_manifest_sha256']
+    for name in ['cv_results.csv','cv_fold_results.csv','cv_fold_manifest.csv','selection.json']:
+        shutil.copyfile(evidence/name,out/name)
+    selection=json.loads((out/'selection.json').read_text(encoding='utf-8'))
+    selected=selection['finalists']
+    baseline={'name':'DT_combined_pos_0','algorithm':'DecisionTree','mode':'combined','pos':True,'params':{}}
+    if not any(s['name']==baseline['name'] for s in selected):
+        selected.insert(0,baseline)
+    selection['finalists']=selected
+    write_json(out/'selection.json',selection)
+    train,test,sample=load_data(data_dir)
+    tr,va,_=audit_and_split(train,test,data_dir,root,out)
+    folds=pd.read_csv(out/'cv_fold_manifest.csv')
+    assert set(folds.id)==set(tr.id) and folds.id.is_unique
+    allocations=folds.set_index('id').fold
+    assert tr.groupby('premise_group').id.apply(lambda ids: allocations.loc[ids].nunique()).max()==1
+    ensure_pos_resources()
+    with threadpool_limits(limits=2):
+        results=evaluate(tr,va,selected,out)
+        make_submission(train,test,sample,selection['chosen'],out)
+    write_json(out/'execution.json',{'total_seconds':perf_counter()-started,'python':platform.python_version(),
+        'packages':{m.__name__:m.__version__ for m in [np,pd,sklearn,scipy,matplotlib,nltk]},
+        'seed':SEED,'chosen_before_validation':selection['chosen'],'kaggle_execution_confirmed':False,
+        'search_recomputed_this_run':False,'original_search_execution':json.loads((evidence/'execution.json').read_text(encoding='utf-8'))})
     return results
 
 if __name__=='__main__':
