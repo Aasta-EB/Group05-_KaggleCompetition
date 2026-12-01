@@ -27,6 +27,8 @@ The implementation branch starts directly at Ayça's commit. Her original
 `01_data_loading_eda.ipynb` is preserved byte for byte. Hamdi's complete
 `preprocessing/` directory is imported unchanged. New code extends the EDA's
 overlap, number and negation feature ideas rather than rewriting the EDA.
+The original main-branch `MLgroup05!.ipynb` is also restored unchanged, because
+Ayça's branch did not contain it; the PR must not remove that shared notebook.
 
 The shared split is reproduced from official source order with GroupShuffleSplit,
 NFKC + whitespace normalization and casefolded premise groups, seed 42. The saved
@@ -38,6 +40,11 @@ character similarity audit examines **all unique validation premises**, extendin
 the previous 200-row sample. Near duplicates are disclosed, not removed after
 examining results. Translations and paraphrases can remain across partitions.
 No claim of complete semantic decontamination is made.
+The original capped-vocabulary audit gave cosine 1.0 to an unrelated Chinese
+pair because it retained too few informative script features. The new audit
+uses fixed all-script character hashing with training-only IDF and reports
+direct trigram Jaccard as an additional diagnostic; hash collisions remain
+possible, and cosine alone is not proof of duplicate content.
 
 The frozen external NLTK English and Russian POS taggers are used for their
 supported languages, with seven coarse tag families per role, absolute
