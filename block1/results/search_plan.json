@@ -1,0 +1,1967 @@
+{
+  "specs": [
+    {
+      "name": "DT_numeric_noPOS_0",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {}
+    },
+    {
+      "name": "DT_numeric_noPOS_1",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_2",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_3",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_4",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_5",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_6",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_7",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_8",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_9",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_10",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_11",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_12",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_13",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_14",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_15",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_noPOS_16",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_numeric_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_numeric_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_numeric_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_numeric_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_numeric_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_numeric_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "numeric",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_word_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_word_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_word_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_word_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_word_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_word_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_word_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_word_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_word_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_word_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_word_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "word",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_char_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_char_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_char_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_char_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_char_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_char_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_char_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_char_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_char_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_char_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_char_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "char",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_combined_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_combined_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_combined_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_0",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {}
+    },
+    {
+      "name": "DT_combined_noPOS_1",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_2",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_3",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_4",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_5",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_6",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_7",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_8",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_9",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_10",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_11",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_12",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_13",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_14",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_15",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_combined_noPOS_16",
+      "algorithm": "DecisionTree",
+      "mode": "combined",
+      "pos": false,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_selected_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_selected_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_selected_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_selected_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_selected_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_selected_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_selected_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_selected_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_selected_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_selected_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_selected_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_0",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {}
+    },
+    {
+      "name": "DT_svd_pos_1",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "min_samples_split": 20
+      }
+    },
+    {
+      "name": "DT_svd_pos_2",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 5,
+        "criterion": "entropy",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_3",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 15,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_4",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_5",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_6",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_7",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": "sqrt",
+        "max_depth": 5,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_svd_pos_8",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": 5,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.003
+      }
+    },
+    {
+      "name": "DT_svd_pos_9",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": 0.5,
+        "max_depth": 12,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_svd_pos_10",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "criterion": "gini",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "DT_svd_pos_11",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_svd_pos_12",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 2,
+        "min_samples_leaf": 15,
+        "max_features": null,
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_svd_pos_13",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 30,
+        "max_features": null,
+        "max_depth": null,
+        "criterion": "entropy",
+        "class_weight": "balanced",
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_svd_pos_14",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt",
+        "max_depth": 20,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0
+      }
+    },
+    {
+      "name": "DT_svd_pos_15",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 60,
+        "min_samples_leaf": 5,
+        "max_features": 0.5,
+        "max_depth": 8,
+        "criterion": "entropy",
+        "class_weight": null,
+        "ccp_alpha": 0.001
+      }
+    },
+    {
+      "name": "DT_svd_pos_16",
+      "algorithm": "DecisionTree",
+      "mode": "svd",
+      "pos": true,
+      "params": {
+        "min_samples_split": 20,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 8,
+        "criterion": "gini",
+        "class_weight": null,
+        "ccp_alpha": 0.0002
+      }
+    },
+    {
+      "name": "RF_selected_pos_0",
+      "algorithm": "RandomForest",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "n_estimators": 120,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt"
+      }
+    },
+    {
+      "name": "RF_selected_pos_1",
+      "algorithm": "RandomForest",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 24,
+        "min_samples_leaf": 5,
+        "max_features": 0.2
+      }
+    },
+    {
+      "name": "RF_selected_pos_2",
+      "algorithm": "RandomForest",
+      "mode": "selected",
+      "pos": true,
+      "params": {
+        "n_estimators": 120,
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "max_features": 0.2,
+        "class_weight": "balanced_subsample"
+      }
+    }
+  ],
+  "features_sha256": "1daf995a3d1f570b52583f3b30599c51b776f23cb2c5ab2f052841123148d237",
+  "sklearn": "1.8.0",
+  "numpy": "2.4.4",
+  "scipy": "1.17.1",
+  "seed": 42,
+  "folds": 3
+}
