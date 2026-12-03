@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "python": "3.13.0",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "sklearn": "1.8.0",
+    "scipy": "1.17.1",
+    "nltk": "3.10.4"
+  },
+  "new_candidate_fold_fits": 90,
+  "incumbent_cv_anchor_reproduced": true,
+  "exact_premise_overlap": 0,
+  "script_sha256": {
+    "block1\\features.py": "1daf995a3d1f570b52583f3b30599c51b776f23cb2c5ab2f052841123148d237",
+    "block1\\refinement_features.py": "fe565732da18d4e31e72dbf7a9aed4790a691c583bb74f861c59ed79a165383e",
+    "block1\\refine.py": "0f4101b20257a0f6872cda0ad52399de82de66e835868229ed3644f0b29d9ca5"
+  }
+}
