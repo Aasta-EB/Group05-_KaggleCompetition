@@ -284,7 +284,9 @@ def run(data_dir='data', output_dir='artifacts/block1', root='.'):
     if (out/'cv_fold_results.csv').exists():
         previous=json.loads((out/'data_quality.json').read_text(encoding='utf-8'))
         assert all(sha(Path(data_dir)/n)==digest for n,digest in previous['source_sha256'].items())
-        assert sha(root/'preprocessing/split_manifest.csv')==previous['shared_manifest_sha256']
+        # Git may translate CSV line endings on Windows. Verify the complete
+        # ID/order/split table rather than comparing platform-dependent bytes.
+        assert pd.read_csv(root/'preprocessing/split_manifest.csv').equals(pd.read_csv(out/'split_manifest.csv'))
     train,test,sample=load_data(data_dir)
     tr,va,quality=audit_and_split(train,test,data_dir,root,out)
     print(f'Fixed split {len(tr)}/{len(va)}; exact premise overlap 0',flush=True)
@@ -310,7 +312,7 @@ def reproduce_frozen(data_dir='data', output_dir='artifacts/notebook_run', root=
     prior=json.loads((evidence/'data_quality.json').read_text(encoding='utf-8'))
     for name,digest in prior['source_sha256'].items():
         assert sha(Path(data_dir)/name)==digest, 'Frozen search requires identical official input files'
-    assert sha(root/'preprocessing/split_manifest.csv')==prior['shared_manifest_sha256']
+    assert pd.read_csv(root/'preprocessing/split_manifest.csv').equals(pd.read_csv(evidence/'split_manifest.csv'))
     for path in evidence.iterdir():
         if path.is_file() and path.suffix in {'.csv','.json','.png','.md'}:
             shutil.copyfile(path,out/path.name)

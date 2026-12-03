@@ -51,7 +51,12 @@ def plan():
 
 def search(out=Path('artifacts/refinement')):
     out.mkdir(parents=True,exist_ok=True);p=plan()
-    if (out/'plan.json').exists():assert json.loads((out/'plan.json').read_text())==p
+    if (out/'plan.json').exists():
+        previous=json.loads((out/'plan.json').read_text())
+        # This historical checksum describes bytes on the original platform;
+        # LF/CRLF translation does not change the split. Check all other plan
+        # fields exactly and independently reproduce every fold below.
+        assert {k:v for k,v in previous.items() if k!='fold_manifest_sha256'}=={k:v for k,v in p.items() if k!='fold_manifest_sha256'}
     else:write_json(out/'plan.json',p)
     train,test,sample=load_data('data')
     assert all(sha(Path('data')/n)==v for n,v in p['source_sha256'].items())
@@ -59,6 +64,9 @@ def search(out=Path('artifacts/refinement')):
     tr=train[train.id.map(manifest).eq('train')].reset_index(drop=True)
     folds=pd.read_csv('block1/results/cv_fold_manifest.csv').set_index('id').fold
     assert set(folds.index)==set(tr.id) and tr.groupby('premise_group').id.apply(lambda s:folds.loc[s].nunique()).max()==1
+    from sklearn.model_selection import StratifiedGroupKFold
+    for fold,(_,indices) in enumerate(StratifiedGroupKFold(n_splits=3,shuffle=True,random_state=42).split(tr,tr.label,tr.premise_group)):
+        assert set(tr.iloc[indices].id)==set(folds[folds.eq(fold)].index)
     rows=pd.read_csv(out/'fold_results.csv').to_dict('records') if (out/'fold_results.csv').exists() else []
     completed={(r['name'],r['fold']) for r in rows}
     ensure_pos_resources();started=perf_counter()
