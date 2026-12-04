@@ -3,7 +3,30 @@ import hashlib,json,subprocess
 from pathlib import Path
 import nbformat as nbf
 
-def build():
+def confirmed_kaggle_note(root):
+    """Keep later submission evidence separate from earlier cell outputs."""
+    path = root / 'block1/refinement_results/kaggle_evidence.json'
+    if not path.exists():
+        return None
+    result = json.loads(path.read_text(encoding='utf-8'))
+    return (
+        '## Confirmed Kaggle submission — 4 December 2026\n\n'
+        f"[Platform version {result['notebook_version']}]({result['notebook_url']}) "
+        f"completed in {result['notebook_runtime_seconds']} seconds and its "
+        '`submission.csv` was submitted successfully. Public accuracy: '
+        f"**{result['public_score']:.5f} (54.687%)**; team rank **54** when checked. "
+        'Validation and full-refit predictions matched the locally reviewed model. '
+        'This score was recorded after model selection, not used to retune it.\n\n'
+        'The cell outputs in this repository copy are local execution evidence. '
+        'The linked Kaggle version contains the actual platform execution. '
+        'The runner writes provenance before competition submission, so its '
+        '`submitted_to_competition=false` flag describes that earlier stage. '
+        'The later confirmed submission is documented in '
+        '`block1/refinement_results/kaggle_evidence.json` and its screenshot.'
+    )
+
+
+def build(write_review=True):
     root=Path.cwd();evidence=root/'block1/refinement_results'
     md=nbf.v4.new_markdown_cell;code=nbf.v4.new_code_cell
     metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}}
@@ -29,7 +52,11 @@ def build():
         md('## Fresh reproduction of the selected submission model\n\nThe cell below freshly retrains the chosen model on the fixed training partition, asserts identical validation predictions, then refits on all 12,120 labels and asserts identical test predictions. It does not rerun the already executed search. To repeat that search, run `python -m block1.refine` from the repository root with the official CSVs in `data/`. The command resumes only matching cached candidate/fold results; use a new output directory for a fresh full search.\n\nA local CSV does not satisfy the competition-generation requirement. The separate offline Kaggle notebook performs these same checks and full-data refit on the platform.'),
         code("from block1.deployment_runner import run\nOUTPUT=Path('artifacts/final_review_replay')\nprovenance=run(DATA_DIR,OUTPUT,EVIDENCE/'deployment_selection.json')\nprint(json.dumps(provenance,indent=2))\nsubmission=pd.read_csv(OUTPUT/'submission.csv')\nassert submission.shape==(5195,2) and submission.id.is_unique\ndisplay(submission.head())"),
         md('## Interpretation and Block 2 handoff\n\nThe selected 240-tree Forest improves this fixed validation score only modestly over 120 trees; it is not evidence of globally best accuracy or statistical significance. The unrestricted Tree’s 100% training accuracy and 44.64% validation accuracy show overfitting. The selected shallow Tree reaches 53.12%; it is retained as Hamdi’s main classifier work. Sparse features cannot reliably represent paraphrase, scope, temporal details or world knowledge. See `block1/results/RESULTS.md` for concrete explanatory error examples and the prior matched POS ablation.\n\nFor Block 2, reuse the **same split IDs**, features and classifier settings. Fit BERTopic and transformations on the 9,667 training examples only. Refit a training-only baseline or use its saved training-partition model. **Do not evaluate a full-data Kaggle model on validation:** it has already seen those labels. Compare with/without topics on identical examples; improvement is not mandatory.\n\nSimple defense: A Tree splits examples by feature thresholds; pruning and leaf/depth limits control complexity. A Forest averages bootstrapped trees with random feature subsets. TF-IDF captures lexical patterns; POS adds coarse grammar. Grouped CV chooses parameters without repeated validation search. Accuracy measures overall correctness, while macro-F1 weighs every class equally. The final public Kaggle score and version evidence are recorded separately after submission.')]
-    nbf.write(local,root/'block1/04_Final_Block1_Review.ipynb')
+    confirmed = confirmed_kaggle_note(root)
+    if confirmed:
+        local.cells.append(md(confirmed))
+    if write_review:
+        nbf.write(local,root/'block1/04_Final_Block1_Review.ipynb')
 
     resource_hash=hashlib.sha256(json.dumps(json.loads((root/'artifacts/kaggle_offline/RESOURCE_MANIFEST.json').read_text()),sort_keys=True,separators=(',',':')).encode()).hexdigest()
     kaggle=nbf.v4.new_notebook(metadata=metadata)
@@ -61,6 +88,23 @@ assert manifest_sha(resource/'RESOURCE_MANIFEST.json')==EXPECTED_RESOURCE_MANIFE
 manifest=json.loads((resource/'RESOURCE_MANIFEST.json').read_text())
 for name,digest in manifest['files'].items():
     assert hashlib.sha256((resource/name).read_bytes()).hexdigest()==digest, 'Resource checksum mismatch: '+name
+PRIVATE_NLTK=OUTPUT/'_private_nltk'
+assert PRIVATE_NLTK.resolve().is_relative_to(OUTPUT.resolve())
+PRIVATE_NLTK.mkdir(exist_ok=True,mode=0o700)
+# New NLTK rejects resources owned/writable by another account. Kaggle inputs
+# are mounted with another owner; copy only checksum-verified model JSONs into
+# our own private directory rather than disabling the trust protection.
+for name,digest in manifest['files'].items():
+    if name.startswith('nltk_data/'):
+        target=PRIVATE_NLTK/name[len('nltk_data/'):]
+        target.parent.mkdir(parents=True,exist_ok=True,mode=0o700)
+        target.write_bytes((resource/name).read_bytes())
+        target.chmod(0o600)
+        assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+for directory in [PRIVATE_NLTK,*[p for p in PRIVATE_NLTK.rglob('*') if p.is_dir()]]:
+    directory.chmod(0o700)
+if os.name=='posix':
+    assert all(p.stat().st_uid==os.getuid() and p.stat().st_mode & 0o022==0 for p in [PRIVATE_NLTK,*PRIVATE_NLTK.rglob('*')])
 PINS=['numpy==2.4.4','pandas==3.0.2','scipy==1.17.1','scikit-learn==1.8.0','nltk==3.10.4','joblib==1.5.3','threadpoolctl==3.6.0']
 DEPS=OUTPUT/'_pinned_packages'
 if Path('/kaggle/working').exists():
@@ -83,8 +127,9 @@ if os.environ.get('NLI_DATA_DIR'): data_dir=Path(os.environ['NLI_DATA_DIR'])
 else: data_dir=next(p.parent for p in Path('/kaggle/input').rglob('train.csv') if all((p.parent/n).exists() for n in ['train.csv','test.csv','sample_submission.csv']))
 child_env=os.environ.copy()
 child_env['PYTHONPATH']=os.pathsep.join([str(DEPS),SOURCE_ROOT]) if Path('/kaggle/working').exists() else SOURCE_ROOT
-child_env['NLTK_DATA']=str(resource/'nltk_data')
-child_env['PYTHONNOUSERSITE']='1'
+child_env['NLTK_DATA']=str(PRIVATE_NLTK.resolve())
+if Path('/kaggle/working').exists(): child_env['PYTHONNOUSERSITE']='1'
+else: child_env.pop('PYTHONNOUSERSITE',None)
 subprocess.run([sys.executable,'-m','block1.deployment_runner','--data-dir',str(data_dir.resolve()),'--output-dir',str(OUTPUT.resolve()),'--selection',str(selection_path.resolve())],env=child_env,cwd=SOURCE_ROOT,check=True)
 with (OUTPUT/'submission.csv').open(encoding='utf-8',newline='') as f:
     reader=csv.DictReader(f);assert reader.fieldnames==['id','prediction'];rows=list(reader)
@@ -103,6 +148,8 @@ if extracted.exists():
     shutil.rmtree(extracted)
 '''
     kaggle.cells += [md('## Fresh validation and full-data refit\n\nNo fitting uses official test labels. If validation or full-refit predictions differ from the locally reviewed model, execution stops before submission. A score is not claimed until Kaggle confirms the competition submission.'),code(final),md('## Evidence\n\nAfter Save & Run All succeeds, submit this version’s `submission.csv` from the notebook Output section. Retain the notebook version, public score, date and leaderboard position. This run is an audited candidate; it does not overwrite teammates’ notebooks or declare the group’s final assessment submission.\n\n[GitHub / Hamdi-Branch](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/Hamdi-Branch) · [Competition](https://www.kaggle.com/competitions/contradictory-my-dear-watson)')]
+    if confirmed:
+        kaggle.cells.append(md(confirmed))
     nbf.write(kaggle,root/'block1/05_Kaggle_Offline_Submission.ipynb')
 
 if __name__=='__main__':build()

@@ -1,4 +1,4 @@
-# Block 1 final review — 3 December 2026
+# Block 1 final review — updated 4 December 2026
 
 Team: **Group05!**. Kaggle account used for this run: **ham469897** (Hamdi
 Alnaqeeb). Team membership is recorded from the live competition Team page in
@@ -21,9 +21,9 @@ The five-page `Integrated_Midterm_NLI_2026_2027.pdf` was reread on 3 December.
 | Manageable tuning | Original 139 candidates / 417 fold fits plus a preregistered 30-candidate / 90-fit extension; all settings and fold results retained |
 | Metrics and runtime | Accuracy, macro-F1, per-class precision/recall, confusion matrices, fit/predict times and package versions retained |
 | Error/language discussion | Actual raw errors, language-level counts/metrics, limitations and oral-defense notes in executed notebooks/reports |
-| Executable notebooks | Original two notebooks passed previously; final review/offline deployment notebooks are tested separately before upload |
+| Executable notebooks | Original notebooks and final review/offline deployment notebooks passed locally; new Kaggle version 2 also completed successfully in 122.5 seconds |
 | Competition runtime | Live competition documentation still specifies a two-hour limit; offline runner enforces it |
-| Kaggle generation and submission evidence | Must be confirmed from the new platform run; recorded separately in kaggle_evidence.json after confirmation |
+| Kaggle generation and submission evidence | Version 2 generated all 5,195 predictions on Kaggle and was submitted successfully on 4 December; public accuracy 0.54687, rank 54 at observation. See refinement_results/kaggle_evidence.json and screenshot |
 | Team identity / course administration | Five live Kaggle members confirmed; repository is accessible. Prior notification to the professor and the group's formally declared assessment submission cannot be inferred from code and require group confirmation |
 
 ## Why the final candidate changed
@@ -103,6 +103,21 @@ platform predictions match the locally reviewed model before refitting all
 12,120 labels and generating all 5,195 test predictions. It never uses a local
 submission as its prediction input. Model/source and runtime evidence are
 saved with the platform output.
+
+The first committed platform run failed before training because NLTK refused
+POS resources in the mounted input directory. Version 2 copies only the
+checksum-verified JSON files into a process-owned private directory; it does
+not disable NLTK's protection. That version completed in **122.5 seconds**.
+The model runner took 68.21 seconds, including the validation reproduction and
+full-data refit. Both prediction hashes matched the local reviewed results.
+
+The competition accepted version **378139537 (notebook version 2)** on
+**4 December 2026** with **0.54687 public accuracy**, a new team best compared
+with the earlier 0.47988. The live leaderboard placed Group05! **54th** when
+checked. This is a platform result, distinct from 0.546678 validation accuracy
+and 0.541815 validation macro-F1. No parameter was changed using this score.
+The precise version link and screenshot are retained in
+`refinement_results/kaggle_evidence.json`.
 
 The resource bundle can be rebuilt with `python -m block1.build_offline_resources`.
 The required private resource dataset is

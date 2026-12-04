@@ -23,6 +23,7 @@ def classifier(spec):
     return Pipeline([('scale',MaxAbsScaler()),('svc',LinearSVC(random_state=42,max_iter=15000,**spec['params']))])
 
 def plan():
+    """List the complete search before fitting; do not extend it after scoring."""
     forest=[
         dict(n_estimators=120,min_samples_leaf=2,max_features='sqrt'),
         dict(n_estimators=240,min_samples_leaf=2,max_features='sqrt'),
@@ -50,6 +51,7 @@ def plan():
         svm_explanation='Linear SVM learns separating hyperplanes by regularized squared-hinge loss (one-vs-rest). C controls regularization; training-only MaxAbs scaling balances numeric and TF-IDF blocks. Not a primary lecture-list algorithm, so Tree and Forest remain the required comparison.')
 
 def search(out=Path('artifacts/refinement')):
+    """Choose settings using only the training partition's three saved folds."""
     out.mkdir(parents=True,exist_ok=True);p=plan()
     if (out/'plan.json').exists():
         previous=json.loads((out/'plan.json').read_text())
@@ -61,6 +63,8 @@ def search(out=Path('artifacts/refinement')):
     train,test,sample=load_data('data')
     assert all(sha(Path('data')/n)==v for n,v in p['source_sha256'].items())
     manifest=pd.read_csv('preprocessing/split_manifest.csv').set_index('id').split
+    # Validation rows are deliberately left out of the search, including IDF
+    # learning and feature selection. Their labels cannot influence a candidate.
     tr=train[train.id.map(manifest).eq('train')].reset_index(drop=True)
     folds=pd.read_csv('block1/results/cv_fold_manifest.csv').set_index('id').fold
     assert set(folds.index)==set(tr.id) and tr.groupby('premise_group').id.apply(lambda s:folds.loc[s].nunique()).max()==1
@@ -77,6 +81,8 @@ def search(out=Path('artifacts/refinement')):
                 if not candidates:continue
                 b=tr.id.map(folds).eq(fold).to_numpy();a=~b
                 assert set(tr.loc[a].premise_group).isdisjoint(tr.loc[b].premise_group)
+                # Candidates in this fold share one representation fitted on
+                # the fold's training rows. The held-out fold is transform-only.
                 t=perf_counter();f=features(representation)
                 xa=f.fit_transform(tr.loc[a],tr.loc[a].label);xb=f.transform(tr.loc[b]);elapsed=perf_counter()-t
                 assert xa.shape[1]==len(f.names_) and np.isfinite(xa.data).all()
@@ -91,6 +97,8 @@ def search(out=Path('artifacts/refinement')):
     table=table.merge(pd.DataFrame([{**s,'params':json.dumps(s['params'],sort_keys=True)} for s in p['specs']]),on='name').sort_values(['cv_accuracy','cv_macro_f1','name'],ascending=[False,False,True])
     assert len(rows)==90 and len(table)==30
     table.to_csv(out/'cv_results.csv',index=False)
+    # Freeze the overall winner and each algorithm's best configuration before
+    # evaluating the saved validation partition. Kaggle scores play no role.
     lookup={s['name']:s for s in p['specs']}
     selection=dict(chosen=lookup[table.iloc[0]['name']],finalists=[lookup[g.iloc[0]['name']] for _,g in table.groupby('algorithm')],validation_used_for_selection=False,kaggle_score_used_for_selection=False,cv_seconds=perf_counter()-started)
     write_json(out/'selection.json',selection)
@@ -98,6 +106,7 @@ def search(out=Path('artifacts/refinement')):
     return selection
 
 def evaluate_finalists(out=Path('artifacts/refinement')):
+    """Report the already selected finalists; this function does not retune them."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt

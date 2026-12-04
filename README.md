@@ -2,6 +2,72 @@
 
 Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
+## Latest audited workflow — 4 December 2026
+
+Team **Group05!** · Hamdi's Kaggle account **ham469897**.
+
+**Kaggle submission completed on 4 December:** public accuracy **0.54687
+(54.687%)**, rank **54** when checked, a new team best (previously 0.47988).
+[Successful notebook version 2](https://www.kaggle.com/code/ham469897/uclm-group05-block1-hamdi-audited-nlp?scriptVersionId=378139537)
+ran in 122.5 seconds and generated the submitted CSV on Kaggle. Validation and
+full-refit predictions matched the local review exactly. See
+`block1/refinement_results/kaggle_evidence.json` and the accompanying screenshot.
+The score was recorded after the model was frozen; it was not used for tuning.
+
+- Start with `block1/04_Final_Block1_Review.ipynb` for the final rubric review,
+  executed comparisons and a fresh reproducibility check.
+- Use `block1/05_Kaggle_Offline_Submission.ipynb` for the actual platform refit.
+  Attach the official competition and the private input dataset
+  `ham469897/uclm-block1-offline-runtime`. No notebook Internet access is needed.
+- The selected 240-tree Forest scores **54.6678% validation accuracy** and
+  **0.541815 macro-F1**. The earlier 120-tree Forest scored 54.4232% / 0.539941.
+  The increase is small. Selection used training-only grouped CV, not these
+  validation results or a Kaggle score. The fixed validation had already been
+  viewed previously and is not described as a new blind holdout.
+- `block1/FINAL_REVIEW.md` maps every Block 1 requirement to evidence and
+  documents the remaining limitations and the safe handoff to Block 2.
+- `block1/refinement_results/` retains the 30 extra candidate configurations,
+  90 fold fits, three finalist comparisons, errors and source/runtime evidence.
+  Notebooks 02/03 and `block1/results/` retain the historical 1 December study.
+
+The verified Kaggle account's runtime is Python 3.13 with a different NumPy
+already loaded. The offline notebook uses a fresh child process and a separate
+pinned-package directory; it never replaces the live notebook's NumPy. Its
+checks stop execution if validation or full-refit predictions differ from the
+locally reviewed result. Rebuild the private resource bundle with:
+
+```sh
+python -m block1.build_offline_resources
+```
+
+The bundle contains official PyPI Linux wheels and frozen NLTK POS resources,
+with individual checksums in `block1/offline_resource_manifest.json`; it contains
+no NLI labels or predictions. Large wheels and fitted binary models stay outside
+Git. The executed review notebooks and public repository remain available for
+academic inspection.
+
+For Block 2, reuse the exact saved split and fit the baseline on training only.
+The full-data Kaggle model must never be scored on validation, because it has
+seen those labels.
+
+## Reading the code
+
+Read notebook 04 first: it explains the decisions and shows the actual results.
+The Python files keep the reusable work behind those cells:
+
+| File | What to look for |
+| --- | --- |
+| `block1/features.py` | Keep sentence roles separate; learn vocabulary on training only; append overlap, negation, number and POS features. Comments explain the language-specific choices. |
+| `block1/experiment.py` | Audit the data, recover the saved split, tune within grouped training folds and evaluate frozen models. |
+| `block1/refine.py` | Define the extra search before fitting, reuse the same folds and select by mean CV accuracy with macro-F1 as the tie-breaker. |
+| `block1/deployment_runner.py` | Reproduce validation predictions, then train a separate final model on all labels and generate the test CSV. Hash checks compare outputs; they are not prediction inputs. |
+| `block1/build_final_notebooks.py` | Package the review and offline Kaggle workflow. The private POS copy fixes input-folder ownership without disabling NLTK's protection. |
+
+The explanations describe why a step exists, especially where leakage or
+multilingual text needs care. POS support is limited to English and Russian;
+unsupported languages have explicit flags. A 100% training score is evidence
+of memorization here, not a promise of 100% accuracy on unseen examples.
+
 ## Block 1: Hamdi's Decision Tree implementation
 
 This work starts from Ayça's EDA branch, preserves
