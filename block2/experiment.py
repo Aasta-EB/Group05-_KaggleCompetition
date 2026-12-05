@@ -100,9 +100,12 @@ def embeddings(out, data_dir='data'):
     lookup = {doc: i for i, doc in enumerate(all_docs)}
     a = vectors[[lookup[d] for d in unique]]
     b = vectors[[lookup[d] for d in val_docs]]
-    lengths = encoder.tokenizer(all_docs, truncation=False, return_length=True)['length']
+    # This second tokenization only counts truncation. Untruncated tokens are
+    # never forwarded through the encoder; encode() above enforces its limit.
+    lengths = encoder.tokenizer(all_docs, truncation=False, return_length=True, verbose=False)['length']
+    unique_lookup = {doc: i for i, doc in enumerate(unique)}
     np.savez_compressed(cache, training=a, validation=b,
-                        train_inverse=np.array([unique.index(d) for d in train_docs]))
+                        train_inverse=np.array([unique_lookup[d] for d in train_docs]))
     write_json(out / 'embedding_execution.json', dict(model=MODEL, revision=REVISION,
                dimensions=int(vectors.shape[1]), unique_training_documents=len(unique),
                encoded_unique_documents=len(all_docs), max_sequence_length=encoder.max_seq_length,
@@ -120,9 +123,13 @@ def topics(out, data_dir='data'):
     from sklearn.feature_extraction.text import CountVectorizer
     bundle = np.load(out / 'embeddings.npz')
     assert sha(out / 'embeddings.npz') == json.loads((out / 'embedding_execution.json').read_text())['cache_sha256']
-    unique = list(dict.fromkeys(documents(tr)))
+    train_docs = documents(tr)
+    unique = list(dict.fromkeys(train_docs))
     inverse = bundle['train_inverse']
-    first = np.array([documents(tr).index(d) for d in unique])
+    first_occurrence = {}
+    for i, doc in enumerate(train_docs):
+        first_occurrence.setdefault(doc, i)
+    first = np.array([first_occurrence[d] for d in unique])
     started = time.perf_counter()
     # Both clustering algorithms receive exactly the same train-fitted projection.
     reducer = PCA(n_components=50, svd_solver='randomized', random_state=SEED)
@@ -295,6 +302,7 @@ def classify(out, data_dir='data'):
                 'sentence-transformers', 'transformers', 'hdbscan', 'umap-learn']
     write_json(out / 'environment.json', dict(python=platform.python_version(),
                packages={p: importlib.metadata.version(p) for p in packages},
+               code_sha256={str(p): sha(p) for p in [Path('block2/experiment.py'), Path('block1/features.py')]},
                source_git_head=__import__('subprocess').check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()))
 
 

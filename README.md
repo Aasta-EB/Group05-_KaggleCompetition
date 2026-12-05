@@ -2,6 +2,26 @@
 
 Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
+## Block 2 — executed topic comparison, 5 December 2026
+
+Start with `block2/04_BERTopic_Block2.ipynb` and `block2/README.md`. The local
+CPU run uses the original split and Block 1 NLP/Forest settings. BERTopic with
+HDBSCAN finds three non-outlier topics (85.12% training noise); K-means assigns
+20 clusters. Topic interpretation includes actual documents, NLI/language
+counts and errors. Swahili support and language clustering are explicit limits.
+
+| Validation arm | Accuracy | Macro-F1 | Macro-AUROC |
+| --- | ---: | ---: | ---: |
+| Original Forest | 0.546678 | 0.541815 | 0.734058 |
+| + HDBSCAN topic categories | 0.545862 | 0.541404 | 0.732299 |
+| + K-means topic categories | 0.543009 | 0.537632 | 0.735091 |
+
+The topic extensions do not improve validation accuracy or macro-F1; the
+small K-means AUROC increase does not imply better hard predictions. Compact
+checked outputs are in `block2/results/`; large cached embeddings and fitted
+models remain in `artifacts/block2/`. Colab instructions are included, but the
+retained execution was local. The existing Kaggle submission stays unchanged.
+
 ## Latest audited workflow — 4 December 2026
 
 Team **Group05!** · Hamdi's Kaggle account **ham469897**.

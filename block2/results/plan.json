@@ -1,0 +1,41 @@
+{
+  "seed": 42,
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "document_unit": "concatenated pair with role markers",
+  "corpus": "all 15 languages; all original training and validation rows",
+  "training_rows": 9667,
+  "validation_rows": 2453,
+  "unique_training_documents": 9667,
+  "duplicate_policy": "fit topics once per exact unique training pair; map assignments back to all rows",
+  "reducer": {
+    "kind": "PCA",
+    "n_components": 50,
+    "svd_solver": "randomized",
+    "random_state": 42
+  },
+  "hdbscan": {
+    "min_cluster_size": 45,
+    "min_samples": 10,
+    "metric": "euclidean",
+    "prediction_data": true
+  },
+  "kmeans": {
+    "n_clusters": 20,
+    "n_init": 10,
+    "random_state": 42
+  },
+  "topic_encoding": "training-fitted one-hot; unknown validation IDs become zero; -1 is an outlier category",
+  "rf": {
+    "n_estimators": 240,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt"
+  },
+  "source_sha256": {
+    "train.csv": "3f1222fb390532a5ac1703f40bbf59cc65e2eb1a3a19bafd5d5a844c548e6182",
+    "test.csv": "4bab157073c61c875cc8ff3a78608ab13731a55a0236de8d6ad0c4a39a8121a5",
+    "sample_submission.csv": "1320cfc2e8348495c34436f99a46034f9bc4e9121142945ed62349eb315e4cd8"
+  },
+  "validation_used_for_tuning": false,
+  "prior_training_caveat": "Frozen public paraphrase embedding model; prior NLI training or competition overlap cannot be ruled out. No NLI fine-tuning or external answers are used here."
+}

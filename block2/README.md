@@ -1,9 +1,8 @@
 # Block 2 — topic modeling and predictive integration
 
-This continues the verified Block 1 implementation on **Hamdi-Branch**. The
-unexecuted cloud draft from the other chat was not present locally; this version
-was implemented against the official five-page assignment and the existing,
-audited Block 1 code. It does not claim that draft was executed.
+This continues the verified Block 1 implementation on **Hamdi-Branch**, following
+the official five-page assignment and reusing the audited feature code, original
+split and selected classifier settings.
 
 ## Read and run
 
@@ -103,6 +102,14 @@ word. Language association, small groups, frozen-pretraining overlap and the
 previously viewed validation set limit conclusions. Appending columns changes
 the RF sqrt sampling pool too, so differences are not a pure causal topic effect.
 Block 2 does not automatically replace the separately documented Kaggle model.
+
+In c-TF-IDF, the documents in each cluster are combined into a class document.
+Term frequency is normalized within that cluster, then a cluster-level inverse
+frequency weight emphasizes distinctive terms. These classes mean clusters,
+not the three supervised NLI labels. HDBSCAN uses density and mutual-reachability
+structure to extract stable groups; its two size/density parameters control
+what qualifies as a cluster or noise. K-means alternates assigning points to
+their nearest center and recomputing centers to reduce squared distance.
 
 Sources: [BERTopic clustering](https://maartengr.github.io/BERTopic/getting_started/clustering/clustering.html),
 [embedding model](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2),
