@@ -2,25 +2,28 @@
 
 Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
-## Block 2 — executed topic comparison, 5 December 2026
+## Block 2 — local and Colab executions, 5 December 2026
 
-Start with `block2/04_BERTopic_Block2.ipynb` and `block2/README.md`. The local
-CPU run uses the original split and Block 1 NLP/Forest settings. BERTopic with
-HDBSCAN finds three non-outlier topics (85.12% training noise); K-means assigns
-20 clusters. Topic interpretation includes actual documents, NLI/language
-counts and errors. Swahili support and language clustering are explicit limits.
+Start with `block2/05_BERTopic_Block2_Colab_Executed.ipynb` for the actual Colab
+run, or `block2/04_BERTopic_Block2.ipynb` for the original local CPU run. Both
+use the original split and Block 1 NLP/Forest settings. BERTopic with HDBSCAN
+finds three non-outlier topics (about 85.11% Colab training noise); K-means
+assigns 20 clusters. Topic interpretation includes actual documents,
+NLI/language counts and errors. Swahili support and language clustering are
+explicit limits. See `block2/COLAB_REVIEW.md` for the platform comparison.
 
-| Validation arm | Accuracy | Macro-F1 | Macro-AUROC |
+| Colab validation arm | Accuracy | Macro-F1 | Macro-AUROC |
 | --- | ---: | ---: | ---: |
 | Original Forest | 0.546678 | 0.541815 | 0.734058 |
-| + HDBSCAN topic categories | 0.545862 | 0.541404 | 0.732299 |
-| + K-means topic categories | 0.543009 | 0.537632 | 0.735091 |
+| + HDBSCAN topic categories | 0.545047 | 0.540434 | 0.732636 |
+| + K-means topic categories | 0.543009 | 0.538347 | 0.735571 |
 
 The topic extensions do not improve validation accuracy or macro-F1; the
 small K-means AUROC increase does not imply better hard predictions. Compact
-checked outputs are in `block2/results/`; large cached embeddings and fitted
-models remain in `artifacts/block2/`. Colab instructions are included, but the
-retained execution was local. The existing Kaggle submission stays unchanged.
+checked local outputs are in `block2/results/`, and actual cloud outputs are in
+`block2/colab_results/`. Large local caches/models remain in `artifacts/block2/`.
+Small clustering differences between environments are documented, not hidden.
+The existing Kaggle submission stays unchanged.
 
 ## Latest audited workflow — 4 December 2026
 

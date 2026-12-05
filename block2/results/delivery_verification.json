@@ -10,6 +10,7 @@
   "unit_tests_passed": 9,
   "metrics_independently_recomputed": true,
   "saved_models_replayed": true,
-  "colab_execution": "not performed; available browser was not signed in; setup is included in the notebook",
-  "kaggle_submission": "Block 1 remains unchanged; no Block 2 Kaggle score claimed"
+  "colab_execution": "completed separately; see block2/colab_results/colab_execution_evidence.json",
+  "kaggle_submission": "Block 1 remains unchanged; no Block 2 Kaggle score claimed",
+  "colab_notebook": "block2/05_BERTopic_Block2_Colab_Executed.ipynb"
 }

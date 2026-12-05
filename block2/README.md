@@ -6,10 +6,13 @@ split and selected classifier settings.
 
 ## Read and run
 
-Start with `04_BERTopic_Block2.ipynb`. It contains the design, executable stages,
-retained comparisons, figures, examples and discussion. `results/` holds compact
-executed evidence after verification; large weights, embeddings and fitted models
-remain in the ignored `artifacts/block2/` directory.
+Start with `05_BERTopic_Block2_Colab_Executed.ipynb` for the completed Colab run.
+`04_BERTopic_Block2.ipynb` retains the original local CPU execution. Both contain
+the design, executable stages, comparisons, figures, examples and discussion.
+`colab_results/` and `results/` retain their respective compact evidence. Large
+local weights, embeddings and fitted models remain in the ignored
+`artifacts/block2/` directory. `COLAB_REVIEW.md` records the actual cloud metrics
+and differences from the local run.
 
 Use the official competition CSVs in `data/`, with the exact original saved
 `preprocessing/split_manifest.csv`. No external test labels or copied predictions
@@ -39,7 +42,10 @@ uploaded through the Files panel to `/content` are also accepted and copied into
 the project data directory before source-hash validation. Public model weights need
 Internet only for their initial download. CPU is sufficient. The notebook
 exports compact outputs and explains how to download its executed `.ipynb`.
-Local execution must not be described as a completed Colab run.
+The Colab run has now completed all six code cells successfully, with fresh
+embeddings, topics and classifier fits. Its baseline predictions match Block 1
+exactly. Minor topic-assignment differences change some extended-model results;
+both environments still show no accuracy/macro-F1 improvement from topics.
 
 ## Experiment design
 
@@ -77,13 +83,16 @@ Local execution must not be described as a completed Colab run.
 | File | Purpose |
 | --- | --- |
 | `04_BERTopic_Block2.ipynb` | Executable review and all retained outputs |
+| `05_BERTopic_Block2_Colab_Executed.ipynb` | Actual executed Colab notebook with setup fixes and platform-specific results |
 | `experiment.py` | Frozen plan, embeddings, two topic pipelines, three classifier arms |
 | `reporting.py` | Topic sizes, class/language heatmaps, errors and metric summary |
 | `verify.py` | Independently recompute metrics and check counts/IDs |
 | `test_design.py` | Check role direction and original comparison population |
 | `build_notebook.py` | Rebuild notebook source without credentials |
 | `TOPIC_DISCUSSION.md` | Interpret actual topics and their limitations after execution |
+| `COLAB_REVIEW.md` | Colab results and comparison with the local execution |
 | `results/` | Compact CSV/JSON/PNG/Markdown execution evidence |
+| `colab_results/` | Actual cloud outputs, independent checks and screenshot proof |
 | `../requirements-block2.txt` | Additional pinned dependencies |
 
 ## Rubric coverage and defense

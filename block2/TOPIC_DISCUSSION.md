@@ -1,4 +1,8 @@
-# Interpretation of the executed topics
+# Interpretation of the local CPU topics
+
+This document records the original Windows CPU run. The separate Colab run is
+documented in `COLAB_REVIEW.md` and `colab_results/`; some topic counts and
+extended-model metrics differ slightly. The baseline predictions match exactly.
 
 These names are our interpretations of actual words and documents, not ground
 truth topic labels. Topic IDs are arbitrary and are not comparable numerically

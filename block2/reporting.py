@@ -54,7 +54,7 @@ def build(out='artifacts/block2'):
     fig.tight_layout(); fig.savefig(out / 'topic_sizes.png', dpi=150); plt.close(fig)
     (out / 'topic_inspection.json').write_text(json.dumps(inspections, indent=2, ensure_ascii=False), encoding='utf-8')
     text = ['# Block 2 executed results', '',
-        'These are local execution results, not Kaggle scores. The Block 1 competition submission remains separately documented.', '',
+        'These are held-out validation results, not Kaggle scores. The execution environment is recorded in environment.json and the notebook. The Block 1 competition submission remains separately documented.', '',
         '## Controlled design', '',
         'All 9,667 training pairs and the same 2,453 validation pairs are reused. One topic document is a concatenated premise/hypothesis pair with explicit roles. Exact duplicate training documents are fitted once; original row counts are retained for classification and analysis. Repeated premises in different pairs remain; premise grouping prevents cross-split exact premise overlap.', '',
         'A frozen 384-dimensional multilingual MiniLM encoder supplies embeddings. PCA is fitted on unique training embeddings only and retains 50 components. Both BERTopic pipelines receive the same projected arrays and the same vectorizer settings. Only clustering changes: density-based HDBSCAN versus fixed 20-cluster K-means. Topic words use c-TF-IDF; they describe content and do not define NLI classes.', '',

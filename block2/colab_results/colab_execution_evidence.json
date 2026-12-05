@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "platform": "Google Colab CPU, Python 3.13.18",
+  "notebook_url": "https://colab.research.google.com/drive/1U1ai8sob3pGhkzR7-OwqD_AkHWTf3VNp",
+  "source_revision": "3540abd03ffc361fb17e5c9bc4fd1de35277777b",
+  "executed_code_cells": 6,
+  "notebook_errors": 0,
+  "fresh_embeddings_topics_and_classifiers": true,
+  "raw_download_sha256": "f64f0f1868eac627dd5cf6613331cd1c0bbaecb2f9aaf0aa7e03a8b14821a78b",
+  "retained_notebook_sha256": "be5e7f0652544245293c1b5b891fcb9343be8789d5931542719404184c244e6d",
+  "archive_sha256": "d7d73aeec7ded77b698a16c14faa3207693684a87ab6ef0df87185b5ecbf3312",
+  "metadata_cleanup": "Removed private Google user identifiers and stale imported local execution timestamps; set language version from actual Colab environment. Code, numerical outputs, plots and execution counts retained.",
+  "setup_fixes": [
+    "Use virtualenv because Colab omitted ensurepip",
+    "Accept official CSVs uploaded through Files panel"
+  ],
+  "local_results_retained_separately": true,
+  "public_kaggle_submission_unchanged": true,
+  "editorial_correction": "Corrected the inherited report template platform label in Markdown only; all scores, tables, plots, code and execution counts remain unchanged."
+}
