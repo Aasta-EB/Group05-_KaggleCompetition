@@ -33,7 +33,10 @@ training requires a fresh output directory.
 
 Colab setup is included in the notebook: clone the pinned source revision,
 create an isolated child environment, install dependencies, and upload the
-official competition ZIP or CSV files when prompted. Public model weights need
+official competition ZIP or CSV files when prompted. The setup generator uses
+`virtualenv` because Colab may omit the standard library's `ensurepip`. CSVs
+uploaded through the Files panel to `/content` are also accepted and copied into
+the project data directory before source-hash validation. Public model weights need
 Internet only for their initial download. CPU is sufficient. The notebook
 exports compact outputs and explains how to download its executed `.ipynb`.
 Local execution must not be described as a completed Colab run.

@@ -21,8 +21,9 @@ if IN_COLAB:
     os.chdir(ROOT)
     subprocess.run(['git','checkout',SOURCE_REVISION],check=True)
     ENV=ROOT/'artifacts/block2_env'
-    if not (ENV/'bin/python').exists():
-        subprocess.run([sys.executable,'-m','venv','--system-site-packages',str(ENV)],check=True)
+    # Colab may omit ensurepip; virtualenv seeds pip without changing imported libraries.
+    subprocess.run([sys.executable,'-m','pip','install','--quiet','virtualenv'],check=True)
+    subprocess.run([sys.executable,'-m','virtualenv','--system-site-packages',str(ENV)],check=True)
     PYTHON=str(ENV/'bin/python')
     subprocess.run([PYTHON,'-m','pip','install','torch==2.15.0','--index-url','https://download.pytorch.org/whl/cpu'],check=True)
     subprocess.run([PYTHON,'-m','pip','install','-r','requirements-block2.txt'],check=True)
@@ -35,6 +36,12 @@ else:
     assert Path(PYTHON).exists(), 'Create the isolated environment and install requirements-block2.txt first.'
 DATA=ROOT/'data'
 DATA.mkdir(exist_ok=True)
+# Also accept official CSVs uploaded through Colab's Files panel.
+import shutil
+for filename in ['train.csv','test.csv','sample_submission.csv']:
+    candidate=Path('/content')/filename
+    if not (DATA/filename).exists() and candidate.exists():
+        shutil.copy2(candidate,DATA/filename)
 if not all((DATA/n).exists() for n in ['train.csv','test.csv','sample_submission.csv']):
     if not IN_COLAB: raise FileNotFoundError('Place the official competition CSVs in data/.')
     from google.colab import files
