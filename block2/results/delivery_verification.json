@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-05",
+  "execution_environment": "local Windows CPU; Python 3.13.0",
+  "notebook": "block2/04_BERTopic_Block2.ipynb",
+  "executed_code_cells": 6,
+  "notebook_errors": 0,
+  "notebook_sha256": "7c0f3ea801d6993835b7317b25bf430630de0a3ed17cbf6f5a544932bbca32f7",
+  "notebook_source_revision": "3540abd03ffc361fb17e5c9bc4fd1de35277777b",
+  "notebook_replayed_verified_stage_caches": true,
+  "unit_tests_passed": 9,
+  "metrics_independently_recomputed": true,
+  "saved_models_replayed": true,
+  "colab_execution": "not performed; available browser was not signed in; setup is included in the notebook",
+  "kaggle_submission": "Block 1 remains unchanged; no Block 2 Kaggle score claimed"
+}
