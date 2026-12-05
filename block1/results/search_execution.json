@@ -1,0 +1,6 @@
+{
+  "started": "2026-12-01T20:21:02.0630529+01:00",
+  "ended": "2026-12-01T21:05:04.1325634+01:00",
+  "elapsed_seconds": 2642.0711387,
+  "reason": "Interrupted after 400 completed fits; resumed only 17 missing fits, preserving all prior training-only results."
+}
