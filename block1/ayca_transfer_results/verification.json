@@ -4,5 +4,7 @@
   "probabilities_metrics_ids_labels_checked": true,
   "submission_rows": 5195,
   "submission_hash_verified": true,
-  "kaggle_submission_performed": false
+  "kaggle_submission_performed": true,
+  "kaggle_public_score": 0.53012,
+  "kaggle_script_version_id": 379987166
 }

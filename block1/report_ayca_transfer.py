@@ -13,6 +13,10 @@ OUT=ROOT/'block1/ayca_transfer_results'
 
 def build():
     metrics=json.loads((OUT/'metrics.json').read_text())
+    evidence_path=OUT/'kaggle/submission_evidence.json'
+    evidence=json.loads(evidence_path.read_text()) if evidence_path.exists() else None
+    score=evidence['public_score'] if evidence else None
+    score_text=f'{score:.3%}' if score is not None else 'Not submitted'
     baseline=pd.read_csv(ROOT/'block1/refinement_results/RandomForest_legacy_selected2500_1_predictions.csv')
     transferred=pd.read_csv(OUT/'validation_predictions.csv')
     probabilities=transferred[[f'probability_{k}' for k in range(3)]].to_numpy()
@@ -37,7 +41,7 @@ def build():
         {'model':'RF240 + Hamdi features','validation_accuracy':accuracy_score(baseline.label,baseline.prediction),
          'validation_macro_f1':f1_score(baseline.label,baseline.prediction,average='macro'),'kaggle_public_accuracy':.54687},
         {'model':'RF240 + Ayca MLP/LaBSE features','validation_accuracy':metrics['accuracy'],
-         'validation_macro_f1':metrics['macro_f1'],'kaggle_public_accuracy':None},
+         'validation_macro_f1':metrics['macro_f1'],'kaggle_public_accuracy':score},
         {'model':'Ayca MLP + LaBSE (Kaggle reference)','validation_accuracy':None,
          'validation_macro_f1':None,'kaggle_public_accuracy':.58113}])
     table.to_csv(OUT/'comparison.csv',index=False)
@@ -61,7 +65,7 @@ relative to her pipeline. Relative to Hamdi's old pipeline, the complete represe
 | Pipeline | Validation Accuracy | Validation Macro-F1 | Kaggle public accuracy |
 |---|---:|---:|---:|
 | RF240, original features | 54.6678% | 54.1815% | 54.687% |
-| RF240, Ayça features | {metrics['accuracy']:.4%} | {metrics['macro_f1']:.4%} | Not submitted |
+| RF240, Ayça features | {metrics['accuracy']:.4%} | {metrics['macro_f1']:.4%} | {score_text} |
 | Ayça MLP + LaBSE | Not verified here | Not verified here | 58.113% |
 
 The transferred representation changes validation accuracy by
@@ -97,7 +101,17 @@ contains actual three-fold results; `metrics.json`, `classification_report.json`
 `language_metrics.csv`, `confusion_matrix.*`, `validation_predictions.csv`,
 `paired_predictions.csv`, and `errors.csv` contain evaluation evidence.
 `submission.csv` is the full-data refit prediction file for 5,195 test examples.
-`full_fit.json` records its hash. It has not been submitted to Kaggle.
+`full_fit.json` records the local fit's hash. Check `kaggle/submission_evidence.json`
+for the current platform submission status and score. `08_Kaggle_RF_Ayca_Executed.ipynb`
+retains the actual Kaggle execution. The Kaggle-generated CSV and platform metrics
+are in `kaggle/`; all 5,195 test and 2,453 validation hard predictions match local.
+CSV byte hashes differ only because Windows uses CRLF and Kaggle uses LF.
+
+The new pipeline improves local validation but scores lower on Kaggle than both
+the original forest and Ayça's MLP. This is not a failed execution, and the score
+is not replaced by the validation accuracy. Representation changes may behave
+differently across evaluation samples; the score alone does not establish a cause.
+This experiment is not automatically declared the group's final submission.
 
 Block 2's historical controlled comparison remains unchanged. This experiment
 does not replace its baseline or attach topic results to a different representation.

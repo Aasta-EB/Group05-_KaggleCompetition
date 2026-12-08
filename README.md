@@ -8,7 +8,11 @@ Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 experiment: Hamdi's fixed RF240 with Ayça's MLP + LaBSE representation.
 See `block1/ayca_transfer_results/README.md` for measured results, source credit,
 the matched validation comparison and reproduction. The original Block 1 and
-Block 2 experiments remain separate; this new CSV has not been submitted to Kaggle.
+Block 2 experiments remain separate. The new pipeline was generated and submitted
+on Kaggle on 8 December: public accuracy **0.53012**, despite improved local
+validation accuracy **0.573991**. This is below the original forest's **0.54687**
+and Ayça's MLP + LaBSE **0.58113**. See `block1/08_Kaggle_RF_Ayca_Executed.ipynb`
+and `block1/ayca_transfer_results/kaggle/` for the actual execution and evidence.
 
 ## Block 2 — local and Colab executions, 5 December 2026
 
