@@ -2,6 +2,14 @@
 
 Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
+## Block 1 — Random Forest with Ayça's features, 8 December 2026
+
+`block1/06_RF_Ayca_Features_Comparison.ipynb` reviews the feature-transfer
+experiment: Hamdi's fixed RF240 with Ayça's MLP + LaBSE representation.
+See `block1/ayca_transfer_results/README.md` for measured results, source credit,
+the matched validation comparison and reproduction. The original Block 1 and
+Block 2 experiments remain separate; this new CSV has not been submitted to Kaggle.
+
 ## Block 2 — local and Colab executions, 5 December 2026
 
 Start with `block2/05_BERTopic_Block2_Colab_Executed.ipynb` for the actual Colab
@@ -191,8 +199,8 @@ Exact premise grouping does not eliminate all paraphrases or translations;
 the complete similarity audit discloses remaining candidates.
 
 Group members and Kaggle team identity are not independently confirmed and must
-be added by the group before delivery. This implements **Block 1**. Block 2 still
-requires two BERTopic clustering pipelines and the controlled topic-feature
-comparison on the same saved split. Both blocks must be uploaded to Virtual
+be added by the group before delivery. Both blocks have executed experiments;
+Block 2's two BERTopic clustering pipelines and controlled comparison are linked
+above. Group review and final assessment packaging remain. Both blocks must be uploaded to Virtual
 Campus by **13 December 2026 before 23:59 Europe/Madrid**; a repository link alone
 does not replace the notebook upload. Joint defense: 14–15 December.

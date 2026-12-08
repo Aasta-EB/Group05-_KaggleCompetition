@@ -1,0 +1,10 @@
+{
+  "both_correct": 1153,
+  "only_original_correct": 188,
+  "only_ayca_features_correct": 255,
+  "both_wrong": 857,
+  "accuracy_difference_percentage_points": 2.7313493681206724,
+  "same_validation_ids": true,
+  "same_labels": true,
+  "not_a_new_blind_holdout": true
+}
