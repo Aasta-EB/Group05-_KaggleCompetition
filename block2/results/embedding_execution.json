@@ -1,0 +1,11 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "dimensions": 384,
+  "unique_training_documents": 9667,
+  "encoded_unique_documents": 12120,
+  "max_sequence_length": 128,
+  "truncated_document_count": 36,
+  "seconds": 315.2255301999976,
+  "cache_sha256": "5d672174b5e1eefbae501d781b3b763579d8d261eda5e35534a78f6d9b902196"
+}

@@ -1,0 +1,16 @@
+language,train,validation
+Arabic,314,87
+Bulgarian,262,80
+Chinese,339,72
+English,5471,1399
+French,302,88
+German,276,75
+Greek,309,63
+Hindi,309,65
+Russian,304,72
+Spanish,300,66
+Swahili,307,78
+Thai,298,73
+Turkish,271,80
+Urdu,302,79
+Vietnamese,303,76

@@ -1,0 +1,17 @@
+{
+  "verified_date": "2026-12-03",
+  "source": "https://www.kaggle.com/competitions/contradictory-my-dear-watson/team",
+  "team_name": "Group05!",
+  "members": [
+    {"name": "Işılay Yağmur Yeni", "kaggle": "ilayyamuryeni", "role": "Team Leader"},
+    {"name": "Åsta Emilie Bergum", "kaggle": "staemiliebergum", "role": "Member"},
+    {"name": "Mina Özdoğan", "kaggle": "minadogan", "role": "Member"},
+    {"name": "Ayça Görgülü", "kaggle": "ayagrgl", "role": "Member"},
+    {"name": "Hamdi Alnaqeeb", "kaggle": "ham469897", "role": "Member"}
+  ],
+  "historical_submissions_observed": [
+    {"notebook": "notebook8939fc3d0c", "description": "initial_version; we have used random forest.", "author": "Ayça Görgülü", "public_score": 0.47988},
+    {"notebook": "notebookfa7888746e", "description": "ExploratoryVersion1; First submission using LSTM, mostly exploratory not much done to perfect the model.", "author": "Åsta Emilie Bergum", "public_score": 0.32204}
+  ],
+  "historical_model_descriptions_are_submission_descriptions_not_independent_code_verification": true
+}

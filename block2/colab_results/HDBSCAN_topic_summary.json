@@ -1,0 +1,11 @@
+{
+  "algorithm": "HDBSCAN",
+  "topic_count": 3,
+  "outlier_unique_training_fraction": 0.8511430640322748,
+  "outlier_validation_fraction": 0.8752547900529963,
+  "language_nmi_unique_training": 0.031445046720464644,
+  "class_nmi_unique_training": 0.00147917534552276,
+  "pca_seconds": 2.4250520020000295,
+  "clustering_and_representation_seconds": 20.0973580079999,
+  "pca_explained_variance": 0.6186688542366028
+}

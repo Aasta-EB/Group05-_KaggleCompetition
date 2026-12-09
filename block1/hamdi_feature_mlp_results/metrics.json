@@ -1,0 +1,59 @@
+{
+  "validation": {
+    "accuracy": 0.5324092947411333,
+    "macro_f1": 0.5317393080426741
+  },
+  "rf_validation": {
+    "accuracy": 0.5466775377089278,
+    "macro_f1": 0.5418150631184812
+  },
+  "train": {
+    "accuracy": 0.7049756904934312,
+    "macro_f1": 0.7048703350873335
+  },
+  "rf_only_correct": 254,
+  "mlp_only_correct": 219,
+  "training_rows": 9667,
+  "validation_rows": 2453,
+  "feature_seconds": 23.038355600030627,
+  "mlp_fit_seconds": 2.754140799981542,
+  "mlp_predict_seconds": 0.003599699994083494,
+  "input_features": 2557,
+  "tfidf_columns_before_selection": 34000,
+  "tfidf_columns_retained": 2500,
+  "input_feature_counts": {
+    "pair": 20,
+    "pos": 22,
+    "language": 15
+  },
+  "hidden_layers": [
+    128
+  ],
+  "seed": 42,
+  "weight_shapes": [
+    [
+      2557,
+      128
+    ],
+    [
+      128,
+      3
+    ]
+  ],
+  "bias_shapes": [
+    [
+      128
+    ],
+    [
+      3
+    ]
+  ],
+  "trainable_parameter_count": 327811,
+  "output_activation": "softmax",
+  "epochs_run": 12,
+  "classes": [
+    0,
+    1,
+    2
+  ]
+}

@@ -1,0 +1,15 @@
+# Block 1 feature math and dependencies remain pinned.
+-r requirements-block1.txt
+bertopic==0.17.4
+sentence-transformers==6.3.0
+transformers==5.26.0
+torch==2.15.0
+hdbscan==0.8.44
+umap-learn==0.6.0
+numba==0.68.1
+llvmlite==0.50.0
+tabulate==0.10.0
+huggingface-hub==2.6.0
+tokenizers==0.23.3
+safetensors==0.8.0
+pynndescent==0.8.0

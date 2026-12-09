@@ -1,0 +1,4 @@
+model,validation_accuracy,validation_macro_f1,kaggle_public_accuracy
+RF240 + Hamdi features,0.5466775377089278,0.5418150631184812,0.54687
+RF240 + Ayca MLP/LaBSE features,0.5739910313901345,0.5691146252121863,0.53012
+Ayca MLP + LaBSE (Kaggle reference),,,0.58113

@@ -1,0 +1,11 @@
+{
+  "training_rows": 9667,
+  "validation_rows": 2453,
+  "original_split_verified": true,
+  "metrics_recomputed_from_continuous_probabilities": true,
+  "confusion_matrices_and_topic_counts_verified": true,
+  "baseline_matches_block1": true,
+  "results_sha256": "d9e6ed5018089e3bb0a4132406ea471ee1215bf976bf1eb5b405c3506c24b143",
+  "embedding_cache_sha256": "5d672174b5e1eefbae501d781b3b763579d8d261eda5e35534a78f6d9b902196",
+  "saved_topic_models_and_all_classifier_probabilities_replayed": true
+}

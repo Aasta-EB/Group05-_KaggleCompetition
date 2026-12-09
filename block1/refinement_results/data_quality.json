@@ -1,0 +1,64 @@
+{
+  "source_sha256": {
+    "train.csv": "3f1222fb390532a5ac1703f40bbf59cc65e2eb1a3a19bafd5d5a844c548e6182",
+    "test.csv": "4bab157073c61c875cc8ff3a78608ab13731a55a0236de8d6ad0c4a39a8121a5",
+    "sample_submission.csv": "1320cfc2e8348495c34436f99a46034f9bc4e9121142945ed62349eb315e4cd8"
+  },
+  "train_rows": 12120,
+  "test_rows": 5195,
+  "languages": 15,
+  "split_train": 9667,
+  "split_validation": 2453,
+  "seed": 42,
+  "shared_manifest_sha256": "411793963a22a2c16a11c9dcb2013b9d6e9f3dbfa3825d2a1d6e0d78393c6d5a",
+  "split_identical_to_shared": true,
+  "exact_premise_overlap": 0,
+  "distinct_premises": 8209,
+  "rows_in_repeated_premises": 6711,
+  "train_test_shared_premise_groups": 2244,
+  "missing": {
+    "train": {
+      "id": 0,
+      "premise": 0,
+      "hypothesis": 0,
+      "lang_abv": 0,
+      "language": 0,
+      "label": 0,
+      "premise_clean": 0,
+      "premise_missing": 0,
+      "hypothesis_clean": 0,
+      "hypothesis_missing": 0,
+      "premise_group": 0
+    },
+    "test": {
+      "id": 0,
+      "premise": 0,
+      "hypothesis": 0,
+      "lang_abv": 0,
+      "language": 0,
+      "premise_clean": 0,
+      "premise_missing": 0,
+      "hypothesis_clean": 0,
+      "hypothesis_missing": 0,
+      "premise_group": 0
+    }
+  },
+  "duplicate_pairs": 0,
+  "conflicting_pairs": 0,
+  "class_counts": {
+    "0": 4176,
+    "1": 3880,
+    "2": 4064
+  },
+  "max_class_share_difference": 0.005524023357334484,
+  "max_language_share_difference": 0.006281577678141553,
+  "pos_supported_languages": [
+    "en",
+    "ru"
+  ],
+  "pos_training_coverage": 0.5973931933381608,
+  "preprocessing": "NFKC and whitespace; preserve raw text, case, punctuation, numbers, negation. Missing text becomes empty plus indicator; missing labels/IDs rejected.",
+  "split_limitation": "Groups exact normalized premises only, not translations or all near-duplicate semantics. No validation rows removed after inspecting similarity.",
+  "near_duplicate_unique_validation_premises_ge_095": 0,
+  "near_duplicate_method": "All unique validation premises; fixed char(3,5) hashing 2**19; IDF fit on unique training premises only; direct trigram Jaccard for interpretation; hashing collisions possible."
+}

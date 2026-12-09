@@ -1,0 +1,147 @@
+{
+  "source": "https://www.kaggle.com/code/ayagrgl/group05-block1-mlp-histgb-labse?scriptVersionId=379906921",
+  "run": "published_settings",
+  "settings": {
+    "activation": "relu",
+    "alpha": 0.0001,
+    "batch_size": 512,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "early_stopping": true,
+    "epsilon": 1e-08,
+    "hidden_layer_sizes": [
+      128
+    ],
+    "learning_rate": "constant",
+    "learning_rate_init": 0.001,
+    "max_fun": 15000,
+    "max_iter": 60,
+    "momentum": 0.9,
+    "n_iter_no_change": 5,
+    "nesterovs_momentum": true,
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "solver": "adam",
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": false,
+    "warm_start": false
+  },
+  "training_rows": 9667,
+  "validation_rows": 2453,
+  "validation_accuracy": 0.6151651039543417,
+  "validation_macro_f1": 0.613252138132465,
+  "training_accuracy_including_internal_stopping_rows": 0.7340436536671149,
+  "class_metrics": {
+    "entailment": {
+      "precision": 0.6138716356107661,
+      "recall": 0.6927570093457944,
+      "f1-score": 0.6509330406147091,
+      "support": 856.0
+    },
+    "neutral": {
+      "precision": 0.5683192261185006,
+      "recall": 0.6033376123234917,
+      "f1-score": 0.5853051058530511,
+      "support": 779.0
+    },
+    "contradiction": {
+      "precision": 0.6757575757575758,
+      "recall": 0.5452322738386308,
+      "f1-score": 0.6035182679296346,
+      "support": 818.0
+    },
+    "accuracy": 0.6151651039543417,
+    "macro avg": {
+      "precision": 0.6193161458289475,
+      "recall": 0.6137756318359723,
+      "f1-score": 0.613252138132465,
+      "support": 2453.0
+    },
+    "weighted avg": {
+      "precision": 0.6200425985319301,
+      "recall": 0.6151651039543417,
+      "f1-score": 0.6142801889083404,
+      "support": 2453.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      593,
+      162,
+      101
+    ],
+    [
+      196,
+      470,
+      113
+    ],
+    [
+      177,
+      195,
+      446
+    ]
+  ],
+  "input_features": 40325,
+  "feature_blocks": {
+    "premise_word": 10000,
+    "hypothesis_word": 10000,
+    "premise_char": 10000,
+    "hypothesis_char": 10000,
+    "pair": 54,
+    "lang": 15,
+    "labse": 256,
+    "remainder": 0
+  },
+  "weight_shapes": [
+    [
+      40325,
+      128
+    ],
+    [
+      128,
+      3
+    ]
+  ],
+  "bias_shapes": [
+    [
+      128
+    ],
+    [
+      3
+    ]
+  ],
+  "trainable_parameter_count": 5162115,
+  "actual_epochs": 8,
+  "output_activation": "softmax",
+  "internal_stopping_accuracy_curve": [
+    0.594622543950362,
+    0.6173733195449845,
+    0.6008273009307136,
+    0.59358841778697,
+    0.6008273009307136,
+    0.59358841778697,
+    0.5853154084798345,
+    0.5811789038262668
+  ],
+  "training_loss_curve": [
+    0.9929327016325553,
+    0.7509588022379174,
+    0.6241157983138851,
+    0.5094475887740046,
+    0.40309024361101203,
+    0.309242812979449,
+    0.23313069460107058,
+    0.17512393232516246
+  ],
+  "feature_seconds": 12.022676900029182,
+  "classifier_fit_seconds": 23.99348279996775,
+  "local_platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.0",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "scikit_learn": "1.6.1",
+  "validation_predictions_sha256": "60bec24ac26d5bdabafe0e4fd066dd0036fe51e8f8ec4005cfd605fb889e909f"
+}

@@ -1,0 +1,18 @@
+{
+  "source": "https://www.kaggle.com/code/ayagrgl/group05-block1-mlp-histgb-labse?scriptVersionId=379906921",
+  "experiment": "Fixed RF240 on exact Ayca MLP+LaBSE representation; no new hyperparameter search.",
+  "settings": {
+    "n_estimators": 240,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "random_state": 42
+  },
+  "evaluation": "Three saved training-only grouped folds; then one validation evaluation; full refit for submission.",
+  "limitation": "Shared validation was previously viewed. This is not a new blind holdout. Frozen pretrained cache provenance comes from teammate notebook.",
+  "original_sha256": {
+    "ayca_original.ipynb": "6e6b40af6e6ad3f9883b1d5b7efc9d332c5b655b4c9cd4e1254fe09a9b4a60d1",
+    "kaggle_outputs.zip": "b1f5e0fbd99399b674288a411e1e5efebcb97827d6434b698525c4352ea3b70b",
+    "cache/pos_cache.pkl": "ecdc0270ed2856f36a5d6e1e92bf39245e8d08b4ad7542b069235030ed8333e6",
+    "cache/labse_embeddings.npz": "f55165de14e89c033198e4901d872605806c7673feaaa11a80c0c9d241b2550e"
+  }
+}
