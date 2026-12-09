@@ -42,7 +42,7 @@ def build():
 
         The results below come from executed experiments. The saved outputs
         are visible on GitHub or in Colab. To rerun the report, open it in a
-        checkout of the [team repository](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/Hamdi-Branch),
+        checkout of the [team repository](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/codex/group05-final-delivery),
         or clone the branch in Colab and change the working directory to that
         checkout. The training scripts and pinned dependencies are there too.
 

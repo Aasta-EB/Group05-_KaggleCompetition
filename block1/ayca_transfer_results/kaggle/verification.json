@@ -1,7 +1,0 @@
-{
-  "test_predictions_identical": true,
-  "validation_predictions_identical": true,
-  "csv_byte_difference": "Windows CRLF versus Kaggle LF only",
-  "test_rows": 5195,
-  "validation_rows": 2453
-}
