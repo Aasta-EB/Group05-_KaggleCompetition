@@ -46,10 +46,8 @@ def build():
         or clone the branch in Colab and change the working directory to that
         checkout. The training scripts and pinned dependencies are there too.
 
-        Group 05 contributors listed in the Campus snapshot are Işılay Yağmur
-        Yeni, Åsta Emilie Bergum, Mina Özdoğan, Ayça Görgülü and Hamdi Alnaqeeb.
-        The team reports a sixth contributor whose name still needs confirming
-        in the hand-in roster.
+        Our Group 05 contributors are Işılay Yağmur Yeni, Åsta Emilie Bergum,
+        Mina Özdoğan, Ayça Görgülü, Hamdi Alnaqeeb and Beyza Nur Balota.
     """)
     explain("""
         ## What I checked before training

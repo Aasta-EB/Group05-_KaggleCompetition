@@ -82,9 +82,8 @@ versions for that run. [Official Kaggle data](https://www.kaggle.com/competition
 
 ## Campus hand-in
 
-The verified roster lists Işılay Yağmur Yeni, Åsta Emilie Bergum,
-Mina Özdoğan, Ayça Görgülü and Hamdi Alnaqeeb. The team reports a sixth
-contributor. Add their full name before the final hand-in.
+Our Group 05 contributors are Işılay Yağmur Yeni, Åsta Emilie Bergum,
+Mina Özdoğan, Ayça Görgülü, Hamdi Alnaqeeb and Beyza Nur Balota.
 
 Upload the executed notebooks and supporting evidence together, including the
 selected `submission.csv`, before **13 December 2026 at 23:59 Europe/Madrid**.
