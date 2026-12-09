@@ -37,8 +37,8 @@ def build():
         I use our original Random Forest as a reference throughout. First I put
         an MLP on the same features to see what changes when we change the
         classifier. Then I look at the MLP that used Ayça’s representation and
-        had the strongest competition result. In Block 2 we go back to the
-        original forest so we can measure the effect of adding topic features.
+        had the strongest competition result. I reuse that MLP and its
+        features in Block 2 to see what the BERTopic features add.
 
         I saved the tables and plots so you can read the results here. To run
         the report again, open the notebook from a copy of the group repository

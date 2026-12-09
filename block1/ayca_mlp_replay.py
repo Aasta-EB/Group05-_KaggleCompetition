@@ -5,6 +5,7 @@ import hashlib
 import json
 import platform
 import zipfile
+from io import BytesIO
 from pathlib import Path
 from time import perf_counter
 
@@ -45,7 +46,7 @@ def save_json(name, data):
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def load_inputs():
+def load_inputs(*, record_submission=True):
     dataset = json.loads((ROOT / "block1/refinement_results/data_quality.json").read_text(encoding="utf-8"))
     for name, expected in dataset["source_sha256"].items():
         if ayca_transfer.sha(ROOT / "data" / name) != expected:
@@ -68,21 +69,21 @@ def load_inputs():
             if hashlib.sha256(archive.read("cache/" + name)).hexdigest() != ayca_transfer.sha(cached):
                 raise ValueError(f"The extracted Kaggle cache differs from its original archive: {name}")
     sample = pd.read_csv(ROOT / "data/sample_submission.csv")
-    published_path = ayca_transfer.INPUT / "kaggle_379906921_submission.csv"
-    published_path.write_bytes(published_csv)
-    published = pd.read_csv(published_path)
+    published = pd.read_csv(BytesIO(published_csv))
     if list(published.columns) != ["id", "prediction"] or not published.id.equals(sample.id):
         raise ValueError("The archived submission does not align with the official test IDs.")
     if not published.prediction.isin([0, 1, 2]).all():
         raise ValueError("The archived submission contains an invalid class.")
-    save_json("published_submission.json", {
-        "kaggle_version": 379906921,
-        "official_test_rows": len(published),
-        "csv_sha256": hashlib.sha256(published_csv).hexdigest(),
-        "public_accuracy": 0.58113,
-        "original_archive_sha256": provenance["original_sha256"]["kaggle_outputs.zip"],
-        "source": SOURCE,
-    })
+    if record_submission:
+        (ayca_transfer.INPUT / "kaggle_379906921_submission.csv").write_bytes(published_csv)
+        save_json("published_submission.json", {
+            "kaggle_version": 379906921,
+            "official_test_rows": len(published),
+            "csv_sha256": hashlib.sha256(published_csv).hexdigest(),
+            "public_accuracy": 0.58113,
+            "original_archive_sha256": provenance["original_sha256"]["kaggle_outputs.zip"],
+            "source": SOURCE,
+        })
 
     ns = ayca_transfer.source_namespace()
     data = pd.read_csv(ROOT / "data/train.csv")
