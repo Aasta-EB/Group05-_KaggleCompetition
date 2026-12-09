@@ -40,11 +40,11 @@ def build():
         had the strongest competition result. In Block 2 we go back to the
         original forest so we can measure the effect of adding topic features.
 
-        The results below come from executed experiments. The saved outputs
-        are visible on GitHub or in Colab. To rerun the report, open it in a
-        checkout of the [team repository](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/codex/group05-final-delivery),
-        or clone the branch in Colab and change the working directory to that
-        checkout. The training scripts and pinned dependencies are there too.
+        I saved the tables and plots so you can read the results here. To run
+        the report again, open the notebook from a copy of the group repository
+        in Jupyter. In Colab, clone it and switch to that directory first.
+        The training scripts and package versions are in the same branch.
+        [Group repository](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/Delivery-Final).
 
         Our Group 05 contributors are Işılay Yağmur Yeni, Åsta Emilie Bergum,
         Mina Özdoğan, Ayça Görgülü, Hamdi Alnaqeeb and Beyza Nur Balota.

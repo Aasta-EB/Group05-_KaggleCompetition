@@ -1,9 +1,10 @@
 # Group 05 · Machine Learning midterm
 
-Start with the two executed notebooks. Each explains the choices beside the
-cells and shows the results we use in the defense.
+I’ve put the work in the order I’d explain it in the defense. Start with
+Block 1, then open Block 2 to see what happened when I added topics to the
+same Random Forest. Both notebooks have their results and plots saved.
 
-| File | What we explain |
+| File | What to look at |
 | --- | --- |
 | [Block 1 · Natural language inference](block1/09_Block1_Team_Assessment.ipynb) | How we turn premise–hypothesis pairs into features, tune each classifier on training folds, and compare predictions on the same validation examples. |
 | [Block 2 · BERTopic and the Random Forest](block2/06_BERTopic_Block2_Assessment.ipynb) | How we build topics with two clustering methods, interpret them, then test whether the same forest benefits from the topic IDs. |
@@ -12,11 +13,12 @@ cells and shows the results we use in the defense.
 
 ## Block 1
 
-We compare the models on the same 2,453 validation pairs. I first compare the
-Random Forest and MLP on my original 2,557 inputs. Then I replay Ayça's MLP
-with her LaBSE representation. The experiment notebook shows the feature
-pipelines, grouped search, fit times, class and language results, and errors
-from actual pairs.
+I wanted to know whether changing the classifier alone would help, so I
+gave my Random Forest and MLP the same 2,557 input features and scored them
+on the same 2,453 validation pairs. The forest did better in that comparison.
+I also replayed Ayça’s MLP with her LaBSE features and added Mina’s Colab
+results so we could compare all three approaches on the shared split. The
+notebook shows the settings, fit times and examples each model got wrong.
 
 | Model | Validation accuracy | Validation macro-F1 |
 | --- | ---: | ---: |
@@ -28,17 +30,16 @@ from actual pairs.
 | Mina's Random Forest with LaBSE, Colab | 57.89% | 57.42% |
 | Mina's MLP with LaBSE, Colab | **61.76%** | **61.57%** |
 
-The proposed Kaggle entry is Ayça's **MLP + LaBSE, version 379906921**.
-It scored **58.113%** on Kaggle. Mina's entry received **58.036%**.
-Her completed Colab notebook selects a 128-unit MLP with alpha 0.01
-and 60.74% mean grouped CV accuracy. The saved aggregate outputs can be
-reviewed with the split, trial scores and runtimes.
+Mina’s MLP had the highest validation accuracy in this table. It used
+128 hidden units and alpha 0.01 and averaged 60.74% accuracy across the
+training folds. For the competition result, I’d use Ayça’s **MLP + LaBSE,
+version 379906921**. It scored **58.113%** on Kaggle, and Mina’s entry
+scored **58.036%**.
 [Mina's Colab results](block1/mina_colab_results.json).
 
-The MLP and forest share the sentence pairs and source features but use
-different fitted representations. We compare complete pipelines. Mina's
-confidence intervals use individual rows. Repeated premises can make
-these intervals too narrow, so the assessment treats them as descriptive.
+Mina’s forest and MLP start from the same input examples. Their feature
+transformations differ, so I compare them as complete pipelines. Some rows
+share a premise, which can make row-based confidence intervals too narrow.
 
 The Campus hand-in includes the exact competition CSV, a reading copy of the
 saved Kaggle execution and Mina's executed Colab notebook with reading notes.
@@ -58,10 +59,10 @@ and then with the HDBSCAN or K-means topic IDs added as categorical features.
 | Original + HDBSCAN topic ID | 54.50% | 54.04% | 0.7326 |
 | Original + K-means topic ID | 54.30% | 53.83% | 0.7356 |
 
-Neither topic variant improves accuracy or macro-F1. K-means improves
-macro-AUROC slightly, which measures ranking from probabilities. The
-notebook shows the topic words, representative examples, confusion matrices,
-ROC plots, and time for each part of the Colab run.
+Both topic variants got fewer validation pairs right. K-means gave a small
+increase in macro-AUROC, which measures how the predicted probabilities rank
+the classes. I kept that result in the notebook alongside the topic words,
+representative examples, confusion matrices, ROC plots and runtimes.
 
 ## Reproduce the notebooks
 
