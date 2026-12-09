@@ -25,11 +25,18 @@ from actual pairs.
 | MLP on the original Forest features | 53.24% | 53.17% |
 | Random Forest on Ayça's features | 57.40% | 56.91% |
 | Ayça's MLP with LaBSE, replay of Kaggle settings | 61.52% | 61.33% |
+| Mina's Random Forest with LaBSE, Colab | 57.89% | 57.42% |
+| Mina's MLP with LaBSE, Colab | **61.76%** | **61.57%** |
 
 The proposed Kaggle entry is Ayça's **MLP + LaBSE, version 379906921**.
-It scored **58.113%** on Kaggle. The Campus hand-in includes the exact
-competition CSV and a reading copy of the saved Kaggle execution. The public GitHub
-checkout contains the score evidence and comparison notebooks.
+It scored **58.113%** on Kaggle. Mina's entry received **58.036%**.
+Her completed Colab notebook selects a 128-unit MLP with alpha 0.01
+and 60.74% mean grouped CV accuracy. The saved aggregate outputs can be
+reviewed with the split, trial scores and runtimes.
+[Mina's Colab results](block1/mina_colab_results.json).
+
+The Campus hand-in includes the exact competition CSV, a reading copy of the
+saved Kaggle execution and Mina's executed Colab notebook with reading notes.
 
 ## Block 2
 

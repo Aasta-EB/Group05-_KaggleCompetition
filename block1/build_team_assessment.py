@@ -159,9 +159,11 @@ def build():
         uses her feature definitions and MLP settings. Its training-only CV
         is a new check and cannot recover the history of her original Colab run.
         Her submitted configuration used one layer with 128 units and alpha
-        0.0001. Mina submitted a LaBSE MLP with alpha 0.01 and her own
-        preprocessing setup. Kaggle scores are reported separately for those
-        exact submitted versions.
+        0.0001. Mina's completed Colab run also selected a 128-unit MLP with
+        LaBSE, using alpha 0.01. Her forest uses text SVD and 128 LaBSE PCA
+        components. Her MLP uses sparse TF-IDF and 256 whitened components.
+        They share the input examples and the source features. I interpret
+        the difference as a comparison of complete pipelines.
     """)
     show("""
         # A few representative rows from the saved training-only searches.
@@ -223,8 +225,20 @@ def build():
                          'validation accuracy': accuracy_score(frame.label, frame.prediction),
                          'validation macro-F1': f1_score(frame.label, frame.prediction, average='macro'),
                          'seconds': seconds, 'timed step': scope, 'Kaggle accuracy': kaggle})
-        rows.append({'model': 'Mina MLP + LaBSE (Kaggle)', 'features': 'Mina pipeline',
-                     'Kaggle accuracy': 0.58036})
+        # Mina's notebook provides saved aggregate results. The separate
+        # per-ID prediction export was not part of the notebook attachment.
+        mina = json.loads((block / 'mina_colab_results.json').read_text(encoding='utf-8'))
+        assert mina['validation_rows'] == len(validation_ids)
+        for result in mina['validation_summary']:
+            if result['role'] != 'main':
+                continue
+            row = {'model': f"Mina {result['model']} (Colab)", 'features': 'Mina pipeline',
+                   'validation accuracy': result['val_acc'],
+                   'validation macro-F1': result['val_f1_macro'],
+                   'seconds': result['runtime_min'] * 60, 'timed step': 'Colab CV and refit'}
+            if result['model'] == 'MLP + LaBSE':
+                row['Kaggle accuracy'] = 0.58036
+            rows.append(row)
         display(pd.DataFrame(rows).round(5))
 
         architectures = [{'run': 'Hamdi', 'inputs': hamdi_metrics['input_features'],
@@ -255,6 +269,14 @@ def build():
         The Kaggle column belongs to the original submission. Repeating the
         experiment here does not tell us which searches ran in an earlier
         Colab session.
+
+        Mina's saved Colab outputs use the shared GitHub manifest and report
+        the same 2,453 validation rows. Her MLP + LaBSE scored 60.74% mean
+        CV accuracy and 61.76% validation accuracy. She reports 61.57%
+        macro-F1. Her saved class and language figures are in the Colab
+        reading copy in the Campus bundle. The aggregate table above comes
+        from the saved outputs. A paired comparison by ID would use her
+        separate `validation_predictions.csv` export.
 
         For the replay with the submitted settings, accuracy is 61.52% and
         macro-F1 is 61.33%. The overall numbers are close. Class recall still
