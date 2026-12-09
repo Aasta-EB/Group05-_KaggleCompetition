@@ -2,6 +2,14 @@
 
 Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
+## Team review — 9 December 2026
+
+See [the current requirement and submission audit](block1/FINAL_REVIEW.md)
+and [MLP defense notes](block1/MLP_DEFENSE_NOTES.md). The latest Mina submission
+scores 0.58036; Ayça's 0.58113 remains the highest observed team score. Full MLP
+CV/validation evidence and final group packaging still need review. The Campus
+leaderboard snapshot dated 9 December puts Group05! fourth in the course.
+
 ## Block 1 — Random Forest with Ayça's features, 8 December 2026
 
 `block1/06_RF_Ayca_Features_Comparison.ipynb` reviews the feature-transfer
