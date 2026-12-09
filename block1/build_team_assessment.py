@@ -278,6 +278,22 @@ def build():
         from the saved outputs. A paired comparison by ID would use her
         separate `validation_predictions.csv` export.
 
+        The shared validation has 2,453 rows from 1,642 normalized premises.
+        There are 1,384 rows whose premise occurs more than once in that
+        partition. Mina's intervals resample individual rows, which can
+        understate uncertainty when predictions for the same premise are
+        related. I treat those intervals as descriptive. A paired interval
+        for models from different notebooks would join on ID and resample
+        whole premise groups.
+
+        The outer folds keep matching normalized premises together. Mina's
+        MLP still uses a random row-based subset inside each training fold
+        to decide when to stop. That can affect the fitted model and gives
+        a different kind of check from the grouped outer evaluation.
+        Her similarity audit flags 211 validation rows with a training
+        premise cosine score of at least 0.90. That is a useful screening
+        threshold. Confirming translations would require reading the pairs.
+
         For the replay with the submitted settings, accuracy is 61.52% and
         macro-F1 is 61.33%. The overall numbers are close. Class recall still
         varies: the replay found 593 of 856 entailments and 446 of 818

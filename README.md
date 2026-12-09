@@ -35,6 +35,11 @@ and 60.74% mean grouped CV accuracy. The saved aggregate outputs can be
 reviewed with the split, trial scores and runtimes.
 [Mina's Colab results](block1/mina_colab_results.json).
 
+The MLP and forest share the sentence pairs and source features but use
+different fitted representations. We compare complete pipelines. Mina's
+confidence intervals use individual rows. Repeated premises can make
+these intervals too narrow, so the assessment treats them as descriptive.
+
 The Campus hand-in includes the exact competition CSV, a reading copy of the
 saved Kaggle execution and Mina's executed Colab notebook with reading notes.
 
