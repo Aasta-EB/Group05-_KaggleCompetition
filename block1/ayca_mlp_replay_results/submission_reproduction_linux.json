@@ -1,0 +1,13 @@
+{
+  "source": "https://www.kaggle.com/code/ayagrgl/group05-block1-mlp-histgb-labse?scriptVersionId=379906921",
+  "rows_trained": 12120,
+  "test_ids": 5195,
+  "matching_predictions": 4273,
+  "actual_epochs": 10,
+  "elapsed_seconds": 56.454037938,
+  "recomputed_sha256": "014817340f9ebb9bb152ae807b2162566c1d8d533381f99f411615530bd8e79d",
+  "published_sha256": "1ade1f87ff43b503a467faecb702c862aee6629877c3c75ae84f7e551e5608b2",
+  "scikit_learn": "1.6.1",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}

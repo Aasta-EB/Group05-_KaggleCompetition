@@ -1,0 +1,16 @@
+{
+  "criterion": "Highest mean accuracy across the three training folds",
+  "tie_breaker": "First grid candidate, matching GridSearchCV refit=accuracy",
+  "settings": {
+    "hidden_layer_sizes": [
+      128
+    ],
+    "alpha": 0.001
+  },
+  "published_settings": {
+    "hidden_layer_sizes": [
+      128
+    ],
+    "alpha": 0.0001
+  }
+}

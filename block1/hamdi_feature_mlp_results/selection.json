@@ -1,0 +1,11 @@
+{
+  "hidden_units": 128.0,
+  "alpha": 0.01,
+  "epochs": 12.0,
+  "cv_accuracy": 0.5385343960190948,
+  "cv_accuracy_std": 0.011590461950093082,
+  "cv_macro_f1": 0.5340113982841376,
+  "train_accuracy": 0.7085958203371989,
+  "fit_seconds": 9.159002900123596,
+  "folds": 3.0
+}

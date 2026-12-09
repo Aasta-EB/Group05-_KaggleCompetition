@@ -6,9 +6,12 @@ split and selected classifier settings.
 
 ## Read and run
 
-Start with `05_BERTopic_Block2_Colab_Executed.ipynb` for the completed Colab run.
-`04_BERTopic_Block2.ipynb` retains the original local CPU execution. Both contain
-the design, executable stages, comparisons, figures, examples and discussion.
+Start with [the assessment walkthrough](06_BERTopic_Block2_Assessment.ipynb).
+It explains the data, topic discovery, classifier comparison and three real
+validation disagreements in order. All six Colab code cells and their saved
+outputs are retained. For the original Colab archive, open
+[`05_BERTopic_Block2_Colab_Executed.ipynb`](05_BERTopic_Block2_Colab_Executed.ipynb).
+`04_BERTopic_Block2.ipynb` retains the original local CPU execution.
 `colab_results/` and `results/` retain their respective compact evidence. Large
 local weights, embeddings and fitted models remain in the ignored
 `artifacts/block2/` directory. `COLAB_REVIEW.md` records the actual cloud metrics
@@ -84,11 +87,13 @@ both environments still show no accuracy/macro-F1 improvement from topics.
 | --- | --- |
 | `04_BERTopic_Block2.ipynb` | Executable review and all retained outputs |
 | `05_BERTopic_Block2_Colab_Executed.ipynb` | Actual executed Colab notebook with setup fixes and platform-specific results |
+| `06_BERTopic_Block2_Assessment.ipynb` | Assessment walkthrough with the archived Colab code and results, with a guide to each stage |
 | `experiment.py` | Frozen plan, embeddings, two topic pipelines, three classifier arms |
 | `reporting.py` | Topic sizes, class/language heatmaps, errors and metric summary |
 | `verify.py` | Independently recompute metrics and check counts/IDs |
 | `test_design.py` | Check role direction and original comparison population |
 | `build_notebook.py` | Rebuild notebook source without credentials |
+| `build_assessment_notebook.py` | Regenerate the assessment walkthrough from the archived run |
 | `TOPIC_DISCUSSION.md` | Interpret actual topics and their limitations after execution |
 | `COLAB_REVIEW.md` | Colab results and comparison with the local execution |
 | `results/` | Compact CSV/JSON/PNG/Markdown execution evidence |

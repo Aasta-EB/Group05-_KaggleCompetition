@@ -4,11 +4,13 @@ Machine Learning 2026/2027 · Contradictory, My Dear Watson.
 
 ## Team review — 9 December 2026
 
-See [the current requirement and submission audit](block1/FINAL_REVIEW.md)
-and [MLP defense notes](block1/MLP_DEFENSE_NOTES.md). The latest Mina submission
-scores 0.58036; Ayça's 0.58113 remains the highest observed team score. Full MLP
-CV/validation evidence and final group packaging still need review. The Campus
-leaderboard snapshot dated 9 December puts Group05! fourth in the course.
+Start with the [delivery guide](DELIVERY.md), the executed
+[Block 1 comparison](block1/09_Block1_Team_Assessment.ipynb), and the executed
+[Block 2 walkthrough](block2/06_BERTopic_Block2_Assessment.ipynb).
+The two new MLP comparisons use the same validation rows as the original forest.
+Ayça's 0.58113 remains the highest observed team score. The Campus leaderboard
+snapshot dated 9 December puts Group05! fourth in the course. See the
+[requirement audit](block1/FINAL_REVIEW.md) and [MLP defense notes](block1/MLP_DEFENSE_NOTES.md).
 
 ## Block 1 — Random Forest with Ayça's features, 8 December 2026
 
@@ -210,9 +212,8 @@ non-English validation counts are too small for strong language rankings.
 Exact premise grouping does not eliminate all paraphrases or translations;
 the complete similarity audit discloses remaining candidates.
 
-Group members and Kaggle team identity are not independently confirmed and must
-be added by the group before delivery. Both blocks have executed experiments;
-Block 2's two BERTopic clustering pipelines and controlled comparison are linked
-above. Group review and final assessment packaging remain. Both blocks must be uploaded to Virtual
-Campus by **13 December 2026 before 23:59 Europe/Madrid**; a repository link alone
-does not replace the notebook upload. Joint defense: 14–15 December.
+The Kaggle team name is Group05!. Five members appear on Campus and Kaggle, and
+the team reports a sixth contributor. Confirm the full roster before hand-in.
+Both blocks have executed experiments. Upload them together to Virtual Campus
+by **13 December 2026 at 23:59 Europe/Madrid**. The joint defense takes place on
+14–15 December.

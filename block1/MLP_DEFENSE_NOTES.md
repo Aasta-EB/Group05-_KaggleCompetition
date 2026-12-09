@@ -1,8 +1,9 @@
 # MLP defense notes — checked against submitted code, 9 December 2026
 
-These notes describe Ayça's version 379906921 and Mina's version 380396699.
-They are not invented training results. Both submitted Kaggle runs use submit
-mode and do not provide the full executed CV/validation comparison.
+I use these notes to explain the two MLP experiments we can show on our
+shared validation examples. The Kaggle scores come from Ayça's version
+379906921 and Mina's version 380396699. The fitted measurements below come
+from our local experiments. Mina's original full Colab run is still to be shared.
 
 ## What goes into the network?
 
@@ -16,30 +17,40 @@ for premise and hypothesis), scaled numeric pair/POS features, language one-hot,
 and frozen LaBSE pair vectors `[u, v, |u-v|, u*v, cosine]`. LaBSE's 3,073 pair
 dimensions are scaled then reduced by a training-only whitened PCA to 256.
 
-Our RF transfer using this representation measured **40,325** input columns on
-the saved training partition. This is measured for our fit; the MLP's own fitted
-`n_features_in_` must still be exported. Vocabulary sizes can vary by CV fold.
-The printed **12,549** columns in the submitted notebooks are only a 300-row
-demonstration **without LaBSE**, not the final fitted network's input size.
+My own MLP takes **2,557 inputs**. I start with 34,000 available TF-IDF columns
+on this fit, keep 2,500 through training-only chi-square selection, and append
+20 pair, 22 POS and 15 language columns. Ayça's replay takes **40,325 inputs**,
+with 40,000 TF-IDF, 54 pair and POS, 15 language and 256 LaBSE PCA columns.
+Vocabulary sizes can vary by fold. The historical 12,549 figure comes from the
+small 300-row demonstration with LaBSE switched off.
+
+| Fitted validation run | Weights | Biases | Learned values | Epochs |
+| --- | --- | --- | ---: | ---: |
+| MLP on my features | 2,557 × 128 and 128 × 3 | 128 and 3 | 327,811 | 12 |
+| Ayça replay, published settings | 40,325 × 128 and 128 × 3 | 128 and 3 | 5,162,115 | 8 |
+
+These are shapes from the fitted models. The weights and biases are
+initialized from the seed and learned from the training pairs. The bias
+lets the unit shift where it activates. In the Ayça replay, early stopping
+ran eight epochs and restored the weights with the best internal score.
 
 ## Architecture, functions and training
 
 | Question | Answer supported by code |
 | --- | --- |
 | Hidden layers | One, with 128 neurons, in both submitted models |
-| Hidden-size search | `(128,)` versus `(256,)`; obtain actual grouped-CV scores before claiming why 128 won |
+| Hidden-size search | Compare one layer of 128 and 256. A wider layer can learn more combinations and has more parameters to estimate. |
 | Output layer | Three units: entailment, neutral and contradiction |
 | Hidden activation | ReLU (scikit-learn default): introduces nonlinearity |
 | Output activation | Softmax for this three-class single-label problem; produces probabilities summing to one |
 | Loss | Multiclass log loss/cross-entropy plus L2 weight regularization; penalizes incorrect confident predictions |
 | Optimizer | Adam (default), initial learning rate 0.001; minibatch gradient updates with adaptive moments |
-| Batch size | 512 |
-| Maximum epochs | 60; this is a limit, not evidence that 60 epochs were actually run |
-| Early stopping | Internal random 10% training holdout, `n_iter_no_change=5`, restore best validation-score weights |
-| Actual epochs | Export `n_iter_` from each fitted MLP; currently not recorded in the inspected outputs |
+| Batch size | 512 pairs per update. It was a fixed runtime choice. |
+| Maximum epochs | Ayça replay and Kaggle source allow up to 60. My MLP compares fixed budgets of 12, 24 and 36. |
+| Early stopping | Ayça replay uses an internal random 10% training holdout and stops with patience 5. My MLP chooses an epoch budget with grouped CV. |
 | Seed | 42 |
 | Alpha | Ayça submitted 0.0001; Mina submitted 0.01 |
-| Alpha search | 0.0001, 0.001, 0.01; paired with two hidden sizes = six settings, three grouped folds = 18 CV fits per MLP representation |
+| Alpha search | Ayça replay tests 0.0001, 0.001 and 0.01. My MLP tests 0.0001 and 0.01 at each width and epoch checkpoint. |
 
 `max_iter=60` refers to epochs for this stochastic solver, not 60 individual
 minibatch updates. Early stopping monitors the estimator's internal validation
@@ -65,16 +76,25 @@ relationships among lexical overlap, syntactic cues and semantic pair vectors.
 It outputs class probabilities and complements tree ensembles. It does not
 automatically understand logical inference merely because LaBSE vectors are used.
 
-The intended controls are grouped training-only CV for hyperparameters, L2 alpha,
-a modest single hidden layer, early stopping, a fixed external grouped validation
-set, and train-versus-validation/per-class/language diagnostics. The internal
-early-stopping split is **not grouped**, a documented limitation. Prior exposure
-to the shared external validation must also be acknowledged.
+In my MLP, the 128-unit model with alpha 0.01 goes from 53.85% mean CV
+accuracy at 12 epochs to 49.28% at 36 epochs. Mean training accuracy rises
+from 70.86% to 82.27% over those checkpoints. I chose 12 epochs because it
+worked better on the folds it did not learn from. The chosen network scores
+53.24% on shared validation. The forest on the same features scores 54.67%.
+Ayça's replay with the submitted settings scores 61.52% on that same set.
 
-Bias and overfitting are different: stronger regularization or a smaller network
-can reduce variance but can also underfit. Compare actual train/CV/validation
-scores and learning curves rather than assuming every change helps. Language
-imbalance and small non-English subsets require counts and careful conclusions.
+In the six-setting replay grid, 128 hidden units beat 256 at all three tested
+alpha values on mean CV accuracy. The top result was 60.87% with alpha 0.001,
+and the historical setting with alpha 0.0001 was close at 60.81%. Both were
+actually fitted on the three training folds. These numbers tell us why we
+would select the smaller model in this replay. The recorded Kaggle version
+uses the original configuration.
+
+I check language imbalance by showing example counts alongside scores.
+English dominates the data, and scores can swing on the smaller language
+groups. Ayça's internal early-stopping split is random at the row level, so
+premises can repeat between those internal rows. The outer folds and the
+shared validation split keep identical normalized premises apart.
 
 ## Evidence to export before the defense
 

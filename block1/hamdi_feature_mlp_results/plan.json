@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "features": "Original RF240 PairFeatures selected, include_pos=True. No extra MLP scaling.",
+  "split_sha256": "411793963a22a2c16a11c9dcb2013b9d6e9f3dbfa3825d2a1d6e0d78393c6d5a",
+  "fold_sha256": "1efac4dece359ded80e6dd3cf7528dae02cf4a3fe4ba1e96745b78d57919fad6",
+  "data_sha256": {
+    "train.csv": "3f1222fb390532a5ac1703f40bbf59cc65e2eb1a3a19bafd5d5a844c548e6182",
+    "test.csv": "4bab157073c61c875cc8ff3a78608ab13731a55a0236de8d6ad0c4a39a8121a5",
+    "sample_submission.csv": "1320cfc2e8348495c34436f99a46034f9bc4e9121142945ed62349eb315e4cd8"
+  },
+  "package_versions": {
+    "python": "3.13.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "nltk": "3.10.4"
+  },
+  "mlp_settings": {
+    "activation": "relu",
+    "solver": "adam",
+    "learning_rate_init": 0.001,
+    "batch_size": 512,
+    "early_stopping": false,
+    "shuffle": true
+  },
+  "widths": [
+    128,
+    256
+  ],
+  "alphas": [
+    0.0001,
+    0.01
+  ],
+  "epochs": [
+    12,
+    24,
+    36
+  ],
+  "selection": "Mean grouped-CV accuracy, then macro-F1, lower width, fewer epochs, higher alpha.",
+  "validation_note": "The shared validation set was previously used for reporting. No validation or Kaggle score selects a setting in this run."
+}

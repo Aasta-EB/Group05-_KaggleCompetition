@@ -1,6 +1,6 @@
 # Block 1 review — current audit 9 December 2026
 
-## Current team audit: what is finished and what still blocks final packaging
+## Team comparison and recommended Kaggle entry
 
 The current official Campus PDF was downloaded and its five-page text matched
 the previously reviewed assignment. Live Kaggle submissions now show:
@@ -20,13 +20,14 @@ LaBSE**, hidden layer `(128,)`, alpha `0.01`. Ayça's submitted MLP uses the sam
 hidden size and alpha `0.0001`. Their 0.00077 score difference is only 0.077
 percentage points; it is not evidence that one generalizes reliably better.
 
-Both submitted notebooks use `MODE="submit"`. This intentionally skips grouped
-grid search and validation evaluation. Their text still contains TODOs for
-member names, results and error interpretation. Mina's output directory contains
-submission.csv, not the full CV and validation tables. A prior full Colab run may
-exist, but it has not been supplied/verified here. Obtain that executed notebook,
-`cv_results.csv`, `results.csv`, and `validation_predictions.csv` before claiming
-the RF/MLP comparison and parameter selection are fully documented.
+Both Kaggle notebooks use `MODE="submit"`, which refits for competition
+prediction. The [assessment notebook](09_Block1_Team_Assessment.ipynb) contains
+the separate shared validation evidence, including the new Hamdi MLP and the
+independent Ayça replay. Mina's original Kaggle output contains her submission
+CSV. Her own CV and validation evidence can be added when she shares the full
+executed Colab, `cv_results.csv`, `results.csv` and
+`validation_predictions.csv`. The two independent experiments stand on
+their own recorded predictions and runtimes.
 
 Correct Mina's "same features" wording: her RF uses text SVD (128 dimensions per
 role), unscaled numeric features, and a 128-dimensional non-whitened LaBSE PCA;
@@ -74,8 +75,8 @@ cause without further evidence. Keep it in the experiment history.
   Treat this as team-reported clarification, not a newly located email. The written
   PDF explicitly asks for two NLP techniques (n-grams plus POS/NER); existing work
   meets that stricter baseline, so retain it alongside embeddings.
-- Resolve TODO member names/count: the notebooks say "six" but the current course
-  ranking and confirmed Kaggle roster list five. Use the actual course group roster.
+- The team reports six contributors. The current Campus group and Kaggle roster
+  list five. Confirm the sixth full name and course registration for the upload.
 - Agree on one declared final submission, retain its CSV/version/date/score/rank,
   confirm professor access and initial group notification, then upload **both blocks
   and supporting files together**. A GitHub link alone is insufficient.
@@ -93,9 +94,8 @@ class/error/language counts, HDBSCAN noise, categorical topic encoding, ROC curv
 and per-class/macro AUROC. These artifacts are already in the executed Colab
 notebook and `block2/colab_results/`; train the team to explain them.
 
-See [MLP defense notes](MLP_DEFENSE_NOTES.md) for what is known versus what must
-still be exported from a fitted MLP. Do not claim Block 1 is finally packaged until
-the full comparison evidence, TODOs and final declaration above are resolved.
+See the [MLP defense notes](MLP_DEFENSE_NOTES.md) for fitted sizes and epochs,
+and the [delivery guide](../DELIVERY.md) for the upload and execution instructions.
 
 ---
 
