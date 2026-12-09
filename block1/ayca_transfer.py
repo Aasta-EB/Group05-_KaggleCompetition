@@ -66,7 +66,7 @@ def prepare_inputs():
                 target.write_bytes(archive.read(name))
 
 
-def source_namespace():
+def source_namespace(export_path=None):
     """Reuse selected definitions verbatim, without running setup/download cells."""
     notebook = json.loads((INPUT / 'ayca_original.ipynb').read_text(encoding='utf-8'))
     source = '\n\n'.join(''.join(c['source']) for c in notebook['cells'] if c['cell_type'] == 'code')
@@ -82,9 +82,10 @@ def source_namespace():
             selected.append(node)
     assert definitions == {n.name for n in selected if isinstance(n, (ast.FunctionDef, ast.ClassDef))}
     extracted = ast.unparse(ast.Module(body=selected, type_ignores=[])) + '\n'
-    # This file contains only credited feature definitions, never credentials or setup code.
-    (OUT / 'ayca_feature_definitions.py').write_text(
-        '# Feature definitions by Ayça Görgülü, Kaggle version 379906921.\n' + extracted, encoding='utf-8')
+    if export_path is not None:
+        # This file contains only credited feature definitions.
+        export_path.write_text(
+            '# Feature definitions by Ayça Görgülü, Kaggle version 379906921.\n' + extracted, encoding='utf-8')
     ns = dict(globals(), SEED=42, MLP_TFIDF_MAX=10000)
     exec(compile(extracted, 'ayca_feature_definitions.py', 'exec'), ns)
     # POS cache contains only tuples/lists/strings. Reject custom pickle classes.
@@ -114,7 +115,7 @@ def run():
         'evaluation': 'Three saved training-only grouped folds; then one validation evaluation; full refit for submission.',
         'limitation': 'Shared validation was previously viewed. This is not a new blind holdout. Frozen pretrained cache provenance comes from teammate notebook.',
         'original_sha256': {n:sha(INPUT/n) for n in ['ayca_original.ipynb','kaggle_outputs.zip','cache/pos_cache.pkl','cache/labse_embeddings.npz']}})
-    ns = source_namespace()
+    ns = source_namespace(export_path=OUT / 'ayca_feature_definitions.py')
     train, test, sample = [pd.read_csv(ROOT/'data'/n) for n in ['train.csv','test.csv','sample_submission.csv']]
     assert len(train)==12120 and len(test)==5195 and train.id.is_unique and test.id.is_unique
     manifest = pd.read_csv(ROOT/'preprocessing/split_manifest.csv').set_index('id').split
