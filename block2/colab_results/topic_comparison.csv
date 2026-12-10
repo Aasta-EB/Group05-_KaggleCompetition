@@ -1,3 +1,0 @@
-algorithm,topic_count,outlier_unique_training_fraction,outlier_validation_fraction,language_nmi_unique_training,class_nmi_unique_training,pca_seconds,clustering_and_representation_seconds,pca_explained_variance
-HDBSCAN,3,0.8511430640322748,0.8752547900529963,0.031445046720464644,0.00147917534552276,2.4250520020000295,20.0973580079999,0.6186688542366028
-KMeans,20,0.0,0.0,0.05959920505232635,0.0018183401662765768,2.4250520020000295,1.863200544999927,0.6186688542366028

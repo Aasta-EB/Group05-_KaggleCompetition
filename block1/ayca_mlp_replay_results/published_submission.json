@@ -1,8 +1,0 @@
-{
-  "kaggle_version": 379906921,
-  "official_test_rows": 5195,
-  "csv_sha256": "1ade1f87ff43b503a467faecb702c862aee6629877c3c75ae84f7e551e5608b2",
-  "public_accuracy": 0.58113,
-  "original_archive_sha256": "b1f5e0fbd99399b674288a411e1e5efebcb97827d6434b698525c4352ea3b70b",
-  "source": "https://www.kaggle.com/code/ayagrgl/group05-block1-mlp-histgb-labse?scriptVersionId=379906921"
-}
