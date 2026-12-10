@@ -25,52 +25,38 @@ def build():
         cells.append(nbformat.v4.new_code_cell(dedent(code).strip()))
 
     explain("""
-        # Group 05 · Block 1 · Multilingual natural language inference
+        # Block 1 · Multilingual natural language inference
 
-        For every example we get two sentences. The **premise** is the statement
-        we start from. The **hypothesis** is the statement we have to judge. If
-        the premise is “A child is playing in a park,” then “Someone is playing”
-        follows (entailment), “The park is in Toledo” adds a detail we cannot
-        tell (neutral), and “Nobody is playing” conflicts (contradiction).
-        The official label codes are 0, 1 and 2, respectively.
+        Group 05 · Machine Learning Techniques · UCLM · [Group information](../README.md#group-information)
 
-        I use our original Random Forest as a reference throughout. First I put
-        an MLP on the same features to see what changes when we change the
-        classifier. Then I look at the MLP that used Ayça’s representation and
-        had the strongest competition result. I reuse that MLP and its
-        features in Block 2 to see what the BERTopic features add.
+        Natural language inference classifies the relation between a premise and a
+        hypothesis. For the premise “A child is playing in a park,” “Someone is
+        playing” is entailment, “The park is in Toledo” is neutral, and “Nobody
+        is playing” is contradiction. These relations are coded as 0, 1 and 2.
 
-        I saved the tables and plots so you can read the results here. To run
-        the report again, open the notebook from a copy of the group repository
-        in Jupyter. In Colab, clone it and switch to that directory first.
-        The training scripts and package versions are in the same branch.
-        [Group repository](https://github.com/Aasta-EB/Group05-_KaggleCompetition/tree/Delivery-Final).
-
-        Our Group 05 contributors are Işılay Yağmur Yeni, Åsta Emilie Bergum,
-        Mina Özdoğan, Ayça Görgülü, Hamdi Alnaqeeb and Beyza Nur Balota.
+        The supervised work began with the TF-IDF and POS baseline. A matched
+        comparison then changed the classifier from a Random Forest to an MLP
+        while holding the feature values fixed. Later experiments evaluated
+        pipelines that also use frozen LaBSE embeddings. The final Block 2
+        experiment extends the MLP + LaBSE competition model with topic features.
+        [Executed baseline](evidence/04_Final_Block1_Review.ipynb) · [Block 1 file guide](README.md).
     """)
     explain("""
-        ## What I checked before training
+        ## Data and validation design
 
-        I used the three official files from the Kaggle competition. The labelled
-        file has 12,120 pairs in 15 languages, and there are 5,195 test IDs.
-        There are no missing texts, exact duplicate sentence pairs or exact
-        pairs with conflicting labels in the original audit. There are 6,711
-        rows with a repeated normalized premise. The class totals are 4,176
-        entailment, 3,880 neutral and 4,064 contradiction. I used the original
-        [EDA notebook](../01_data_loading_eda.ipynb) to inspect text lengths,
-        overlap, negation and number cues. English has much more data, so I
-        show counts with the language scores.
+        The official training file contains 12,120 pairs across 15 languages;
+        the test file has 5,195 IDs. The training audit found zero missing texts,
+        duplicate sentence pairs or conflicting labels on identical pairs. The
+        class totals are 4,176 entailments, 3,880 neutral pairs and 4,064 contradictions.
 
-        One premise can appear with several hypotheses. I assign a normalized
-        premise to just one partition, giving 9,667 training pairs and 2,453
-        validation pairs. This prevents exact repeated premises from crossing
-        that boundary. The near-duplicate check compares character sequences
-        between unique validation and training premises. It found no unique
-        validation premise above the 0.95 threshold. Translations and looser
-        paraphrases can still cross the split.
-        I keep the partition as a file of IDs so classmates can run the exact
-        same comparison.
+        A normalized premise can have several hypotheses. In the exploratory
+        analysis, 6,711 rows belonged to a repeated premise. Grouping by premise
+        reduces the chance of seeing the same context in training and validation.
+        The shared split contains 9,667 training pairs and 2,453 validation pairs.
+        The character-similarity audit found no unique validation premise above
+        the 0.95 threshold, and translations or loose paraphrases can still cross
+        the split. English is much more frequent, so language scores include counts.
+        [Exploratory analysis](../01_data_loading_eda.ipynb) · [Preprocessing](../preprocessing/01_NLI_Preprocessing.ipynb) · [Split manifest](../preprocessing/split_manifest.csv).
     """)
     show("""
         import json
@@ -96,72 +82,66 @@ def build():
         display(manifest.split.value_counts().rename('rows').to_frame())
     """)
     explain("""
-        ## How I turn a pair of sentences into numbers
+        ## Feature representations
 
-        The original pipeline keeps the premise and hypothesis in separate
-        feature blocks. I normalize Unicode and spacing while keeping words like
-        “not” and keeping numbers. I use word and character n-grams, which are
-        short sequences of words or characters. TF-IDF gives a sequence more
-        weight if it is useful in a document and less weight if it appears
-        almost everywhere. A training-only chi-square filter selects 2,500
-        text columns. Another 57 columns describe the pair, grammar and
-        language. For example, I count words introduced by the hypothesis and
-        mark cues like negation or a new number. I use POS tagging to count types
-        of words, such as nouns and verbs. The original taggers cover English
-        and Russian, with coverage flags for other languages.
+        Unicode and whitespace normalization preserve negation and numbers.
+        Premise and hypothesis are vectorized separately so directional cues
+        remain available. Word n-grams capture short expressions, while
+        character n-grams provide overlapping fragments across languages and
+        word forms. TF-IDF limits the influence of very frequent sequences.
+        A training-only chi-square filter selects 2,500 text columns. Another
+        57 features describe word overlap, negation, new numbers, POS and language.
+        The POS taggers cover English and Russian; coverage flags identify the
+        rows for which tagging is available.
 
-        Ayça’s pipeline adds frozen LaBSE sentence vectors and uses multilingual
-        Stanza tags. I can compare two vectors using their difference, product
-        and cosine similarity. PCA compresses the vector block before the MLP.
-        Stanza covered 14 languages in that run, with no Swahili tags. The
-        pretrained models generate features and the team trains the classifier.
-        We cannot rule out text overlap in pretraining. See the [POS lesson](https://campusvirtual.uclm.es/mod/url/view.php?id=1259100)
-        and [vectorisation lesson](https://campusvirtual.uclm.es/mod/url/view.php?id=1259105).
+        The LaBSE pipeline adds frozen sentence vectors and multilingual Stanza
+        tags. Differences, products and cosine similarity describe how the two
+        vectors relate, and PCA keeps the resulting vector block manageable.
+        Stanza covered 14 languages in that run. Swahili remained untagged.
+        The group trained the classifiers on the course data. Pretraining overlap
+        with competition text cannot be ruled out.
+        [POS lesson](https://campusvirtual.uclm.es/mod/url/view.php?id=1259100) · [Vectorisation lesson](https://campusvirtual.uclm.es/mod/url/view.php?id=1259105).
     """)
     explain("""
-        ## What the two models learn
+        ## Why these classifiers were compared
 
-        A decision tree asks a series of questions about the input features
-        and reaches a leaf with a class distribution. The Random Forest trains
-        trees on bootstrap samples and considers a random subset of features at
-        each split. The forest averages their probabilities. Aggregating
-        diverse trees can reduce the instability of a single tree. The number
-        of trees affects runtime and stability, while the minimum leaf size
-        and number of features considered affect how specific each split can be.
+        A decision tree gives an interpretable baseline. A Random Forest averages
+        class probabilities over trees trained on bootstrap samples. It also
+        samples features at each split, which can reduce correlation between
+        trees. The leaf-size setting controls how specific a split can become;
+        the number of trees affects runtime and the stability of the average.
 
-        An MLP learns a weighted sum and a bias for each hidden unit. ReLU lets
-        the units represent nonlinear patterns. The three output units use
-        softmax to give class probabilities. Cross-entropy penalizes confident
-        wrong answers. Adam updates the learned weights after each batch, and
-        L2 regularization discourages large weights. For both networks, the
-        input layer has one value per column of the fitted feature matrix.
-        The [ensembles lesson](https://campusvirtual.uclm.es/mod/resource/view.php?id=1259071)
-        and [multiclass neural networks notebook](https://campusvirtual.uclm.es/mod/url/view.php?id=1259080)
-        cover the ideas behind these choices.
+        The MLP tests whether nonlinear combinations of features help. For example,
+        frequent words shared by both sentences may support entailment, while the
+        combination of high overlap and new negation may support contradiction.
+        A single ReLU hidden layer gives this comparison a straightforward
+        nonlinear baseline at a manageable size. ReLU returns zero for negative
+        inputs and passes positive inputs through. The activation was fixed,
+        and the search compared hidden width, L2 regularization and epoch budget.
+        Softmax produces probabilities over the three classes. Cross-entropy
+        penalizes a low score on the correct class, Adam updates the weights in
+        batches, and L2 discourages large weights. Batch size 512 and an initial
+        learning rate of 0.001 were held fixed while tuning the chosen parameters.
+        [Ensembles lesson](https://campusvirtual.uclm.es/mod/resource/view.php?id=1259071) · [Multiclass neural networks](https://campusvirtual.uclm.es/mod/url/view.php?id=1259080).
     """)
     explain("""
-        ## How I choose settings
+        ## Training-fold selection
 
-        I divide the training partition into three folds by premise. For each
-        turn, I learn the vocabulary and any feature selection or PCA on the
-        other two folds, train on those rows and score the held-out fold. The
-        mean accuracy guides selection. Macro-F1 helps check performance across
-        all classes and is used as a tie-break where specified by the runner.
-        Once settings are chosen, I refit on the training partition and read
-        the scores on the same 2,453 validation IDs. The shared validation has
-        already been inspected by the group, so treat it as a comparison set.
+        Three grouped folds are drawn from the 9,667 training pairs. In each
+        round, vocabulary, selection, scaling and reduction are fitted inside
+        the training fold before evaluation on its held-out pairs. Mean accuracy
+        guides selection. Macro-F1 checks class-level balance and serves as a
+        tie-break when specified by the runner. Final validation uses the same
+        2,453 IDs in every run. This split has been inspected during development.
 
-        The forest search includes different numbers of trees, leaf sizes
-        and feature sampling settings. The MLP search on my features tests
-        layer width, L2 strength and training epochs. Ayça’s independent replay
-        uses her feature definitions and MLP settings. Its training-only CV
-        is a new check and cannot recover the history of her original Colab run.
-        Her submitted configuration used one layer with 128 units and alpha
-        0.0001. Mina's completed Colab run also selected a 128-unit MLP with
-        LaBSE, using alpha 0.01. Her forest uses text SVD and 128 LaBSE PCA
-        components. Her MLP uses sparse TF-IDF and 256 whitened components.
-        They share the input examples and the source features. I interpret
-        the difference as a comparison of complete pipelines.
+        The forest grid varies tree count, leaf size and feature sampling.
+        The matched TF-IDF and POS MLP compares two hidden widths, two L2 settings
+        and three epoch checkpoints. The independent LaBSE replay starts from
+        Ayça’s published settings and compares six combinations within training.
+        The published submission uses 128 hidden units and alpha 0.0001.
+        Mina’s Colab run selected 128 hidden units and alpha 0.01. Its forest
+        uses text SVD and 128 dense LaBSE columns; its MLP keeps sparse TF-IDF
+        and uses 256 whitened components. This compares complete pipelines.
     """)
     show("""
         # A few representative rows from the saved training-only searches.
@@ -177,13 +157,13 @@ def build():
     explain("""
         ## Validation results and Kaggle scores
 
-        Accuracy is the share of pairs classified correctly. Macro-F1 averages
-        three class-level F1 scores equally. Precision asks how often a predicted
-        label was right. Recall asks how much of a true class we found. The
-        confusion matrix places actual classes in rows and predictions in
-        columns. A blank Kaggle score means that run does not have a recorded
-        competition submission. Fit times use the scope shown in the table
-        and depend on the machine. Kaggle runtimes include notebook setup.
+        Accuracy measures the share of correct decisions. Macro-F1 gives each
+        class equal weight. Precision measures how many predicted examples of a
+        class were correct; recall measures how many true examples were found.
+        A confusion matrix places actual classes in rows and predictions in
+        columns. The table also gives the runtime scope for each measurement,
+        since one classifier fit and a complete cross-validation search have
+        different costs. Kaggle accuracy is recorded for the submitted versions.
     """)
     show("""
         validation_results = pd.read_csv(original / 'validation_results.csv').set_index('name')
@@ -196,26 +176,26 @@ def build():
             runs[name] = (frame, features, fit_seconds, time_scope, kaggle)
 
         for name, run_id, kaggle in [('Decision Tree', tree_id, None),
-                                     ('Original Random Forest', forest_id, 0.54687)]:
-            add_run(name, original / f'{run_id}_predictions.csv', 'Hamdi features',
+                                     ('Random Forest (TF-IDF + POS)', forest_id, 0.54687)]:
+            add_run(name, original / f'{run_id}_predictions.csv', 'TF-IDF + pair + POS',
                     validation_results.loc[run_id, 'fit_seconds'], 'local feature fit + model fit', kaggle)
         transfer_metrics = json.loads((transfer / 'metrics.json').read_text(encoding='utf-8'))
-        add_run('Random Forest on Ayça features', transfer / 'validation_predictions.csv',
-                'Ayça features', transfer_metrics['seconds'], 'local validation fit and prediction', 0.53012)
+        add_run('Random Forest (LaBSE transfer)', transfer / 'validation_predictions.csv',
+                'TF-IDF + pair + Stanza POS + LaBSE', transfer_metrics['seconds'], 'local validation fit and prediction', 0.53012)
 
         hamdi_metrics = json.loads((hamdi_mlp / 'metrics.json').read_text(encoding='utf-8'))
-        add_run('MLP on Hamdi features', hamdi_mlp / 'validation_predictions.csv',
-                'Hamdi features', hamdi_metrics['mlp_fit_seconds'], 'local classifier fit', None)
+        add_run('MLP (TF-IDF + POS)', hamdi_mlp / 'validation_predictions.csv',
+                'TF-IDF + pair + POS', hamdi_metrics['mlp_fit_seconds'], 'local classifier fit', None)
         replay_paths = sorted(ayca.glob('*_metrics.json'))
         for path in replay_paths:
             metrics = json.loads(path.read_text(encoding='utf-8'))
-            name = {'published_settings': 'Ayça MLP (published settings replay)',
-                    'cv_selected': 'Ayça MLP (replay CV choice)'}[metrics['run']]
+            name = {'published_settings': 'MLP + LaBSE (Kaggle configuration)',
+                    'cv_selected': 'MLP + LaBSE (grouped CV selection)'}[metrics['run']]
             add_run(name, ayca / f"{metrics['run']}_validation_predictions.csv",
-                    'Ayça features', metrics['classifier_fit_seconds'], 'local classifier fit',
+                    'TF-IDF + pair + Stanza POS + LaBSE', metrics['classifier_fit_seconds'], 'local classifier fit',
                     0.58113 if metrics['run'] == 'published_settings' else None)
 
-        reference = runs['Original Random Forest'][0].set_index('id').label.sort_index()
+        reference = runs['Random Forest (TF-IDF + POS)'][0].set_index('id').label.sort_index()
         rows = []
         for name, (frame, features, seconds, scope, kaggle) in runs.items():
             assert frame.set_index('id').label.sort_index().equals(reference)
@@ -230,7 +210,7 @@ def build():
         for result in mina['validation_summary']:
             if result['role'] != 'main':
                 continue
-            row = {'model': f"Mina {result['model']} (Colab)", 'features': 'Mina pipeline',
+            row = {'model': f"{result['model']} (Colab)", 'features': 'Colab representation',
                    'validation accuracy': result['val_acc'],
                    'validation macro-F1': result['val_f1_macro'],
                    'seconds': result['runtime_min'] * 60, 'timed step': 'Colab CV and refit'}
@@ -239,7 +219,7 @@ def build():
             rows.append(row)
         display(pd.DataFrame(rows).round(5))
 
-        architectures = [{'run': 'Hamdi', 'inputs': hamdi_metrics['input_features'],
+        architectures = [{'run': 'MLP (TF-IDF + POS)', 'inputs': hamdi_metrics['input_features'],
                           'epochs': hamdi_metrics['epochs_run'],
                           'trainable parameters': hamdi_metrics['trainable_parameter_count'],
                           'feature fit (s)': hamdi_metrics['feature_seconds']}]
@@ -252,64 +232,48 @@ def build():
         display(pd.DataFrame(architectures).round(2))
     """)
     explain("""
-        On my original features, the network's validation accuracy was 53.24%
-        and the forest's was 54.67%. The forest alone got 254 pairs right,
-        while the MLP alone got 219 right. The MLP's CV accuracy fell as I
-        trained longer even though its training accuracy rose. I kept the
-        128-unit model with alpha 0.01 and 12 epochs, which scored highest in
-        the training-only CV for this experiment. I kept the feature values
-        identical for this comparison. Scaling the numeric features for the
-        MLP would be a different experiment.
+        ## What the results show
 
-        For Ayça's representation the training folds slightly favored
-        alpha 0.001 with 128 units (60.87% mean accuracy vs 60.81% for the
-        published alpha 0.0001). Both reached 61.52% on shared validation.
-        The Kaggle column belongs to the original submission. Repeating the
-        experiment here does not tell us which searches ran in an earlier
-        Colab session.
+        With all 2,557 inputs fixed, the Random Forest reached 54.67% accuracy
+        and the MLP reached 53.24%. The forest alone got 254 pairs right, and
+        the MLP alone got 219 right. Mean MLP training accuracy increased across
+        later checkpoints while mean CV accuracy fell. The 128-unit model with
+        alpha 0.01 and 12 epochs led the training-fold search. Changing the
+        feature scaling would be a separate experiment.
 
-        Mina's saved Colab outputs use the shared GitHub manifest and report
-        the same 2,453 validation rows. Her MLP + LaBSE scored 60.74% mean
-        CV accuracy and 61.76% validation accuracy. She reports 61.57%
-        macro-F1. Her saved class and language figures are in the Colab
-        reading copy in the Campus bundle. The aggregate table above comes
-        from the saved outputs. A paired comparison by ID would use her
-        separate `validation_predictions.csv` export.
+        For the LaBSE replay, alpha 0.001 with 128 units had 60.87% mean CV
+        accuracy. The published alpha 0.0001 reached 60.81% with the same width.
+        Each reached 61.52% validation accuracy. The Kaggle column belongs to
+        the original submission. The replay documents a fresh training-fold
+        search.
 
-        The shared validation has 2,453 rows from 1,642 normalized premises.
-        There are 1,384 rows whose premise occurs more than once in that
-        partition. Mina's intervals resample individual rows, which can
-        understate uncertainty when predictions for the same premise are
-        related. I treat those intervals as descriptive. A paired interval
-        for models from different notebooks would join on ID and resample
-        whole premise groups.
+        The independent Colab MLP + LaBSE scored 60.74% mean CV accuracy and
+        61.76% validation accuracy, with 61.57% macro-F1. Its per-class and
+        language figures appear in the executed Colab appendix in the Campus
+        bundle. The comparison table uses the aggregate results from that run.
+        A paired analysis across notebooks would use the separate ID-level
+        Colab prediction export.
 
-        The outer folds keep matching normalized premises together. Mina's
-        MLP still uses a random row-based subset inside each training fold
-        to decide when to stop. That can affect the fitted model and gives
-        a different kind of check from the grouped outer evaluation.
-        Her similarity audit flags 211 validation rows with a training
-        premise cosine score of at least 0.90. That is a useful screening
-        threshold. Confirming translations would require reading the pairs.
+        The 2,453 validation rows contain 1,642 normalized premise groups,
+        including 1,384 rows in repeated-premise groups. Row-wise confidence
+        intervals are descriptive because errors within a premise can be
+        related. A paired difference across experiments is better assessed by
+        joining by ID and resampling whole premise groups. The MLP’s own early
+        stopping uses a row-based subset within each training fold.
 
-        For the replay with the submitted settings, accuracy is 61.52% and
-        macro-F1 is 61.33%. The overall numbers are close. Class recall still
-        varies: the replay found 593 of 856 entailments and 446 of 818
-        contradictions. I look at the matrix and sample counts before using
-        the overall score to describe any one class or language.
+        The LaBSE similarity audit flagged 211 validation rows with a training
+        premise cosine score of at least 0.90. This is a screening threshold
+        for related text. In the published-settings replay, the model recovered
+        593 of 856 entailments and 446 of 818 contradictions. That gap matters
+        even though the aggregate accuracy and macro-F1 are close.
     """)
     explain("""
-        ## Where the classifiers make mistakes
+        ## Errors and language coverage
 
-        A score can hide which relation is hardest. Below I show the same three
-        class counts for each model and the size of every language subset.
-        Small differences on a language with a few dozen examples can move
-        substantially with only a few predictions.
-
-        Here are three examples from our actual held-out predictions. I use
-        the full sentences and the official labels. The explanations are
-        plausible reasons for the errors rather than claims about the models’
-        internal reasoning.
+        Each confusion matrix uses the same class counts. The language table
+        reports subset sizes because a few decisions can noticeably change a
+        small language score. The examples below use the original sentences and
+        official labels. Their explanations describe plausible feature behavior.
     """)
     show("""
         for name, (frame, *_) in runs.items():
@@ -327,10 +291,10 @@ def build():
             by_language[name] = correct.mean()
         display(by_language.sort_values('n', ascending=False).round(3))
 
-        baseline = runs['Original Random Forest'][0].set_index('id')
+        baseline = runs['Random Forest (TF-IDF + POS)'][0].set_index('id')
         examples = ['9832b523a0', 'b3c705a914', '80f6ac92a4']
         excerpt = baseline.loc[examples, ['premise', 'hypothesis', 'label', 'prediction']].copy()
-        excerpt = excerpt.rename(columns={'prediction': 'Original Random Forest'})
+        excerpt = excerpt.rename(columns={'prediction': 'Random Forest (TF-IDF + POS)'})
         for name, (frame, *_) in runs.items():
             excerpt[name] = frame.set_index('id').prediction
         for column in ['label', *runs]:
@@ -339,45 +303,53 @@ def build():
             display(excerpt)
     """)
     explain("""
-        - **9832b523a0.** Paying someone to do the gardening does not reveal
-          how the speaker feels about gardening. The official label is neutral.
-          The forest predicted contradiction. Here a phrase such as “never
-          developed a love” looks negative even though it adds information.
+        - **9832b523a0.** Paying for gardening leaves the speaker’s feelings
+          unknown. The forest called this a contradiction; the official answer
+          is neutral. The hypothesis adds a negative phrase about interest.
         - **b3c705a914.** “Proving them right” and “showing that they were correct”
-          express the same idea. Low exact word overlap can make a paraphrase
-          hard for a lexical representation. The forest predicted neutral.
-        - **80f6ac92a4.** “Need to look at” and “can completely ignore” disagree,
-          even though both sentences mention roles, implications and mobility.
-          The forest predicted entailment. Shared vocabulary can conceal a
-          reversal in what the sentence actually says.
+          express the same idea. The forest predicted neutral. Different wording
+          limits the evidence from exact word overlap.
+        - **80f6ac92a4.** “Need to look at” and “can completely ignore” disagree.
+          The forest predicted entailment. Both sentences share vocabulary about
+          roles and mobility, even though their instructions conflict.
 
-        In a future experiment I would try stronger POS coverage for the
-        original forest and keep likely translations together when building a
-        fresh validation split. I would check both changes inside training
-        folds and record their extra preprocessing time. This run keeps the
-        original split so the team can compare its results by ID.
+        Stronger multilingual POS coverage and a fresh validation split
+        that groups likely translations are two tractable follow-ups. A new
+        split would be declared before tuning and would preserve comparisons
+        by ID within that experiment.
     """)
     explain("""
-        ## Which result goes into the competition evidence
+        ## Competition evidence
 
-        I recommend Ayça’s MLP + LaBSE version 379906921 for the group’s
-        declaration. The public score was 0.58113, and the 9 December course
-        snapshot lists Group05! fourth in class and 55th of 82 overall. This is
-        a dated snapshot. The lower score of the feature-transfer forest shows
-        why I keep local validation and Kaggle results in separate columns.
-        The case for each classifier comes from the experiments on training
-        and validation. The competition column documents the submitted run.
-        [Kaggle version](https://www.kaggle.com/code/ayagrgl/group05-block1-mlp-histgb-labse?scriptVersionId=379906921) ·
-        [Course leaderboard](https://campusvirtual.uclm.es/mod/resource/view.php?id=1487002).
+        The recommended competition entry is MLP + LaBSE, version 379906921.
+        Its public accuracy was 0.58113. The 9 December course snapshot lists
+        Group05! fourth in class and 55th of 82 overall. These are dated results.
+        The Kaggle notebook refits the fixed configuration on all 12,120
+        labelled rows and predicts the 5,195 official test IDs. The archived
+        CSV, version, date, and independent refit comparison are linked below.
+        [Score record](KAGGLE_FINAL_EVIDENCE.md) · [Course leaderboard](https://campusvirtual.uclm.es/mod/resource/view.php?id=1487002).
 
-        Kaggle’s submit mode fits the frozen pipeline on all labelled rows and
-        predicts the 5,195 official test IDs. Our experiment notebooks keep
-        the earlier training fits, fold results and the held-out evaluation.
-        Both parts are needed to follow the work from experiment to submission.
-        See the repository instructions for the official CSVs, package versions,
-        seed 42, result paths and the saved Block 2 notebook. The
-        [score record](KAGGLE_FINAL_EVIDENCE.md) contains the exact timestamp,
-        hash and independent competition-refit check.
+        ## Reproduction
+
+        The report reads saved outputs from the project checkout. The report
+        environment uses the versions in [requirements-block1.txt](../requirements-block1.txt).
+        Initialize from the repository root in Jupyter or clone the branch and
+        change to that directory in Colab.
+
+        - Data: download the [official competition files](https://www.kaggle.com/competitions/contradictory-my-dear-watson/data)
+          and place train.csv, test.csv and sample_submission.csv in the data directory.
+          The manifests fix the train, validation and fold IDs; the runners record seed 42.
+        - Matched classifier experiment: run python -m block1.hamdi_feature_mlp
+          with the report dependencies. The fitted POS pipelines use the NLTK
+          English and Russian tagger resources.
+        - LaBSE replay: use Python 3.13 with NumPy 2.1.3, pandas 2.3.3, SciPy
+          1.16.3, scikit-learn 1.6.1, threadpoolctl and matplotlib. Place the
+          original Kaggle notebook and Output archive under artifacts/ayca_transfer
+          as ayca_original.ipynb and kaggle_outputs.zip. Extract the archive’s POS
+          cache, LaBSE embeddings and split_manifest.csv to its cache subdirectory.
+          The runner checks the archived hashes before fitting. Run
+          python -m block1.ayca_mlp_replay --stage all.
+        - Report: run python -m block1.build_team_assessment.
     """)
 
     notebook = nbformat.v4.new_notebook(

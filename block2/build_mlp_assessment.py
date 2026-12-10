@@ -22,34 +22,31 @@ def build():
         cells.append(nbformat.v4.new_code_cell(dedent(source).strip()))
 
     explain("""
-        # Block 2 · Do topics help our MLP compare two sentences?
+        # Block 2 · Topic analysis and predictive integration
 
-        Group 05 · Machine Learning Techniques · UCLM · [Team roster](../README.md#campus-hand-in)
+        Group 05 · Machine Learning Techniques · UCLM · [Group information](../README.md#group-information)
 
-        In Block 1 our model decides whether a hypothesis follows from a
-        premise, adds new information, or contradicts it. I use Ayça's
-        MLP + LaBSE here because it gave us our highest recorded Kaggle
-        score. I wanted to see whether telling that model what a pair is
-        about helps it choose the right relation.
+        This block tests whether the topic of a sentence pair adds useful context
+        to the MLP + LaBSE pipeline selected for the competition. Three fits use
+        the same examples, split, source features and MLP settings. The first
+        uses the original inputs. The other two add topic membership from
+        HDBSCAN or K-means. The topics come from the executed Colab run; the
+        final MLP fits use those saved assignments.
+        [Original topic run](evidence/05_BERTopic_Block2_Colab_Executed.ipynb) · [Competition record](../block1/KAGGLE_FINAL_EVIDENCE.md).
 
-        I compare the original model and two copies with topic features.
-        I keep the same examples, split, source features and MLP settings.
-        The topics come from the executed Colab run. The new MLP fits use
-        those assignments and the original Block 1 features.
-        [Competition entry](../block1/KAGGLE_FINAL_EVIDENCE.md).
+        ## Corpus
 
-        ## What goes into a document
+        Each document joins the premise and hypothesis with role markers
+        because either sentence can identify the subject of the pair. The topic
+        models fit on the 9,667 training pairs without using NLI labels. The
+        same 2,453 validation pairs from Block 1 are transformed by the fitted
+        pipeline. Both partitions cover 15 languages. Identical normalized
+        premises stay together; loose paraphrases or translations can still
+        cross the split.
 
-        I join the two sentences with premise and hypothesis markers so
-        the topic can describe the content of both. The topic models fit on
-        the 9,667 training pairs without NLI labels. I then transform the
-        same 2,453 validation pairs used in Block 1. This covers all 15
-        languages. Identical normalized premises stay together across the
-        split. Translations and paraphrases can still cross it.
-
-        An exact repeated training pair would be fitted once and mapped back
-        to its rows. All 9,667 training pairs were unique in the saved run.
-        I use NLI labels afterwards to describe topic counts and errors.
+        Exact repeated training pairs would be fitted once and mapped back to
+        their rows. All 9,667 training pairs were unique in the saved run. NLI
+        labels are used afterwards to describe cluster composition and errors.
     """)
     show("""
         import hashlib
@@ -82,24 +79,28 @@ def build():
         display(pd.DataFrame.from_dict(counts, orient='index', columns=labels))
     """)
     explain("""
-        ## How I find topics
+        ## Topic discovery and design choices
 
-        The frozen multilingual MiniLM encoder represents each pair with 384
-        numbers. I learn PCA from training embeddings, reduce them to 50
-        dimensions and apply the same projection to validation. It kept about
-        61.87% of the training variance. Both clusterers use the same coordinates.
+        Frozen multilingual MiniLM gives each text pair a 384-dimensional
+        representation. Training-only PCA reduces this to 50 dimensions to
+        limit the clustering cost while retaining 61.87% of the training variance.
+        Using the same coordinates isolates the effect of clustering.
 
-        - **HDBSCAN** looks for dense groups and can leave documents out. I used
-          minimum cluster size 45 and minimum samples 10. It found three groups
-          and marked 8,228 training pairs as noise.
-        - **K-means** assigns every document to its closest center. I set 20
-          groups and used ten initializations.
+        - **HDBSCAN** was chosen to see whether dense groups emerge without
+          assigning every document a topic. Minimum cluster size 45 and minimum
+          samples 10 were fixed before this comparison. The fit found three
+          groups and marked 8,228 training pairs as noise.
+        - **K-means** was chosen to test a complete partition of the same corpus.
+          The run used 20 groups and ten starts. This gives more distinct groups
+          to inspect while keeping the comparison manageable.
 
-        BERTopic joins the documents in each group and uses c-TF-IDF to find
-        words that distinguish it from the other groups. The tokenizer and
-        English stop list have limits across languages. MiniLM's published
-        language list omits Swahili. Its earlier training may include NLI data
-        or competition text. I used frozen weights and supplied no external labels.
+        BERTopic joins documents within a cluster and uses c-TF-IDF to identify
+        words that distinguish it from the other clusters. A shared tokenizer
+        and English stop list make the two word lists comparable. Coverage
+        varies by language. The MiniLM model card omits Swahili from its
+        published language list. Pretraining may include NLI data or overlap
+        with the competition text. The encoder was frozen and the topic
+        models used no course labels or external NLI answers.
         [MiniLM model card](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2).
     """)
     show("""
@@ -126,20 +127,20 @@ def build():
         plt.show()
     """)
     explain("""
-        ## What the groups contain
+        ## Topic content and language
 
-        I read each group using its frequent words, example pairs and class
-        counts. HDBSCAN topic 0 is broad and mixed. Topic 1 contains words
-        such as church and tower, supported by examples about old buildings
-        and sites. Topic 2 contains investment and gdp, with documents about
-        saving. It has 18 entailments, 21 neutral pairs and 22 contradictions.
-        Topic and NLI label describe different aspects of each pair.
+        Frequent words, representative pairs and class counts were used
+        together. HDBSCAN topic 0 is broad and mixed. Topic 1 covers historical
+        buildings and sites, with terms such as church and tower. Topic 2
+        contains investment and GDP, supported by examples about saving.
+        Its 18 entailments, 21 neutral pairs and 22 contradictions illustrate
+        why a topic can describe content shared by all three NLI classes.
 
-        K-means also finds groups related to administration, finance and
-        landmarks. Language sometimes helps explain a group. K-means topic 19
-        contains 248 Swahili pairs out of 282, while the training split has 307
-        Swahili pairs in total. I check the documents before giving a mixed
-        group a subject label.
+        K-means groups include administration, finance and landmarks. Language
+        sometimes dominates the cluster. Topic 19, for example, contains 248
+        Swahili pairs out of 282, while there are only 307 Swahili pairs in the
+        training split. Representative documents help distinguish a shared
+        subject from a language effect.
     """)
     show("""
         inspection = json.loads((topics / 'topic_inspection.json').read_text(encoding='utf-8'))
@@ -157,24 +158,23 @@ def build():
         display(pd.read_csv(topics / 'KMeans_train_topic_language_counts.csv', index_col='topic').loc[[19]])
     """)
     explain("""
-        ## Compare the classifier with and without topics
+        ## Controlled classifier comparison
 
-        Each fit uses Ayça's text and POS features, sentence-pair features
-        and LaBSE representation. I kept one hidden layer of 128 units,
-        alpha 0.0001 and seed 42. The feature pipeline learns vocabulary,
-        scaling and reduction from training rows. The topic encoder learns
-        its categories there too. Topic columns are membership indicators.
-        HDBSCAN noise has its own column.
+        The three fits use the Block 1 text, POS, sentence-pair and LaBSE
+        features. The published configuration uses 128 hidden units, alpha
+        0.0001 and seed 42. Every fitted feature transform learns from training
+        rows. Each added column is a topic-membership indicator, including
+        HDBSCAN noise. This makes the numeric topic IDs categorical.
 
-        Adding topic columns changes the weight matrix dimensions, which
-        can affect initialization. The three fits use one seed. The internal
-        early-stopping subset is row-based within training. The outer
-        validation split keeps normalized premises apart.
+        Adding columns changes the weight matrix dimensions, which can affect
+        initialization even with a fixed seed. The internal early-stopping
+        subset samples rows within training. The shared outer split keeps
+        normalized premises apart.
 
-        Accuracy counts correct labels. Macro-F1 weights each class equally.
-        Confusion matrices show gold labels in rows and predictions in
-        columns. A one-vs-rest ROC curve uses the probabilities for a class
-        and asks how those scores rank it against the other classes.
+        Accuracy and macro-F1 measure the final decisions. Confusion matrices
+        show true classes in rows and predictions in columns. One-vs-rest ROC
+        and AUROC use probabilities to check how well each class is ranked
+        against the other classes.
     """)
     show("""
         pred = pd.read_csv(mlp / 'validation_predictions.csv').set_index('id')
@@ -223,11 +223,12 @@ def build():
         plt.show()
     """)
     explain("""
-        ## Where decisions change
+        ## Error changes by topic
 
-        I compare mistakes topic by topic on the shared validation IDs.
-        Check the sample count before drawing conclusions about an individual
-        topic. One or two examples can move a small topic's error rate a lot.
+        The paired comparison matches predictions by ID. Counts are shown for
+        each topic because one change can move the error rate of a small group
+        substantially. Confidence intervals resample premise groups to reflect
+        dependence among pairs with a repeated premise.
     """)
     show("""
         cases = pred.join(assignments[list(names)[1:]], validate='one_to_one')
@@ -256,36 +257,48 @@ def build():
             display(sample)
     """)
     explain("""
-        The third lesson and first lesson disagree. HDBSCAN corrects the
-        original model's entailment call on that pair. For “Pardon me” and
-        “Excuse me,” HDBSCAN changes a correct entailment call to
-        contradiction. Both pairs fall in HDBSCAN topic 0.
+        The third lesson and first lesson disagree. HDBSCAN fixes the original
+        model’s entailment decision. For “Pardon me” and “Excuse me,” HDBSCAN
+        changes a correct entailment decision to contradiction. Both are in
+        HDBSCAN topic 0.
 
-        K-means corrects the abandoned-city example, where a city you can
-        eat and shop in conflicts with a claim of long abandonment. In the
-        cable example, the premise says they have cable and the hypothesis
-        adds a five-year duration. The original model calls it neutral;
-        the K-means version calls it contradiction.
+        K-means fixes the abandoned-city example, where a city with shops and
+        restaurants conflicts with a claim of long abandonment. In the cable
+        example, the hypothesis adds a five-year duration that the premise
+        does not establish. The original model calls it neutral; K-means
+        changes the answer to contradiction.
 
-        ## What I would submit
+        ## Interpretation
 
-        The original MLP and the K-means version got 1,509 validation pairs
-        right each. K-means changed which pairs it got right, and its
-        macro-F1 was lower. HDBSCAN got two fewer right. Both paired
-        intervals include zero. Most pairs were assigned to HDBSCAN's noise
-        group, so many received the same extra indicator. Topic information
-        says what a pair discusses; its logical relation still depends on
-        what the sentences claim. I would keep the original MLP
-        for the competition. Its recorded Kaggle accuracy is 58.113%.
-        The topic variants were evaluated on local validation.
+        The original MLP and the K-means variant each classified 1,509 validation
+        pairs correctly. K-means changed which pairs it got right and scored
+        slightly lower on macro-F1. HDBSCAN classified 1,507 correctly. Both
+        paired intervals include zero. Most pairs share HDBSCAN’s noise
+        indicator, limiting the variety of added information. Topic membership
+        describes what a pair discusses; the NLI relation depends on what the
+        sentences claim. The original MLP is the recommended competition entry
+        at 58.113% recorded Kaggle accuracy. The topic variants were evaluated
+        on local validation.
+        [Block 2 file guide](README.md) · [Competition evidence](../block1/KAGGLE_FINAL_EVIDENCE.md).
 
-        ## Run it again
+        ## Reproduction
 
-        The report cells read saved results. See the project README for
-        how to download the official competition CSVs, use the frozen
-        LaBSE and POS caches, rerun the MLP fits, and regenerate the
-        Colab topic assignments. The two environments are listed below.
-        [Project README](../README.md#reproduce-the-notebooks).
+        The report reads saved outputs from the project checkout. Download the
+        [official data](https://www.kaggle.com/competitions/contradictory-my-dear-watson/data)
+        into the data directory as described in [Block 1](../block1/09_Block1_Team_Assessment.ipynb#reproduction).
+        Its reproduction section also lists the exact LaBSE and POS inputs and
+        the classifier environment. Both stages use the shared split and seed 42.
+
+        - Classifiers: python -m block2.ayca_mlp_integration. This reads the
+          archived Colab topic assignments and writes runs to artifacts/block2_mlp.
+          Use --out block2/mlp_results to refresh the files read by the report.
+        - Report: python -m block2.build_mlp_assessment with the notebook
+          dependencies in requirements-block1.txt.
+        - Topic fit: install [requirements-block2.txt](../requirements-block2.txt)
+          in a separate environment. Run python -m block2.experiment embeddings
+          and python -m block2.experiment topics. The MLP command accepts
+          --topics artifacts/block2 for new assignments. The reported fits
+          used the archived Colab assignments by ID.
     """)
     show("""
         colab = json.loads((topics / 'environment.json').read_text(encoding='utf-8'))
